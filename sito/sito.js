@@ -114,7 +114,7 @@
       return '<li><a href="' + v[0] + '"' + (v[2] === pagina ? ' aria-current="page"' : "") + ">" + v[1] + "</a></li>";
     }).join("");
     var h = '<a class="salta" href="#contenuto">Vai al contenuto</a>' + barra +
-      '<header class="nav"><div class="wrap"><a class="marchio" href="index.html">Stor<span>-IA</span> di Torino</a>' +
+      '<header class="nav"><div class="wrap"><a class="marchio" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span class="nome">Stor<span>-IA</span> di Torino</span></a>' +
       '<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>' +
       '<nav id="menu" aria-label="Principale"><ul>' + nav + "</ul></nav></div></header>";
     document.body.insertAdjacentHTML("afterbegin", h);
