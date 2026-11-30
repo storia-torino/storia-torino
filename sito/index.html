@@ -201,7 +201,7 @@
   var ev = C.eventoFinale;
   if (ev && ev.data) {
     var t = "Evento finale: " + S.dataLunga(ev) + (ev.ora ? ", ore " + ev.ora : "") + (ev.luogo ? ", " + ev.luogo : "") + ".";
-    document.getElementById("nota-finale").textContent = t;
+    document.getElementById("nota-finale").innerHTML = "<b>" + esc(t) + "</b>" + (ev.nota ? " " + esc(ev.nota) : "");
     document.getElementById("ris-etichetta").textContent = "Dopo gli incontri · " + t;
   }
   document.getElementById("proponi").href = C.proponiFonte || C.github;
