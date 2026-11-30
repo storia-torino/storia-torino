@@ -110,6 +110,26 @@
   </div>
 </section>
 
+<section id="migranti" style="background:var(--notte);color:#fff">
+  <div class="wrap">
+    <p class="etichetta" style="color:var(--giallo)">Mauro Vallinotto · «Migrants» · inizio anni Settanta</p>
+    <h2 style="color:#fff">Partire per la fabbrica</h2>
+    <p style="max-width:760px;color:#D5DCDA">All'inizio degli anni Settanta migliaia di giovani del Sud arrivano a Torino per le assunzioni Fiat; altri partono per Wolfsburg o per le miniere del Belgio. Le soffitte, i quartieri costruiti in fretta, i treni, l'attesa: le fotografie di Mauro Vallinotto raccontano il viaggio che sta dietro alla città-fabbrica.</p>
+    <div class="striscia" id="vallinotto" style="margin-top:22px"></div>
+    <p class="piccolo" style="color:#AEB8B5;margin-top:16px">Fotografie © Mauro Vallinotto – Mela Editing, pubblicate per gentile concessione e per uso non commerciale. Non sono coperte dalle licenze aperte del progetto. <a style="color:var(--giallo)" href="https://maurovallinotto.com/migrants/">Guarda la serie completa sul sito dell'autore →</a></p>
+  </div>
+</section>
+
+<section id="walking-tour">
+  <div class="wrap">
+    <p class="etichetta">Citizen science · walking tour del 26 settembre 2026</p>
+    <h2>La città fotografata da noi</h2>
+    <p style="max-width:760px">Con i Global Shapers di Torino abbiamo attraversato a piedi Mirafiori, Mirafiori Sud e il Parco Dora, macchina fotografica in mano. Queste foto sono entrate nella mappa accanto a quelle d'archivio: il «dopo» della città-fabbrica, visto da chi ci vive oggi.</p>
+    <div class="striscia" id="tour" style="margin-top:22px"></div>
+    <div class="azioni"><a class="btn" href="mappa/">Trovale sulla mappa</a><a class="btn chiaro" href="fonti.html#citizen-science">Come partecipare</a></div>
+  </div>
+</section>
+
 <section id="fonti">
   <div class="wrap">
     <h2>Una conoscenza aperta, che cresce con te</h2>
@@ -192,7 +212,7 @@
     { anno: "1980", etichetta: "11 settembre – 14 ottobre", titolo: "I 35 giorni", testo: "La Fiat annuncia 14.469 licenziamenti e i cancelli restano bloccati per settimane (35 giorni nella memoria comune, 45 in alcune testimonianze). Il 14 ottobre i quadri sfilano dal Teatro Nuovo: quanti fossero è ancora conteso.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Marcia_dei_quarantamila"], ["Il Post 2020", "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"]], foto: ["L04", 0], luogo: "L04" },
     { anno: "1982", etichetta: "La prima grande chiusura", titolo: "Il Lingotto smette di produrre", testo: "Viene decisa la chiusura dello stabilimento di via Nizza. Dopo una consultazione internazionale, l'incarico va a Renzo Piano: nel 1991 apre Lingotto Fiere e la fabbrica diventa un centro per fiere e congressi.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Stabilimento_Fiat_del_Lingotto"]], foto: ["L01", 0], luogo: "L01" },
     { anno: "2011", etichetta: "13–15 gennaio", titolo: "Il referendum di Mirafiori", testo: "Sull'accordo proposto dall'azienda vincono i sì con il 54,05%. A fine anno arriva un contratto aziendale senza la Fiom e la Fiat esce da Confindustria.", fonti: [["Il Post", "https://www.ilpost.it/2011/01/15/a-mirafiori-ha-vinto-il-si/"], ["Eurofound", "https://www.eurofound.europa.eu/da/publications/all/fiat-leaves-confindustria-and-signs-new-company-agreement"]], foto: ["L02", 3], luogo: "L02" },
-    { anno: "Oggi", etichetta: "Tocca a te", titolo: "La città dopo la fabbrica", testo: "Parchi, campus, spazi culturali dove c'erano capannoni: il Parco Dora apre a lotti tra il 2011 e il 2016 sulle aree industriali lungo la Dora. Fatima ti porta nei luoghi riconvertiti: cosa resta, cosa nasce.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Parco_Dora"]], foto: ["L06", 3], luogo: "L06" }
+    { anno: "Oggi", etichetta: "Tocca a te", titolo: "La città dopo la fabbrica", testo: "Parchi, campus, spazi culturali dove c'erano capannoni: il Parco Dora apre a lotti tra il 2011 e il 2016 sulle aree industriali lungo la Dora. Fatima ti porta nei luoghi riconvertiti: cosa resta, cosa nasce.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Parco_Dora"]], foto: ["L06", 0], luogo: "L06" }
   ];
   var luoghi = {};
   var scelta = 2, box = document.getElementById("tappa"), bott = document.getElementById("tappe");
@@ -229,6 +249,38 @@
         esc(im.autore) + (im.anno ? ", " + esc(im.anno) : "") + ' · <a href="' + esc(im.pagina || im.url) + '">' + esc(im.licenza) + "</a> · " + esc(im.fonte) + "</figcaption></figure>";
     }).join("");
   }).catch(function () {});
+  /* Vallinotto: immagini caricate dal sito dell'autore, ognuna rimanda alla pagina originale */
+  var VALL = "https://maurovallinotto.com/wp-content/uploads/", PAG = "https://maurovallinotto.com/migrants/";
+  var FOTO_V = [
+    ["2025/09/03_06_1.jpg", "Un ragazzo con la valigia in un vecchio cortile"],
+    ["2025/09/torino-immigrati-e-lotta-per-la-casa60_1.jpg", "Torino, immigrati e lotta per la casa"],
+    ["2025/09/scan-130828-0052_1.jpg", "Un alloggio di fortuna"],
+    ["2025/09/mav-730325_-137_1.jpg", "Con la valigia verso i palazzi nuovi"],
+    ["2025/12/03_08.jpg", "Una partita di pallone davanti ai nuovi caseggiati"],
+    ["2025/09/traghetto-sardegna-1969.jpg", "Sul traghetto per la Sardegna, 1969"],
+    ["2025/09/005-copia.jpg", "In attesa lungo i binari"],
+    ["2025/09/mav-710422_05_1.jpg", "Uomini in attesa"]
+  ];
+  document.getElementById("vallinotto").innerHTML = FOTO_V.map(function (f) {
+    return '<figure><a href="' + PAG + '"><img loading="lazy" src="' + VALL + f[0] + '?w=600" alt="' + esc(f[1]) + '"></a><figcaption style="color:#C9D1CF">' + esc(f[1]) +
+      ' · © Mauro Vallinotto · <a style="color:var(--giallo)" href="' + PAG + '">fonte</a></figcaption></figure>';
+  }).join("");
+
+  /* walking tour: foto ospitate nel sito, con liberatoria LIB-002 */
+  var TOUR = [
+    ["mirafiori-sud-progireg-gruppo", "Mirafiori Sud: il cartello del living lab proGIreg"],
+    ["mirafiori-piazzale-filo-spinato", "Mirafiori: auto nuove oltre il filo spinato"],
+    ["mirafiori-muro-di-cinta", "Mirafiori: fotografare oltre il muro"],
+    ["mirafiori-sud-tre-panda", "Mirafiori Sud: tre generazioni di Panda"],
+    ["mirafiori-sud-giardino-vialetto", "Mirafiori Sud: il giardino curato dagli abitanti"],
+    ["mirafiori-sud-negozi-chiusi", "Mirafiori Sud: negozi chiusi"],
+    ["parco-dora-torre-michelin", "Parco Dora: la torre evaporativa Michelin"],
+    ["parco-dora-pilastro-c24", "Parco Dora: il pilastro C 24 dell'acciaieria"]
+  ];
+  document.getElementById("tour").innerHTML = TOUR.map(function (f) {
+    return '<figure><img loading="lazy" src="img/walking-tour/' + f[0] + '.jpg" alt="' + esc(f[1]) + '"><figcaption>' + esc(f[1]) + "<br>Foto: Global Shapers Turin Hub, 26/9/2026</figcaption></figure>";
+  }).join("");
+
   fetch("numeri.json").then(function (r) { return r.json(); }).then(function (n) {
     document.getElementById("n-fonti").textContent = n.fonti;
     document.getElementById("n-siti").textContent = n.sitografia;

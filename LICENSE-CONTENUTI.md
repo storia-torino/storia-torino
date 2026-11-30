@@ -16,6 +16,11 @@ Titoli, link e descrizioni brevi nei cataloghi e nei dossier rimandano a opere d
 
 Le fotografie mostrate nella mappa (`immagini` in `luoghi/luoghi.geojson`) non sono copiate qui: sono caricate dalla loro pagina originale su Wikimedia Commons, con autore e licenza aperta indicati in ogni didascalia (CC BY, CC BY-SA o pubblico dominio). Valgono le licenze dei singoli file; chi le riusa deve citare l'autore e, per le CC BY-SA, mantenere la stessa licenza.
 
+## Fotografie con autorizzazione
+
+- Le foto del walking tour del 26/9/2026 in `sito/img/walking-tour/` sono pubblicate con l'autorizzazione delle autrici e degli autori (liberatoria LIB-002 in `kb/liberatorie.csv`). **Non** sono coperte dalle licenze aperte di questo repository: per riusarle fuori dal progetto serve il permesso di chi le ha scattate (vedi `CREDITI.csv`).
+- Le fotografie di Mauro Vallinotto (serie «Migrants») sono © Mauro Vallinotto – Mela Editing, tutti i diritti riservati. Il sito le mostra per gentile concessione e per uso non commerciale (LIB-003), caricandole dal sito dell'autore: non sono copiate nel repository.
+
 ## Marchi e loghi
 
 I loghi del Centro Einaudi, di Fondazione CRT, di Banca d'Italia e dei community partner sono marchi dei rispettivi titolari: non sono coperti dalle licenze di questo repository e si usano solo per indicare la partecipazione al progetto. I file sono in `sito/img/loghi/`.

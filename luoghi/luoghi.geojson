@@ -160,6 +160,30 @@
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": "IMG016"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-piazzale-filo-spinato.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-piazzale-filo-spinato.jpg",
+      "didascalia": "Auto nuove in un piazzale oltre il filo spinato, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1NodBPtU8xwW9uzlIT6RSxUGiC4vUYN9E/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-muro-di-cinta.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-muro-di-cinta.jpg",
+      "didascalia": "Fotografare oltre il muro di cinta, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1XLcykp0eDHLc4uszEaAXtfsMFgNSwiLE/view"
      }
     ],
     "verificato": "sì",
@@ -365,16 +389,62 @@
     "agenti": [
      "F"
     ],
-    "anno_chiave": null,
-    "testo_breve": "Parco nato sulle ex aree industriali della Spina 3 lungo la Dora, tra cui l'area Michelin.",
+    "anno_chiave": 2011,
+    "testo_breve": "Il parco nasce sulla Spina 3, dove sorgevano le Ferriere Fiat e la Michelin. È diviso in cinque lotti: Vitali, Ingest e Valdocco prendono il nome dalle Ferriere, poi Michelin e Mortara. I primi tre aprono nella primavera 2011, Mortara nel 2012. Restano la tettoia del capannone di strippaggio, oggi piazza coperta e skatepark, i pilastri dell'Ingest e la torre evaporativa Michelin, visibile da tutto il parco.",
     "fonti": [
      {
       "id": "R13",
       "titolo": "Postfordismo e trasformazione urbana (IRES 2016)",
       "url": "https://iris.polito.it/retrieve/e384c42f-3e02-d4b2-e053-9f05fe0a1d67/testo%20completo.pdf"
+     },
+     {
+      "id": "XD2",
+      "titolo": "D. Robotti, Parco Dora: la valle dell'acciaio (2015)",
+      "url": "https://www.vd.ch/fileadmin/user_upload/organisation/chancellerie/ACV/fichiers_pdf/colloque-AAA-2015/col-2015-7e-AAA-Present-Diego-Robotti.pdf"
+     },
+     {
+      "id": "web",
+      "titolo": "Parco Dora, italia.it (Ministero del Turismo)",
+      "url": "https://www.italia.it/it/piemonte/torino/parco-dora"
      }
     ],
     "immagini": [
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
+      "didascalia": "La torre evaporativa Michelin, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1SCdNfdxbskRrbA5LwsYtWkaACLa67udw/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-fiume-torre.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-fiume-torre.jpg",
+      "didascalia": "La Dora e, sullo sfondo, la torre Michelin, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1eTGF5ROGXNEycxMDJY3kC3nPH0_kNqyi/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-pilastro-c24.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-pilastro-c24.jpg",
+      "didascalia": "Il pilastro C 24 sotto la tettoia dell'acciaieria, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1f-82dTaEaKp-KPRdWnIXgcHGrhDAkDRo/view"
+     },
      {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Parco_Dora_Lotto_Michelin_-_panoramio.jpg/500px-Parco_Dora_Lotto_Michelin_-_panoramio.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Parco_Dora_Lotto_Michelin_-_panoramio.jpg",
@@ -424,7 +494,7 @@
       "id_drive": "IMG075"
      }
     ],
-    "verificato": "parziale",
+    "verificato": "sì (lotti e date: fonti secondarie)",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
    }
   },
@@ -1057,6 +1127,120 @@
     ],
     "verificato": "parziale (date dalla scheda del Politecnico; usi attuali dal reel)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.6185,
+     45.0165
+    ]
+   },
+   "properties": {
+    "id": "L24",
+    "nome": "Mirafiori Sud – living lab proGIreg",
+    "categoria": "riconvertita",
+    "agenti": [
+     "F",
+     "R"
+    ],
+    "anno_chiave": 2018,
+    "testo_breve": "Il quartiere operaio cresciuto accanto alla fabbrica, sul Sangone. Dal 2018 al 2023 è stato il laboratorio torinese del progetto europeo proGIreg (Horizon 2020), che sperimenta il verde come strumento di rigenerazione delle aree post-industriali: orti urbani, nuovo suolo, tetti e pareti verdi, corridoi ecologici, costruiti insieme agli abitanti e alle scuole. Qui è passato anche il walking tour dei Global Shapers del 26 settembre 2026: giardini curati dai residenti, negozi chiusi, le Panda di tre generazioni parcheggiate in fila.",
+    "fonti": [
+     {
+      "id": "web",
+      "titolo": "Mirafiori Sud Living Lab (NetworkNature, UE)",
+      "url": "https://networknature.eu/node/20114"
+     },
+     {
+      "id": "web",
+      "titolo": "S. Barbero, F. Larcher, The Turin Living Lab (Routledge, open access)",
+      "url": "https://www.taylorfrancis.com/chapters/oa-edit/10.4324/9781003474869-9/turin-living-lab-silvia-barbero-federica-larcher"
+     },
+     {
+      "id": "web",
+      "titolo": "proGIreg, scheda Build Up (Commissione europea)",
+      "url": "https://build-up.ec.europa.eu/en/resources-and-tools/links/progireg-project"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-progireg-gruppo.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-progireg-gruppo.jpg",
+      "didascalia": "Il gruppo davanti al cartello del living lab proGIreg (targa sfocata), walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1S7Kl4yazNkv0Zv-SVjLnZaH3XFt_3sxF/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-giardino-vialetto.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-giardino-vialetto.jpg",
+      "didascalia": "Il vialetto del giardino, con statue, orologio e bandiera, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1IQiQS_TCZajrQxJvl8NRfgNtPM4nBihs/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-giardino-passeggiata.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-giardino-passeggiata.jpg",
+      "didascalia": "Nel giardino curato dagli abitanti tra i caseggiati, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1LfyVxCKg5zdbxM8CD036WiWLikv8rAXe/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-madonnina-yucca.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-madonnina-yucca.jpg",
+      "didascalia": "Una madonnina tra le aiuole, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1VN3VQMyJaauHfCQmD-57jWkwDztdvy57/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-negozi-chiusi.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-negozi-chiusi.jpg",
+      "didascalia": "Negozi chiusi ai piedi di un caseggiato, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1f9a-eV4n80qLa9d9cz1-FF0yTlbLvj7w/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-tre-panda.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/mirafiori-sud-tre-panda.jpg",
+      "didascalia": "Tre generazioni di Fiat Panda in una via di casette (targhe sfocate), walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1O6JgI73GhHhdtYsV_whyFqBrK_f0m_vx/view"
+     }
+    ],
+    "verificato": "parziale (progetto verificato; punto sulla mappa indicativo del quartiere, non dei singoli scatti)",
+    "coord_fonte": "Indicativa: centro di Mirafiori Sud, da confermare con il percorso del walking tour"
    }
   }
  ],
