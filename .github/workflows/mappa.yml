@@ -35,6 +35,8 @@ jobs:
           cp mappa/index.html _site/mappa/index.html
           cp luoghi/luoghi.kml luoghi/luoghi.geojson _site/
           python sito/numeri.py _site/numeri.json
+          pip install --quiet markdown==3.7
+          python report/build_report.py _site/report.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
