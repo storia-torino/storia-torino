@@ -31,10 +31,10 @@ window.STORIA = {
      preso dal "link precompilato" del modulo. Serve a inserire il codice
      in automatico. Se lo lasci null, il partecipante lo scrive a mano. */
   questionari: {
-    iniziale:   { url: null, campoCodice: null },   // 1. «Da dove parti»: chi sei, motivazioni, quiz iniziale
-    preferenze: { url: null, campoCodice: null },   // 2. «Come vivi la cultura»
-    intermedio: { url: null, campoCodice: null },   // 3. «Com'è andata»: subito dopo la fase individuale
-    finale:     { url: null, campoCodice: null }    // 4. «La tua voce»: alla fine dell'incontro
+    iniziale:   { url: "https://docs.google.com/forms/d/e/1FAIpQLScnkB1S3I5hBp18Ai9rC2u9ZDrNI2g_A5ENqZqF6iLn-slWHQ/viewform", campoCodice: "entry.1621101629" },  // 1. «Da dove parti»
+    preferenze: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdDsN-DQPxtrPcn4KwXIUfE4_l2L5AOerPuNcdFSftU5A4R8g/viewform", campoCodice: "entry.499164971" },   // 2. «Come vivi la cultura»
+    intermedio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSf1S1_r6b7QO77tinrMbgVyXZOV7KKcZQJzyF9eGNGl__AuiQ/viewform", campoCodice: "entry.749692137" },   // 3. «Com'è andata» (A e B nello stesso modulo)
+    finale:     { url: "https://docs.google.com/forms/d/e/1FAIpQLScsutob7SeV9Ak5CRVYjpRCd0q9PWTFKYLSvmZ44oSlhES7Mg/viewform", campoCodice: "entry.437852019" }    // 4. «La tua voce»
   },
 
   /* ---- Chat con i personaggi ----
