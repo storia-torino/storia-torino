@@ -204,7 +204,7 @@ Il questionario «Come vivi la cultura», proposto a tutti i partecipanti, misur
 
 ### 7.1 Disegno {#disegno}
 
-Quattro incontri a Torino, con circa 25 partecipanti tra 18 e 35 anni ciascuno: 1 dicembre (Feat House), 3 e 4 dicembre (Centro Einaudi), 9 dicembre (Feat House). Ogni incontro ha due fasi:
+Quattro incontri a Torino, con circa 25 partecipanti tra 18 e 35 anni ciascuno: sabato 26 settembre (Feat House), martedì 17 novembre (Centro Einaudi), mercoledì 2 e mercoledì 9 dicembre (Feat House). I risultati sono restituiti martedì 15 dicembre al Ramo d'Oro, in un evento aperto a tutti i partecipanti. Ogni incontro ha due fasi:
 
 1. **individuale**, sul proprio telefono: questionari iniziali, poi conversazione con i personaggi oppure lettura di materiali curati dagli enti, poi il questionario «Com'è andata»;
 2. **collettiva**: la Guida, sul grande schermo, risponde alle domande della sala e presenta i messaggi del progetto; alla fine, il questionario «La tua voce».
@@ -240,7 +240,7 @@ I partecipanti sono identificati solo da un codice pseudonimo (es. S1-07) conseg
 
 ## 8. Risultati {#risultati}
 
-<div class="in-arrivo">**Questa parte sarà completata dopo l'ultimo incontro del 9 dicembre 2026** e presentata all'evento finale. I dati saranno pubblicati in forma aggregata e anonima, insieme al codice delle analisi.</div>
+<div class="in-arrivo">**Questa parte sarà completata dopo l'ultimo incontro del 9 dicembre 2026** e presentata all'evento finale del 15 dicembre al Ramo d'Oro. I dati saranno pubblicati in forma aggregata e anonima, insieme al codice delle analisi.</div>
 
 ### 8.1 Chi ha partecipato {#partecipanti}
 

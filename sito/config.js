@@ -12,15 +12,17 @@ window.STORIA = {
      data: anno-mese-giorno; ora: "18:00" oppure null finché non è decisa.
      prenota: link per iscriversi (es. un Modulo Google) oppure null. */
   incontri: [
-    { data: "2026-12-01", ora: null, luogo: "Feat House",   indirizzo: "Via Giuseppe Giacosa 15, Torino", prenota: null },
-    { data: "2026-12-03", ora: null, luogo: "Centro Einaudi", indirizzo: "Via Ponza 4, Torino",            prenota: null },
-    { data: "2026-12-04", ora: null, luogo: "Centro Einaudi", indirizzo: "Via Ponza 4, Torino",            prenota: null },
-    { data: "2026-12-09", ora: null, luogo: "Feat House",   indirizzo: "Via Giuseppe Giacosa 15, Torino", prenota: null }
+    { data: "2026-09-26", ora: "15:00", luogo: "Feat House",     indirizzo: "Via Giuseppe Giacosa 15, Torino", prenota: null },
+    { data: "2026-11-17", ora: "18:00", luogo: "Centro Einaudi", indirizzo: "Corso Re Umberto 1, Torino",      prenota: null },
+    { data: "2026-12-02", ora: "19:00", luogo: "Feat House",     indirizzo: "Via Giuseppe Giacosa 15, Torino", prenota: null },
+    { data: "2026-12-09", ora: "19:00", luogo: "Feat House",     indirizzo: "Via Giuseppe Giacosa 15, Torino", prenota: null }
   ],
   postiPerIncontro: 25,
 
-  /* Evento finale: metti null se non c'è o non è ancora confermato. */
-  eventoFinale: { data: "2026-12-14", ora: null, luogo: null },
+  /* Evento finale: metti null se non c'è o non è ancora confermato.
+     ora: "18:30" quando è decisa; nota: una frase che compare in home. */
+  eventoFinale: { data: "2026-12-15", ora: null, luogo: "Ramo d'Oro, Galleria Umberto I, Torino",
+                  nota: "Aperto a tutti i partecipanti agli incontri: restituzione dei risultati." },
 
   /* ---- Questionari (Moduli Google creati con l'account UniTo) ----
      Incolla il link "Invia > <>" (incorpora) oppure il link normale del

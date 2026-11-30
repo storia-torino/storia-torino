@@ -41,10 +41,17 @@
 
   /* ---------- date ---------- */
   var TZ = "Europe/Rome";
+  // fuso di Torino: +02:00 con l'ora legale (dall'ultima domenica di marzo all'ultima di ottobre), altrimenti +01:00
+  function fuso(data) {
+    var a = +data.slice(0, 4), ultimaDomenica = function (m) {
+      var d = new Date(Date.UTC(a, m + 1, 0)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10);
+    };
+    return (data >= ultimaDomenica(2) && data < ultimaDomenica(9)) ? "+02:00" : "+01:00";
+  }
   S.inizio = function (inc) {
     // senza orario si considera la fine della giornata, per non dare l'incontro per passato
     var ora = inc.ora || "23:59";
-    return new Date(inc.data + "T" + ora + ":00+01:00");
+    return new Date(inc.data + "T" + ora + ":00" + fuso(inc.data));
   };
   S.dataLunga = function (inc) {
     var d = new Date(inc.data + "T12:00:00+01:00");
