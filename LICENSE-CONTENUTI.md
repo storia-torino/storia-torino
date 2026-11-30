@@ -4,7 +4,8 @@ Il repository contiene materiali di natura diversa, con licenze diverse.
 
 | Materiale | Dove | Licenza |
 |---|---|---|
-| Codice (script, mappa, applicazione) | `luoghi/build/`, `mappa/`, `app/`, `analisi/` | MIT, vedi [`LICENSE`](LICENSE) |
+| Codice (script, mappa, applicazione) | `luoghi/build/`, `mappa/`, `sito/` (tranne caratteri e loghi), `app/`, `analisi/` | MIT, vedi [`LICENSE`](LICENSE) |
+| Caratteri tipografici del sito | `sito/fonts/` | [SIL Open Font License 1.1](https://openfontlicense.org), testi in `sito/fonts/OFL-*.txt` |
 | Testi scritti dal progetto: dossier, personaggi, regole, prompt, documentazione | `agenti/`, `docs/`, `luoghi/dossier/`, `kb/testi/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it) |
 | Luoghi georeferenziati | `luoghi/luoghi.geojson`, `luoghi/luoghi.kml`, `luoghi/build/sfondo_osm.geojson` | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): le coordinate derivano da © OpenStreetMap contributors |
 | Metadati bibliografici (cataloghi) | `kb/catalogo/` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.it) |
@@ -17,7 +18,7 @@ Le fotografie mostrate nella mappa (`immagini` in `luoghi/luoghi.geojson`) non s
 
 ## Marchi e loghi
 
-I loghi del Centro Einaudi, di Fondazione CRT, di Banca d'Italia e dei community partner sono marchi dei rispettivi titolari: non sono coperti dalle licenze di questo repository e si usano solo per indicare la partecipazione al progetto.
+I loghi del Centro Einaudi, di Fondazione CRT, di Banca d'Italia e dei community partner sono marchi dei rispettivi titolari: non sono coperti dalle licenze di questo repository e si usano solo per indicare la partecipazione al progetto. I file sono in `sito/img/loghi/`.
 
 ## Da confermare
 

@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stor-IA di Torino — mappa prototipo v0</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../caratteri.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root{--ink:#1f2328;--muted:#5d6670;--paper:#f6f3ee;--line:#d9d3c7;
         --fabbrica:#b23a2e;--riconvertita:#2f7d6d;--evento:#c7781d;--archivio:#3b5b92;}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  html,body{margin:0;height:100%;font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
   .app{display:grid;grid-template-columns:340px 1fr;height:100vh}
   aside{border-right:1px solid var(--line);overflow:auto;padding:18px 18px 24px;background:#fbfaf7}
-  h1{font-family:"IBM Plex Serif",serif;font-weight:500;font-size:21px;margin:0 0 4px}
+  h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:21px;margin:0 0 4px}
   .sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.45}
+  .torna{display:inline-block;margin:0 0 12px;font-size:13px;color:var(--archivio);text-decoration:none;font-weight:600}
+  .torna:hover{text-decoration:underline}
   .grp{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
@@ -26,8 +27,8 @@
   ul.list li:hover{background:#f1ece2}
   ul.list .meta{display:block;color:var(--muted);font-size:12px;margin-top:2px}
   #map{height:100%;background:#eef0ea}
-  .leaflet-popup-content{font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;line-height:1.45;margin:12px 14px}
-  .pp h3{font-family:"IBM Plex Serif",serif;font-weight:500;font-size:17px;margin:0 0 4px}
+  .leaflet-popup-content{font-family:"Inter",system-ui,sans-serif;font-size:13.5px;line-height:1.45;margin:12px 14px}
+  .pp h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:17px;margin:0 0 4px}
   .pp .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .pp .src{margin-top:8px;font-size:12px}
   .pp .src a{color:var(--archivio)}
@@ -61,7 +62,7 @@
   #dossier{position:fixed;top:0;right:0;height:100vh;width:min(520px,100vw);background:#fffdf9;border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(0,0,0,.08);transform:translateX(105%);transition:transform .25s ease;z-index:1000;overflow:auto;padding:22px 24px 40px}
   #dossier.open{transform:none}
   #dossier .close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
-  #dossier h2{font-family:"IBM Plex Serif",serif;font-weight:500;font-size:20px;margin:0 30px 8px 0}
+  #dossier h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:20px;margin:0 30px 8px 0}
   #dossier .sint{font-size:14px;line-height:1.5;margin:0 0 10px}
   #dossier .warn{font-size:13px;background:#fdf3e1;border-left:3px solid var(--evento);padding:8px 10px;margin:0 0 14px;line-height:1.45}
   #dossier h4{margin:18px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -79,6 +80,7 @@
 <body>
 <div class="app">
   <aside>
+    <a class="torna" href="../">← Torna al sito Stor-IA di Torino</a>
     <h1>Stor-IA di Torino</h1>
     <p class="sub">Mappa dei luoghi (strato D della knowledge base), versione /*VERSIONE*/. <span id="nluoghi"></span> luoghi collegati agli agenti e alle fonti del catalogo.</p>
 

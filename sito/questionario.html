@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionario — Stor-IA di Torino</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+</head>
+<body data-pagina="partecipa">
+<main id="contenuto">
+<section style="padding-top:40px">
+  <div class="wrap" style="max-width:900px">
+    <p><a href="partecipa.html">← Torna al percorso</a></p>
+    <p class="etichetta" id="passo"></p>
+    <h1 style="font-size:clamp(32px,5vw,48px)" id="titolo"></h1>
+    <p style="font-size:18px;margin:12px 0 24px" id="intro"></p>
+    <div id="corpo"></div>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var S = window.StorIA, C = window.STORIA, esc = S.esc;
+  var TIPI = {
+    iniziale: { passo: "Passo 1 di 5", titolo: "Da dove parti", intro: "Qualche domanda su cosa sai già. Non è un esame e non c'è un punteggio da superare: se non sai una risposta, scegli «Non lo so».", dopo: ["questionario.html?tipo=preferenze", "Passo 2: come vivi la cultura"] },
+    preferenze: { passo: "Passo 2 di 5", titolo: "Come vivi la cultura", intro: "Come scopri e frequenti musei, eventi, podcast e contenuti online. Non ci sono risposte giuste.", dopo: ["chat.html", "Passo 3: parla con i personaggi"] },
+    finale: { passo: "Passo 5 di 5", titolo: "La tua voce", intro: "Ultime domande: cosa hai scoperto e com'è andata con i personaggi. Grazie di essere arrivato fin qui!", dopo: ["index.html", "Torna alla home"] }
+  };
+  var tipo = new URLSearchParams(location.search).get("tipo");
+  if (!TIPI[tipo]) tipo = "iniziale";
+  var T = TIPI[tipo], Q = (C.questionari || {})[tipo] || {};
+  document.title = T.titolo + " — Stor-IA di Torino";
+  document.getElementById("passo").textContent = T.passo;
+  document.getElementById("titolo").textContent = T.titolo;
+  document.getElementById("intro").textContent = T.intro;
+  var corpo = document.getElementById("corpo");
+
+  function disegna() {
+    var c = S.codice();
+    if (!Q.url) {
+      corpo.innerHTML = '<div class="avviso"><b>Questo questionario non è ancora attivo.</b> Lo apriremo durante l\'incontro: per ora puoi <a href="mappa/">esplorare la mappa</a>.</div>';
+      return;
+    }
+    if (!c) {
+      corpo.innerHTML = '<div class="scheda"><form class="codice-box" id="f"><div><label for="cod">Prima inserisci il tuo codice</label><input id="cod" autocomplete="off" placeholder="S1-07" required></div><button class="btn" type="submit">Continua</button></form>' +
+        '<p class="piccolo" id="err" role="alert" style="margin:8px 0 0">Lo trovi sul biglietto ricevuto all\'ingresso.</p></div>';
+      document.getElementById("f").onsubmit = function (e) {
+        e.preventDefault();
+        if (S.salvaCodice(document.getElementById("cod").value)) disegna();
+        else document.getElementById("err").textContent = "Il codice ha lettere, numeri e trattino, ad esempio S1-07.";
+      };
+      return;
+    }
+    var nota = Q.campoCodice ? 'Il tuo codice <b style="font-family:var(--mono)">' + esc(c) + "</b> è già inserito nel modulo."
+      : 'Nel modulo, alla domanda «Codice partecipante», scrivi: <b style="font-family:var(--mono);font-size:18px">' + esc(c) + "</b>";
+    corpo.innerHTML = '<div class="avviso verde" style="margin-bottom:16px">' + nota + "</div>" +
+      '<div class="modulo"><iframe id="modulo" title="' + esc(T.titolo) + '" src="' + esc(S.urlModulo(Q, true)) + '" loading="eager">Caricamento…</iframe></div>' +
+      '<p class="piccolo" style="margin-top:10px">Il modulo non si vede bene? <a href="' + esc(S.urlModulo(Q, false)) + '" target="_blank" rel="noopener">Aprilo in una nuova scheda</a> e poi torna qui.</p>' +
+      '<div id="dopo" style="margin-top:20px"></div>';
+    var n = 0;
+    document.getElementById("modulo").addEventListener("load", function () {
+      // il primo caricamento è il modulo; il secondo è la pagina «risposta registrata»
+      n += 1;
+      if (n === 2) {
+        S.segnaFatto(tipo);
+        document.getElementById("dopo").innerHTML = '<div class="scheda" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b>Fatto, grazie!</b><a class="btn" href="' + T.dopo[0] + '">' + esc(T.dopo[1]) + " →</a></div>";
+        document.getElementById("dopo").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("dopo").innerHTML = '<a class="btn chiaro" href="' + T.dopo[0] + '">Ho inviato le risposte: ' + esc(T.dopo[1]).toLowerCase() + " →</a>";
+    document.querySelector("#dopo a").addEventListener("click", function () { S.segnaFatto(tipo); });
+  }
+  document.addEventListener("DOMContentLoaded", disegna);
+})();
+</script>
+</body>
+</html>

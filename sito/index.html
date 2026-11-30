@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stor-IA di Torino — fai una domanda alla città che cambia</title>
+<meta name="description" content="Tre personaggi costruiti con l'intelligenza artificiale raccontano la deindustrializzazione di Torino a chi ha tra 18 e 35 anni. Ogni risposta mostra le sue fonti.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+</head>
+<body data-pagina="home">
+<main id="contenuto">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="etichetta">Torino · 1899 → oggi · 18–35 anni</p>
+      <h1>Fai una domanda alla città che cambia.</h1>
+      <p class="lead">Tre personaggi costruiti con l'intelligenza artificiale a partire da archivi, studi e testimonianze ti raccontano la deindustrializzazione di Torino. Ogni risposta mostra le sue fonti.</p>
+      <div class="azioni">
+        <a class="btn giallo" href="#incontri">Partecipa a un incontro</a>
+        <a class="btn chiaro" href="mappa/">Esplora la mappa</a>
+      </div>
+    </div>
+    <div class="anteprima" aria-label="Esempio di conversazione">
+      <p class="etichetta" style="color:#AEB8B5;margin:0 0 12px">Esempio di risposta</p>
+      <div class="domanda">Quanti eravate alla marcia del 14 ottobre 1980?</div>
+      <div class="chi"><span class="avatar" style="background:var(--ruggine)">G</span><div><b>Giovanni</b><br><span class="piccolo" style="color:#AEB8B5">personaggio generato con IA</span></div></div>
+      <div class="risposta"><span id="digitato"></span><span class="cursore" aria-hidden="true"></span></div>
+      <p class="fonte">FONTI · <a href="https://it.wikipedia.org/wiki/Marcia_dei_quarantamila">Wikipedia it</a> · <a href="https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/">Il Post, 14/10/2020</a> · <a href="https://libcom.org/article/1980-defeat-fiat-marco-revelli">M. Revelli</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="incontri">
+  <div class="wrap">
+    <p class="etichetta" id="incontri-sotto"></p>
+    <h2>Quattro incontri a Torino</h2>
+    <div id="conto" style="margin:22px 0 30px"></div>
+    <div class="griglia g4" id="lista-incontri"></div>
+    <p class="piccolo" id="nota-finale" style="margin-top:18px"></p>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap griglia g2" style="gap:48px">
+    <div>
+      <h2>Chi può partecipare?</h2>
+      <ul class="spunte">
+        <li>Hai tra 18 e 35 anni</li>
+        <li>Non serve sapere nulla di storia o di tecnologia</li>
+        <li>Ti incuriosisce Torino: il lavoro, i quartieri, cosa c'è oggi dove c'era la fabbrica</li>
+        <li>Vuoi dire la tua su come l'intelligenza artificiale racconta il passato</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Com'è fatto un incontro</h2>
+      <div class="griglia g2" style="gap:12px">
+        <div class="scheda passo"><p class="num">01 · Accoglienza</p>Inquadri il QR code: il sito si apre con il tuo codice e rispondi a qualche domanda di partenza.</div>
+        <div class="scheda passo"><p class="num">02 · Da solo</p>Dal telefono parli con i personaggi o esplori la mappa e i materiali degli archivi.</div>
+        <div class="scheda passo"><p class="num">03 · Tutti insieme</p>Sul grande schermo la Guida risponde alle domande di tutta la sala.</div>
+        <div class="scheda passo"><p class="num">04 · La tua voce</p>Pochi minuti per dirci cosa hai scoperto e com'è andata.</div>
+      </div>
+      <p style="margin-top:18px"><a href="partecipa.html">Sei già in sala? Vai al tuo percorso →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="personaggi">
+  <div class="wrap">
+    <p class="etichetta">Personaggi compositi · generati con IA</p>
+    <h2>Chi ti risponde</h2>
+    <p style="max-width:720px">Nessuno dei personaggi è una persona realmente esistita: ognuno riunisce esperienze documentate da più fonti. Quando le fonti non sono d'accordo, te lo dicono.</p>
+    <div class="griglia g4" style="margin-top:24px">
+      <a class="scheda personaggio" href="chat.html#riccardo" style="text-decoration:none;color:inherit"><div class="ritratto" style="background:var(--ruggine)">R</div><h3>Riccardo</h3><span class="ruolo">La linea di montaggio</span><span>La fabbrica vista dal reparto: il lavoro, l'arrivo dal Sud, le lotte, l'autunno del 1980.</span></a>
+      <a class="scheda personaggio" href="chat.html#giovanni" style="text-decoration:none;color:inherit"><div class="ritratto" style="background:var(--ardesia)">G</div><h3>Giovanni</h3><span class="ruolo">Gli uffici e i capi</span><span>La fabbrica vista da chi la organizzava, fino alla marcia del 14 ottobre 1980.</span></a>
+      <a class="scheda personaggio" href="chat.html#fatima" style="text-decoration:none;color:inherit"><div class="ritratto" style="background:var(--verde)">F</div><h3>Fatima</h3><span class="ruolo">La città dopo la fabbrica</span><span>Le aree dismesse, le nuove generazioni, cosa resta e cosa nasce nei quartieri.</span></a>
+      <a class="scheda personaggio scura" href="chat.html#guida" style="text-decoration:none"><div class="ritratto" style="background:var(--giallo);color:var(--notte)">?</div><h3>La Guida</h3><span class="ruolo" style="color:var(--giallo)">Sul grande schermo</span><span>Raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="storia" style="background:#fff">
+  <div class="wrap">
+    <h2>Più di cent'anni in sei tappe</h2>
+    <div class="tappe" role="group" aria-label="Scegli una tappa" id="tappe"></div>
+    <div class="tappa" id="tappa" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="mappa">
+  <div class="wrap griglia g2" style="align-items:center;gap:40px">
+    <div>
+      <p class="etichetta" id="mappa-conta">Luoghi · dossier con più punti di vista</p>
+      <h2>La storia ha un indirizzo</h2>
+      <p>Dai cancelli di Mirafiori al Parco Dora. Clicca un punto: cosa è successo, chi ne parla, da quali fonti lo sappiamo, com'era prima e com'è oggi.</p>
+      <div class="azioni"><a class="btn" href="mappa/">Apri la mappa</a></div>
+    </div>
+    <div class="scheda"><ul id="mappa-elenco" style="columns:2;gap:24px;margin:0;padding-left:18px;font-size:15px"></ul></div>
+  </div>
+</section>
+
+<section id="archivio" style="background:#fff">
+  <div class="wrap">
+    <p class="etichetta">Dall'archivio</p>
+    <h2>Ogni foto con autore, anno e licenza</h2>
+    <div class="striscia" id="striscia" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="fonti">
+  <div class="wrap">
+    <h2>Una conoscenza aperta, che cresce con te</h2>
+    <div class="griglia g3" style="margin:24px 0">
+      <div class="scheda numero"><b id="n-fonti">—</b>fonti nel catalogo</div>
+      <div class="scheda numero"><b id="n-siti">—</b>siti e studi nella sitografia</div>
+      <div class="scheda numero"><b id="n-luoghi">—</b>luoghi sulla mappa</div>
+    </div>
+    <p style="max-width:720px">Codice e dati sono pubblici. Ogni proposta viene verificata prima di entrare nella base di conoscenza.</p>
+    <div class="azioni"><a class="btn" href="fonti.html">Come lavoriamo con le fonti</a><a class="btn chiaro" id="proponi" href="#">Proponi una fonte</a></div>
+  </div>
+</section>
+
+<section class="scheda scura" style="border-radius:0">
+  <div class="wrap">
+    <p class="etichetta" id="ris-etichetta">Dopo gli incontri</p>
+    <h2 style="color:#fff">Cosa abbiamo imparato, in dati aperti</h2>
+    <p style="color:#D5DCDA;max-width:720px">Alla fine degli incontri pubblicheremo qui i risultati, in forma aggregata e anonima, con il protocollo dello studio.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var C = window.STORIA, S = window.StorIA, esc = S.esc;
+
+  /* risposta di esempio che si scrive da sola */
+  var msg = "Quella mattina ci avevano convocati al Teatro Nuovo, noi capi e quadri. Quanti eravamo? Dipende da chi lo racconta: dodicimila per la Questura, ventimila per Revelli, trentamila per La Stampa. Il nome «quarantamila» è rimasto, ma è il più alto di tutti.";
+  var el = document.getElementById("digitato"), n = 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = msg; }
+  else setInterval(function () { n = n >= msg.length + 60 ? 0 : n + 1; el.textContent = msg.slice(0, n); }, 40);
+
+  /* incontri */
+  var inc = S.incontri(), prox = S.prossimo();
+  document.getElementById("incontri-sotto").textContent = inc.length + " incontri · " + (C.postiPerIncontro || "") + " posti l'uno";
+  document.getElementById("lista-incontri").innerHTML = inc.map(function (i, k) {
+    var passato = S.inizio(i).getTime() < Date.now();
+    var mappa = "https://www.openstreetmap.org/search?query=" + encodeURIComponent(i.indirizzo || i.luogo);
+    var bott = passato ? '<span class="pill">Concluso</span>'
+      : i.prenota ? '<a class="btn" href="' + esc(i.prenota) + '">Prenota il posto</a>'
+      : C.email ? '<a class="btn chiaro" href="mailto:' + esc(C.email) + '?subject=' + encodeURIComponent("Iscrizione incontro " + S.dataLunga(i)) + '">Scrivici per iscriverti</a>'
+      : '<span class="btn chiaro" aria-disabled="true">Iscrizioni in arrivo</span>';
+    return '<article class="scheda incontro' + (passato ? " passato" : "") + '">' +
+      '<span class="etichetta">Incontro ' + (k + 1) + (prox === i ? ' <span class="pill prossimo">Il prossimo</span>' : "") + "</span>" +
+      "<h3>" + esc(S.dataLunga(i)) + "</h3>" +
+      "<div>" + (i.ora ? "Ore " + esc(i.ora) : '<span class="piccolo">Orario in arrivo</span>') + "</div>" +
+      '<div class="dove"><b>' + esc(i.luogo) + "</b><br>" + (i.indirizzo ? '<a href="' + mappa + '">' + esc(i.indirizzo) + "</a>" : "") + "</div>" +
+      '<div style="margin-top:auto;padding-top:8px">' + bott + "</div></article>";
+  }).join("");
+
+  var conto = document.getElementById("conto");
+  function aggiorna() {
+    var p = S.prossimo();
+    if (!p) { conto.innerHTML = "<p><b>Gli incontri sono conclusi.</b> Grazie a chi ha partecipato!</p>"; return; }
+    if (!p.ora) {
+      var g = S.giorniA(p);
+      conto.innerHTML = '<p class="etichetta">Il prossimo incontro</p><div class="conta"><div><b>' + (g < 0 ? 0 : g) + "</b><span>" + (g === 1 ? "giorno" : "giorni") + "</span></div></div>";
+      return;
+    }
+    var d = Math.max(0, S.inizio(p).getTime() - Date.now()), due = function (v) { return String(v).padStart(2, "0"); };
+    conto.innerHTML = '<p class="etichetta">Il prossimo incontro inizia tra</p><div class="conta">' +
+      "<div><b>" + Math.floor(d / 864e5) + "</b><span>giorni</span></div><div><b>" + due(Math.floor(d / 36e5) % 24) + "</b><span>ore</span></div>" +
+      "<div><b>" + due(Math.floor(d / 6e4) % 60) + "</b><span>minuti</span></div><div><b>" + due(Math.floor(d / 1e3) % 60) + "</b><span>secondi</span></div></div>";
+  }
+  aggiorna(); setInterval(aggiorna, 1000);
+
+  var ev = C.eventoFinale;
+  if (ev && ev.data) {
+    var t = "Evento finale: " + S.dataLunga(ev) + (ev.ora ? ", ore " + ev.ora : "") + (ev.luogo ? ", " + ev.luogo : "") + ".";
+    document.getElementById("nota-finale").textContent = t;
+    document.getElementById("ris-etichetta").textContent = "Dopo gli incontri · " + t;
+  }
+  document.getElementById("proponi").href = C.proponiFonte || C.github;
+
+  /* linea del tempo: ogni tappa con le sue fonti; le foto vengono dalla mappa, con i crediti */
+  var TAPPE = [
+    { anno: "1899", etichetta: "11 luglio", titolo: "Nasce la Fiat", testo: "A Palazzo Bricherasio viene fondata la Fabbrica Italiana Automobili Torino. Per un secolo darà forma alla città, ai quartieri e al lavoro di centinaia di migliaia di persone.", fonti: [["FIRSTonline", "https://www.firstonline.info/en/accadde-oggi-l11-luglio-1899-nasce-la-fiat/"]], foto: null },
+    { anno: "1939", etichetta: "15 maggio", titolo: "Apre Mirafiori", testo: "Mussolini inaugura lo stabilimento che diventerà il simbolo della Torino industriale; secondo lo storico Carlo Olmo, gli operai lo accolsero con freddezza.", fonti: [["C. Olmo, Mirafiori 1938–1945", "https://www.mirafiori-accordielotte.org/wp-content/uploads/2012/11/Torino-1938-1945-Mirafiori-Carlo-Olmo.pdf"]], foto: ["L02", 0], luogo: "L02" },
+    { anno: "1980", etichetta: "11 settembre – 14 ottobre", titolo: "I 35 giorni", testo: "La Fiat annuncia 14.469 licenziamenti e i cancelli restano bloccati per settimane (35 giorni nella memoria comune, 45 in alcune testimonianze). Il 14 ottobre i quadri sfilano dal Teatro Nuovo: quanti fossero è ancora conteso.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Marcia_dei_quarantamila"], ["Il Post 2020", "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"]], foto: ["L04", 0], luogo: "L04" },
+    { anno: "1982", etichetta: "La prima grande chiusura", titolo: "Il Lingotto smette di produrre", testo: "Viene decisa la chiusura dello stabilimento di via Nizza. Dopo una consultazione internazionale, l'incarico va a Renzo Piano: nel 1991 apre Lingotto Fiere e la fabbrica diventa un centro per fiere e congressi.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Stabilimento_Fiat_del_Lingotto"]], foto: ["L01", 0], luogo: "L01" },
+    { anno: "2011", etichetta: "13–15 gennaio", titolo: "Il referendum di Mirafiori", testo: "Sull'accordo proposto dall'azienda vincono i sì con il 54,05%. A fine anno arriva un contratto aziendale senza la Fiom e la Fiat esce da Confindustria.", fonti: [["Il Post", "https://www.ilpost.it/2011/01/15/a-mirafiori-ha-vinto-il-si/"], ["Eurofound", "https://www.eurofound.europa.eu/da/publications/all/fiat-leaves-confindustria-and-signs-new-company-agreement"]], foto: ["L02", 3], luogo: "L02" },
+    { anno: "Oggi", etichetta: "Tocca a te", titolo: "La città dopo la fabbrica", testo: "Parchi, campus, spazi culturali dove c'erano capannoni: il Parco Dora apre a lotti tra il 2011 e il 2016 sulle aree industriali lungo la Dora. Fatima ti porta nei luoghi riconvertiti: cosa resta, cosa nasce.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Parco_Dora"]], foto: ["L06", 3], luogo: "L06" }
+  ];
+  var luoghi = {};
+  var scelta = 2, box = document.getElementById("tappa"), bott = document.getElementById("tappe");
+  bott.innerHTML = TAPPE.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + t.anno + "</button>"; }).join("");
+  bott.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { scelta = +b.dataset.i; mostra(); } });
+  function figura(im, alt) {
+    if (!im) return '<figure><div class="piccolo" style="aspect-ratio:4/3;border-radius:12px;background:#E8ECEA;display:grid;place-items:center;padding:16px;text-align:center">Nessuna foto con licenza aperta verificata per questa tappa</div></figure>';
+    return '<figure><img loading="lazy" src="' + esc(im.url) + '" alt="' + esc(alt) + '"><figcaption>' + esc(im.didascalia) + " · " +
+      esc(im.autore) + (im.anno ? ", " + esc(im.anno) : "") + ' · <a href="' + esc(im.pagina || im.url) + '">' + esc(im.licenza) + "</a></figcaption></figure>";
+  }
+  function mostra() {
+    var t = TAPPE[scelta];
+    [].forEach.call(bott.children, function (b, i) { b.setAttribute("aria-pressed", i === scelta ? "true" : "false"); });
+    var im = t.foto && luoghi[t.foto[0]] ? (luoghi[t.foto[0]].immagini || [])[t.foto[1]] : null;
+    box.innerHTML = figura(im, t.titolo) + '<div><p class="etichetta">' + esc(t.etichetta) + "</p><h3 style=\"font-size:32px;margin:6px 0 12px\">" + esc(t.titolo) + "</h3><p>" + esc(t.testo) + "</p>" +
+      '<p class="fonti-mini">FONTI · ' + t.fonti.map(function (f) { return '<a href="' + esc(f[1]) + '">' + esc(f[0]) + "</a>"; }).join(" · ") +
+      (t.luogo ? ' · <a href="mappa/">sulla mappa: ' + esc(t.luogo) + "</a>" : "") + "</p></div>";
+  }
+  mostra();
+
+  /* dati dalla mappa e dal catalogo */
+  fetch("luoghi.geojson").then(function (r) { return r.json(); }).then(function (fc) {
+    var feats = fc.features.map(function (f) { return f.properties; });
+    feats.forEach(function (p) { luoghi[p.id] = p; });
+    mostra();
+    document.getElementById("mappa-conta").textContent = feats.length + " luoghi · dossier con più punti di vista";
+    document.getElementById("n-luoghi").textContent = feats.length;
+    document.getElementById("mappa-elenco").innerHTML = feats.map(function (p) { return "<li>" + esc(p.nome) + "</li>"; }).join("");
+    var prima = [];
+    feats.forEach(function (p) { (p.immagini || []).forEach(function (im) { if (im.quando === "prima") prima.push([p, im]); }); });
+    document.getElementById("striscia").innerHTML = prima.slice(0, 8).map(function (x) {
+      var im = x[1];
+      return '<figure><img loading="lazy" src="' + esc(im.url) + '" alt="' + esc(im.didascalia) + '"><figcaption><b>' + esc(x[0].nome) + "</b> · " + esc(im.didascalia) + "<br>" +
+        esc(im.autore) + (im.anno ? ", " + esc(im.anno) : "") + ' · <a href="' + esc(im.pagina || im.url) + '">' + esc(im.licenza) + "</a> · " + esc(im.fonte) + "</figcaption></figure>";
+    }).join("");
+  }).catch(function () {});
+  fetch("numeri.json").then(function (r) { return r.json(); }).then(function (n) {
+    document.getElementById("n-fonti").textContent = n.fonti;
+    document.getElementById("n-siti").textContent = n.sitografia;
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

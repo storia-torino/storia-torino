@@ -12,7 +12,8 @@ Tre agenti conversazionali, **Riccardo**, **Giovanni** e **Fatima**, raccontano 
 |---|---|---|
 | [`kb/`](kb/) | Knowledge base: catalogo delle fonti, sitografia, schema dei metadati, testi aperti | Metadati CC0, testi CC BY 4.0 |
 | [`luoghi/`](luoghi/) | I luoghi della deindustrializzazione (GeoJSON), dossier per luogo, script di build | ODbL 1.0 |
-| [`mappa/`](mappa/) | La mappa interattiva, pubblicata con GitHub Pages | MIT (codice) |
+| [`sito/`](sito/) | Il sito pubblico (https://storia-torino.github.io/storia-torino/): home, incontri, percorso partecipante, questionari, personaggi, fonti. Si modifica da `sito/config.js` | MIT (codice) |
+| [`mappa/`](mappa/) | La mappa interattiva, pubblicata nel sito in `/mappa/` | MIT (codice) |
 | [`agenti/`](agenti/) | Personaggi, regole comuni, prompt versionati, set di valutazione | CC BY 4.0 |
 | [`app/`](app/) | Applicazione conversazionale (recupero dalle fonti, interfaccia) | MIT |
 | [`strumenti/`](strumenti/) | Strumenti di misura dell'esperimento (riferimenti e scoring) | CC BY 4.0 |

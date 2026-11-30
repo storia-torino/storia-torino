@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonti e licenze — Stor-IA di Torino</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+</head>
+<body data-pagina="fonti">
+<main id="contenuto">
+<section style="padding-top:48px">
+  <div class="wrap" style="max-width:900px">
+    <p class="etichetta">Conoscenza aperta</p>
+    <h1 style="font-size:clamp(34px,5vw,52px)">Da dove lo sappiamo</h1>
+    <p style="font-size:18px;margin-top:14px">I personaggi rispondono a partire da una base di conoscenza costruita dal gruppo di ricerca. Ogni dato ha una fonte che puoi aprire, e chiunque può proporne di nuove.</p>
+
+    <h2 style="margin-top:48px">Tre livelli di verifica</h2>
+    <div class="griglia g3">
+      <div class="scheda"><p class="etichetta" style="color:var(--verde)">V · verificato</p>Confermato su una fonte primaria, istituzionale o accademica effettivamente letta.</div>
+      <div class="scheda"><p class="etichetta" style="color:#9A6B00">V-s · solo fonti secondarie</p>Confermato su giornali, enciclopedie o siti aziendali. Si usa, ma va ancorato a una fonte primaria.</div>
+      <div class="scheda"><p class="etichetta" style="color:var(--ruggine)">DV · da verificare</p>Non confermato, oppure le fonti non sono d'accordo. I personaggi lo presentano come conteso.</div>
+    </div>
+    <p style="margin-top:16px">Un esempio: quante persone sfilarono il 14 ottobre 1980? Dodicimila per la Questura, ventimila per Marco Revelli, trentamila per La Stampa, quarantamila per Luciano Lama. Non scegliamo noi una cifra: le mettiamo a confronto. Le cifre contese sono raccolte in una <a href="https://github.com/storia-torino/storia-torino/blob/main/kb/testi/cifre_contese.csv">tabella apposita</a>.</p>
+
+    <h2 style="margin-top:48px">Tutti i materiali</h2>
+    <div class="griglia g2">
+      <a class="scheda" style="text-decoration:none;color:inherit" href="https://github.com/storia-torino/storia-torino/blob/main/kb/catalogo/catalogo_fonti.csv"><h3>Catalogo delle fonti</h3><p class="piccolo" style="margin:6px 0 0">Libri, articoli, archivi e testimonianze, con i metadati. CSV, licenza CC0.</p></a>
+      <a class="scheda" style="text-decoration:none;color:inherit" href="https://github.com/storia-torino/storia-torino/blob/main/kb/catalogo/sitografia_fonti.csv"><h3>Sitografia</h3><p class="piccolo" style="margin:6px 0 0">Siti, studi e rapporti online. CSV, licenza CC0.</p></a>
+      <a class="scheda" style="text-decoration:none;color:inherit" href="https://github.com/storia-torino/storia-torino/blob/main/kb/testi/dossier_torino_1899-2026_v1.md"><h3>Dossier 1899–2026</h3><p class="piccolo" style="margin:6px 0 0">La storia per periodi, i dibattiti, le lacune. Ogni dato con la sua etichetta di verifica. CC BY 4.0.</p></a>
+      <a class="scheda" style="text-decoration:none;color:inherit" href="https://github.com/storia-torino/storia-torino/blob/main/kb/testi/linea_del_tempo_1899-2027.csv"><h3>Linea del tempo</h3><p class="piccolo" style="margin:6px 0 0">Date, fonti e personaggi coinvolti. CSV, CC BY 4.0.</p></a>
+      <a class="scheda" style="text-decoration:none;color:inherit" href="mappa/"><h3>Mappa dei luoghi</h3><p class="piccolo" style="margin:6px 0 0">Anche in <a href="luoghi.geojson">GeoJSON</a> e <a href="luoghi.kml">KML</a> (per Google Earth). ODbL, © OpenStreetMap contributors.</p></a>
+      <a class="scheda" style="text-decoration:none;color:inherit" href="https://github.com/storia-torino/storia-torino"><h3>Codice del progetto</h3><p class="piccolo" style="margin:6px 0 0">Sito, mappa, regole dei personaggi e script di analisi. Licenza MIT.</p></a>
+    </div>
+
+    <h2 style="margin-top:48px">Foto e video</h2>
+    <p>Usiamo solo fotografie con licenza aperta (CC BY, CC BY-SA, CC0 o pubblico dominio): non le copiamo, le mostriamo dalla loro pagina su Wikimedia Commons con autore, anno e licenza nella didascalia. Altri materiali, come i video della Circoscrizione 8 sulla mappa, compaiono solo con un'autorizzazione scritta del titolare, registrata nel <a href="https://github.com/storia-torino/storia-torino/blob/main/kb/liberatorie.csv">registro delle liberatorie</a>.</p>
+    <p>I loghi dei partner sono marchi dei rispettivi titolari e non rientrano nelle licenze aperte. Tutti i dettagli in <a href="https://github.com/storia-torino/storia-torino/blob/main/LICENSE-CONTENUTI.md">Licenze dei contenuti</a>.</p>
+
+    <h2 style="margin-top:48px">Proponi una fonte</h2>
+    <p>Conosci un archivio, un libro, una foto o una testimonianza che dovremmo leggere? Mandacela: la verifichiamo prima di aggiungerla. Non inserire dati personali di altre persone.</p>
+    <div class="azioni"><a class="btn" id="proponi" href="#">Proponi una fonte su GitHub</a><span id="mail"></span></div>
+  </div>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var C = window.STORIA;
+  document.getElementById("proponi").href = C.proponiFonte || C.github;
+  if (C.email) document.getElementById("mail").innerHTML = '<a class="btn chiaro" href="mailto:' + StorIA.esc(C.email) + '?subject=Proposta%20di%20fonte">Oppure scrivici</a>';
+});
+</script>
+</body>
+</html>
