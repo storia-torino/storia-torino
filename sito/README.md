@@ -9,6 +9,7 @@ Il sito è online su **https://storia-torino.github.io/storia-torino/** e si rip
 | Questionari | `questionario.html?tipo=iniziale` · `?tipo=preferenze` · `?tipo=finale` | Il Modulo Google incorporato, con il codice già inserito |
 | Personaggi | `chat.html` | Riccardo, Giovanni, Fatima e la Guida; i pulsanti si attivano quando c'è l'indirizzo dell'app |
 | Mappa | `../mappa/` (generata da `luoghi/build/`) | La mappa dei luoghi |
+| Rapporto di ricerca | `report.html`, generata da [`../report/rapporto.md`](../report/rapporto.md) | Il rapporto in sezioni con indice laterale. **Il testo si modifica in `report/rapporto.md`** (Markdown: `##` per i titoli, `|` per le tabelle); la pagina si rigenera da sola |
 | Fonti | `fonti.html` | Livelli di verifica, cataloghi, licenze, «proponi una fonte» |
 | Privacy | `privacy.html` | Cosa succede ai dati sul sito, nei moduli, nella chat |
 

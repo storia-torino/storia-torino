@@ -153,3 +153,30 @@ footer.piede{background:var(--notte);color:#C9D1CF;font-size:14px;padding:28px 0
 footer.piede .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer.piede a{color:#fff}
 footer.piede ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+
+/* rapporto di ricerca */
+.stato-report{margin-top:18px;display:inline-block;background:#1B2427;border:1px solid #2C383C;border-radius:10px;padding:10px 14px;color:#D5DCDA;font-size:15px;max-width:820px}
+.report{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+.report>*{min-width:0}
+.testo-report{overflow-wrap:break-word}
+@media (max-width:900px){.report{grid-template-columns:1fr}.indice{position:static!important;max-height:none!important}}
+.indice{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;font-size:14px;padding-right:8px}
+.indice ul{list-style:none;margin:0;padding:0}
+.indice ul ul{padding-left:12px;margin:2px 0 6px}
+.indice li{margin:0}
+.indice a{display:block;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--ardesia);line-height:1.35}
+.indice > ul > li > a{color:var(--notte);font-weight:600}
+.indice a:hover{background:#E8ECEA}
+.indice a.attivo{background:var(--notte);color:#fff}
+.testo-report{max-width:780px;font-size:17px;line-height:1.7}
+.testo-report h2{font-size:clamp(26px,3.4vw,36px);margin:56px 0 16px;padding-top:16px;border-top:3px solid var(--notte);scroll-margin-top:84px}
+.testo-report h2:first-child{margin-top:0}
+.testo-report h3{font-size:22px;margin:34px 0 10px;scroll-margin-top:84px}
+.testo-report p,.testo-report li{margin:0 0 14px}
+.testo-report ul,.testo-report ol{padding-left:22px}
+.tabella{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+.testo-report table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+.testo-report th{background:var(--notte);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+.testo-report td{padding:10px 12px;border-top:1px solid var(--linea);vertical-align:top}
+.in-arrivo{background:#FFF6D6;border:1px solid #F0D88A;border-left:6px solid var(--giallo);border-radius:10px;padding:14px 18px;margin:18px 0}
+.in-arrivo p{margin:0}

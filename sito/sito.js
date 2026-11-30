@@ -86,6 +86,7 @@
     ["partecipa.html", "Partecipa", "partecipa"],
     ["chat.html", "Personaggi", "chat"],
     ["mappa/", "Mappa", "mappa"],
+    ["report.html", "Report", "report"],
     ["fonti.html", "Fonti", "fonti"]
   ];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
