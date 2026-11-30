@@ -76,6 +76,19 @@ for nome in ["catalogo_fonti.csv", "sitografia_fonti.csv"]:
     if doppi:
         errori.append(f"{nome}: ID duplicati {sorted(doppi)}")
 
+# le fonti aggiunte nel tempo (nuove_fonti_*.csv) non devono riusare ID già presenti altrove
+visti_id = {}
+for f in sorted((ROOT / "kb" / "catalogo").glob("*.csv")):
+    if f.name == "sitografia_fonti.csv":
+        continue
+    for r in csv.DictReader(f.open(encoding="utf-8")):
+        i = (r.get("ID") or "").strip()
+        if not i:
+            continue
+        if i in visti_id and visti_id[i] != f.name:
+            errori.append(f"ID {i} usato sia in {visti_id[i]} sia in {f.name}")
+        visti_id.setdefault(i, f.name)
+
 if errori:
     print("\n".join("ERRORE " + e for e in errori))
     sys.exit(1)
