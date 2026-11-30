@@ -365,13 +365,23 @@
     "agenti": [
      "F"
     ],
-    "anno_chiave": null,
-    "testo_breve": "Parco nato sulle ex aree industriali della Spina 3 lungo la Dora, tra cui l'area Michelin.",
+    "anno_chiave": 2011,
+    "testo_breve": "Il parco nasce sulla Spina 3, dove sorgevano le Ferriere Fiat e la Michelin. È diviso in cinque lotti: Vitali, Ingest e Valdocco prendono il nome dalle Ferriere, poi Michelin e Mortara. I primi tre aprono nella primavera 2011, Mortara nel 2012. Restano la tettoia del capannone di strippaggio, oggi piazza coperta e skatepark, i pilastri dell'Ingest e la torre evaporativa Michelin, visibile da tutto il parco.",
     "fonti": [
      {
       "id": "R13",
       "titolo": "Postfordismo e trasformazione urbana (IRES 2016)",
       "url": "https://iris.polito.it/retrieve/e384c42f-3e02-d4b2-e053-9f05fe0a1d67/testo%20completo.pdf"
+     },
+     {
+      "id": "ND02",
+      "titolo": "D. Robotti, Parco Dora: la valle dell'acciaio (2015)",
+      "url": "https://www.vd.ch/fileadmin/user_upload/organisation/chancellerie/ACV/fichiers_pdf/colloque-AAA-2015/col-2015-7e-AAA-Present-Diego-Robotti.pdf"
+     },
+     {
+      "id": "web",
+      "titolo": "Parco Dora, italia.it (Ministero del Turismo)",
+      "url": "https://www.italia.it/it/piemonte/torino/parco-dora"
      }
     ],
     "immagini": [
@@ -424,7 +434,7 @@
       "id_drive": "IMG075"
      }
     ],
-    "verificato": "parziale",
+    "verificato": "sì (lotti e date: fonti secondarie)",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
    }
   },
