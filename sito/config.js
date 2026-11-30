@@ -29,9 +29,10 @@ window.STORIA = {
      preso dal "link precompilato" del modulo. Serve a inserire il codice
      in automatico. Se lo lasci null, il partecipante lo scrive a mano. */
   questionari: {
-    iniziale:   { url: null, campoCodice: null },   // conoscenze di partenza (quiz pre)
-    preferenze: { url: null, campoCodice: null },   // come vivi l'offerta culturale
-    finale:     { url: null, campoCodice: null }    // dopo l'esperienza (quiz + valutazione)
+    iniziale:   { url: null, campoCodice: null },   // 1. «Da dove parti»: chi sei, motivazioni, quiz iniziale
+    preferenze: { url: null, campoCodice: null },   // 2. «Come vivi la cultura»
+    intermedio: { url: null, campoCodice: null },   // 3. «Com'è andata»: subito dopo la fase individuale
+    finale:     { url: null, campoCodice: null }    // 4. «La tua voce»: alla fine dell'incontro
   },
 
   /* ---- Chat con i personaggi ----

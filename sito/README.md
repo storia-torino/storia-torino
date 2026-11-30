@@ -5,8 +5,8 @@ Il sito è online su **https://storia-torino.github.io/storia-torino/** e si rip
 | Pagina | File | Cosa contiene |
 |---|---|---|
 | Home | `index.html` | Presentazione, incontri con conto alla rovescia, personaggi, linea del tempo, anteprima della mappa, foto d'archivio, numeri della base di conoscenza, partner |
-| Partecipa | `partecipa.html` | Il percorso del partecipante in 5 passi, con il codice pseudonimo |
-| Questionari | `questionario.html?tipo=iniziale` · `?tipo=preferenze` · `?tipo=finale` | Il Modulo Google incorporato, con il codice già inserito |
+| Partecipa | `partecipa.html` | Il percorso del partecipante in 6 passi, con il codice pseudonimo |
+| Questionari | `questionario.html?tipo=iniziale` · `?tipo=preferenze` · `?tipo=intermedio` · `?tipo=finale` | I quattro Moduli Google incorporati, con il codice già inserito |
 | Personaggi | `chat.html` | Riccardo, Giovanni, Fatima e la Guida; i pulsanti si attivano quando c'è l'indirizzo dell'app |
 | Mappa | `../mappa/` (generata da `luoghi/build/`) | La mappa dei luoghi |
 | Rapporto di ricerca | `report.html`, generata da [`../report/rapporto.md`](../report/rapporto.md) | Il rapporto in sezioni con indice laterale. **Il testo si modifica in `report/rapporto.md`** (Markdown: `##` per i titoli, `|` per le tabelle); la pagina si rigenera da sola |
@@ -18,7 +18,7 @@ Il sito è online su **https://storia-torino.github.io/storia-torino/** e si rip
 **Tutto si cambia in un solo file: [`config.js`](config.js).** Su GitHub: apri il file → matita ✏️ → modifica il testo tra virgolette → «Commit changes». Dove un valore non c'è ancora si lascia `null`.
 
 - orari, luoghi e link di iscrizione degli incontri; evento finale;
-- i link dei tre Moduli Google e il numero del campo «Codice partecipante»;
+- i link dei quattro Moduli Google e il numero del campo «Codice partecipante»;
 - l'indirizzo dell'app delle chat (quando Andriy la mette online);
 - link all'informativa privacy dello studio, email di contatto.
 

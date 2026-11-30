@@ -15,8 +15,8 @@
 <section>
   <div class="wrap" style="max-width:860px">
     <p class="etichetta">Il tuo percorso all'incontro</p>
-    <h1 style="font-size:clamp(34px,5vw,52px)">Cinque passi, tutti da qui.</h1>
-    <p style="font-size:18px;margin-top:14px">Segui i passi in ordine. Ci vogliono circa 60 minuti in tutto, compresa la parte insieme alla sala.</p>
+    <h1 style="font-size:clamp(34px,5vw,52px)">Sei passi, tutti da qui.</h1>
+    <p style="font-size:18px;margin-top:14px">Segui i passi in ordine. Ci vogliono circa 80 minuti in tutto, compresa la parte insieme alla sala.</p>
 
     <div class="scheda" id="box-codice" style="margin:28px 0"></div>
 
@@ -30,11 +30,12 @@
 (function () {
   var S = window.StorIA, C = window.STORIA, esc = S.esc;
   var PASSI = [
-    { id: "iniziale", titolo: "Da dove parti", testo: "Qualche domanda su cosa sai già di Torino e della sua industria. Non è un esame: rispondi d'istinto.", link: "questionario.html?tipo=iniziale", min: "8 min" },
-    { id: "preferenze", titolo: "Come vivi la cultura", testo: "Musei, podcast, social, eventi: come scopri le cose che ti interessano.", link: "questionario.html?tipo=preferenze", min: "5 min" },
-    { id: "chat", titolo: "Parla con i personaggi", testo: "Fai le tue domande a Riccardo, Giovanni e Fatima. Ogni risposta ha le sue fonti.", link: "chat.html", min: "20 min" },
-    { id: "mappa", titolo: "Esplora la mappa", testo: "I luoghi della fabbrica e della città che cambia, con foto di prima e di oggi.", link: "mappa/", min: "libero" },
-    { id: "finale", titolo: "La tua voce", testo: "Alla fine dell'incontro: cosa hai scoperto e com'è andata.", link: "questionario.html?tipo=finale", min: "8 min" }
+    { id: "iniziale", titolo: "Da dove parti", testo: "Chi sei, perché sei qui e che cosa sai già di Torino e della sua industria. Non è un esame: rispondi d'istinto.", link: "questionario.html?tipo=iniziale", min: "10 min" },
+    { id: "preferenze", titolo: "Come vivi la cultura", testo: "Musei, podcast, social, eventi: come scopri le cose che ti interessano.", link: "questionario.html?tipo=preferenze", min: "4 min" },
+    { id: "chat", titolo: "La parte individuale", testo: "Parli con Riccardo, Giovanni e Fatima, oppure leggi i materiali degli archivi: te lo diciamo noi all'ingresso.", link: "chat.html", min: "20 min" },
+    { id: "intermedio", titolo: "Com'è andata", testo: "Subito dopo la parte individuale, prima di quella tutti insieme.", link: "questionario.html?tipo=intermedio", min: "15 min" },
+    { id: "mappa", titolo: "Esplora la mappa", testo: "I luoghi della fabbrica e della città che cambia, con foto di prima e di oggi. Mentre aspetti gli altri, o quando vuoi.", link: "mappa/", min: "libero" },
+    { id: "finale", titolo: "La tua voce", testo: "Alla fine dell'incontro, dopo la parte con la Guida: che cosa ti porti a casa.", link: "questionario.html?tipo=finale", min: "6 min" }
   ];
   function disegnaCodice() {
     var c = S.codice(), box = document.getElementById("box-codice");
