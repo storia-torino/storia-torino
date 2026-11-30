@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stor-IA di Torino">
   <rect width="64" height="64" rx="14" fill="#101618"/>
-  <!-- fumetto: la conversazione -->
-  <path d="M18 11h28a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H27l-10 8 2-8h-1a8 8 0 0 1-8-8V19a8 8 0 0 1 8-8z" fill="#F2B705"/>
-  <!-- fabbrica con tetto a denti di sega e ciminiera -->
-  <path d="M16 39V29l8-6v6l8-6v6l8-6v6h3V17h4v22z" fill="#101618"/>
-  <!-- scintilla: l'IA -->
-  <circle cx="51" cy="17" r="3.2" fill="#C4471F"/>
+  <defs><clipPath id="voce1"><path d="M26 12a15 15 0 1 1-10.6 25.6L10 44l1.9-11.9A15 15 0 0 1 26 12z"/></clipPath></defs>
+  <!-- chi racconta -->
+  <path d="M26 12a15 15 0 1 1-10.6 25.6L10 44l1.9-11.9A15 15 0 0 1 26 12z" fill="#F2B705"/>
+  <!-- chi chiede -->
+  <path d="M38 22a15 15 0 1 0 10.6 25.6L54 54l-1.9-11.9A15 15 0 0 0 38 22z" fill="#0B7A6B"/>
+  <!-- dove le due voci si incontrano: la conoscenza condivisa -->
+  <path d="M38 22a15 15 0 1 0 10.6 25.6L54 54l-1.9-11.9A15 15 0 0 0 38 22z" fill="#C4471F" clip-path="url(#voce1)"/>
+  <!-- il bullone esagonale: l'unione, il lavoro industriale -->
+  <polygon points="37.72,35.30 32.00,38.60 26.28,35.30 26.28,28.70 32.00,25.40 37.72,28.70" fill="#101618"/>
+  <circle cx="32" cy="32" r="2.7" fill="#C4471F"/>
 </svg>
