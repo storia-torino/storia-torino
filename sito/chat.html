@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I personaggi — Stor-IA di Torino</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+</head>
+<body data-pagina="chat">
+<main id="contenuto">
+<section style="padding-top:48px">
+  <div class="wrap">
+    <p class="etichetta">Passo 3 · Personaggi compositi generati con IA</p>
+    <h1 style="font-size:clamp(34px,5vw,52px)">Con chi vuoi parlare?</h1>
+    <p style="font-size:18px;max-width:760px;margin-top:14px">Ognuno guarda la stessa storia da un punto diverso. Nessuno è una persona realmente esistita: ogni personaggio riunisce esperienze documentate da archivi, studi e testimonianze, e sotto ogni risposta trovi le fonti.</p>
+    <div id="stato" style="margin:22px 0"></div>
+    <div class="griglia g3" id="schede"></div>
+
+    <div class="scheda scura" id="guida" style="margin-top:18px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center">
+      <div class="ritratto" style="background:var(--giallo);color:var(--notte);font-size:48px">?</div>
+      <div><p class="etichetta" style="color:var(--giallo)">Sul grande schermo, in sala</p><h3 style="color:#fff">La Guida</h3>
+      <p style="margin:6px 0 0">Raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti. Non è nel telefono: la incontri nel momento «tutti insieme».</p></div>
+    </div>
+
+    <div class="griglia g2" style="margin-top:40px">
+      <div class="scheda"><h3>Come fare buone domande</h3><ul style="margin:10px 0 0;padding-left:20px">
+        <li>Chiedi di un luogo: «Com'era il Lingotto quando ci lavoravi?»</li>
+        <li>Chiedi un confronto: «Perché le cifre sulla marcia sono così diverse?»</li>
+        <li>Chiedi le fonti: «Da dove lo sai?»</li>
+        <li>Chiedi del presente: «Cosa c'è oggi dove c'era la fabbrica?»</li></ul></div>
+      <div class="scheda"><h3>Cosa sapere prima</h3><ul style="margin:10px 0 0;padding-left:20px">
+        <li>I personaggi possono sbagliare: controlla le fonti indicate.</li>
+        <li>Quando le fonti non sono d'accordo, il personaggio te lo dice.</li>
+        <li>Non scrivere dati personali tuoi o di altre persone.</li>
+        <li>Le conversazioni sono registrate solo con il tuo codice, senza nome. <a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var S = window.StorIA, C = window.STORIA, esc = S.esc;
+  var P = [
+    { id: "riccardo", nome: "Riccardo", ruolo: "La linea di montaggio", colore: "var(--ruggine)", testo: "La fabbrica vista dal reparto: il lavoro alle linee, l'arrivo dal Sud, le lotte, l'autunno del 1980." },
+    { id: "giovanni", nome: "Giovanni", ruolo: "Gli uffici e i capi", colore: "var(--ardesia)", testo: "La fabbrica vista da chi la organizzava: gli uffici, la gerarchia, la marcia del 14 ottobre 1980." },
+    { id: "fatima", nome: "Fatima", ruolo: "La città dopo la fabbrica", colore: "var(--verde)", testo: "Le aree dismesse, le nuove generazioni, cosa resta e cosa nasce nei quartieri di oggi." }
+  ];
+  function link(p) {
+    if (!C.appChat) return null;
+    var u; try { u = new URL(C.appChat); } catch (e) { return null; }
+    u.searchParams.set("agente", p.id);
+    var c = S.codice(); if (c) u.searchParams.set("codice", c);
+    return u.toString();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("stato").innerHTML = C.appChat
+      ? (S.codice() ? "" : '<div class="avviso">Sei a un incontro? <a href="partecipa.html">Inserisci prima il tuo codice</a>, così la conversazione resta collegata al tuo percorso.</div>')
+      : '<div class="avviso"><b>Le conversazioni si aprono agli incontri.</b> I personaggi sono in fase di preparazione: qui trovi chi sono e come parlarci.</div>';
+    document.getElementById("schede").innerHTML = P.map(function (p) {
+      var l = link(p);
+      return '<article class="scheda personaggio" id="' + p.id + '"><div class="ritratto" style="background:' + p.colore + '">' + p.nome[0] + "</div>" +
+        "<h3>" + p.nome + '</h3><span class="ruolo">' + esc(p.ruolo) + "</span><p style=\"margin:0\">" + esc(p.testo) + "</p>" +
+        (l ? '<a class="btn" data-chat href="' + esc(l) + '">Parla con ' + p.nome + "</a>" : '<span class="btn chiaro" aria-disabled="true">In arrivo</span>') + "</article>";
+    }).join("");
+    [].forEach.call(document.querySelectorAll("[data-chat]"), function (a) { a.addEventListener("click", function () { S.segnaFatto("chat"); }); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Stor-IA di Torino</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+</head>
+<body data-pagina="privacy">
+<main id="contenuto">
+<section style="padding-top:48px">
+  <div class="wrap" style="max-width:820px">
+    <p class="etichetta">Privacy</p>
+    <h1 style="font-size:clamp(34px,5vw,52px)">Quali dati, dove, per quanto</h1>
+
+    <div class="avviso" style="margin:24px 0" id="informativa"></div>
+
+    <h2 style="margin-top:36px;font-size:28px">Questo sito</h2>
+    <ul>
+      <li>Non usa cookie propri e non misura le visite: niente statistiche, niente pubblicità.</li>
+      <li>I caratteri tipografici sono ospitati sul sito stesso, senza chiamate a servizi esterni.</li>
+      <li>Il sito è pubblicato con GitHub Pages; come ogni server, GitHub riceve l'indirizzo IP di chi visita le pagine (<a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement">informativa di GitHub</a>).</li>
+    </ul>
+
+    <h2 style="margin-top:36px;font-size:28px">Il codice partecipante</h2>
+    <p>Agli incontri ricevi un codice (ad esempio S1-07) che collega le tue risposte ai questionari e alle conversazioni senza che sappiamo chi sei. Il sito lo tiene solo nella scheda aperta del tuo browser (sessionStorage) e lo dimentica quando la chiudi. Non chiediamo nome, email o telefono.</p>
+
+    <h2 style="margin-top:36px;font-size:28px">Questionari</h2>
+    <p>I questionari sono Moduli Google gestiti dal gruppo di ricerca con un account istituzionale dell'Università di Torino. Le risposte sono conservate in uno spazio riservato al gruppo di ricerca e non sono mai pubblicate in forma individuale; i risultati vengono diffusi solo in forma aggregata. Mentre compili il modulo, Google può impostare i propri cookie tecnici.</p>
+
+    <h2 style="margin-top:36px;font-size:28px">Conversazioni con i personaggi</h2>
+    <p>Le conversazioni avvengono in un'applicazione separata. Vengono registrate con il solo codice partecipante, per lo studio. Non scrivere nelle domande dati personali tuoi o di altre persone.</p>
+
+    <h2 style="margin-top:36px;font-size:28px">Mappa, foto e video</h2>
+    <ul>
+      <li>Lo sfondo della mappa viene da OpenStreetMap e la libreria Leaflet da cdnjs (Cloudflare): ricevono l'indirizzo IP per mostrarti la mappa.</li>
+      <li>Le foto sono caricate da Wikimedia Commons, che riceve l'indirizzo IP come per qualunque immagine.</li>
+      <li>I video di Instagram si caricano <b>solo se clicchi</b> sul titolo del video (▶): da quel momento Instagram (Meta) può impostare i propri cookie, secondo la <a href="https://privacycenter.instagram.com/policy">sua informativa</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var C = window.STORIA, el = document.getElementById("informativa");
+  el.innerHTML = C.informativa
+    ? '<b>Informativa dello studio.</b> Chi è il titolare del trattamento, per quali finalità, per quanto tempo e come esercitare i tuoi diritti: <a href="' + StorIA.esc(C.informativa) + '">leggi l\'informativa completa</a>.'
+    : "<b>Informativa dello studio.</b> Chi è il titolare del trattamento, per quali finalità, per quanto tempo e come esercitare i tuoi diritti: l'informativa completa ti viene consegnata all'incontro, prima di iniziare.";
+});
+</script>
+</body>
+</html>
