@@ -1,8 +1,10 @@
 """Trasforma report/rapporto.md nella pagina del sito report.html.
 
 Uso: python report/build_report.py [percorso di uscita]
-Il testo si modifica solo in rapporto.md (Markdown): titoli con ##, elenchi,
-tabelle, link. Questo script aggiunge testata, indice laterale e stile del sito.
+Il testo si scrive nel Google Doc «08.1 Stor-IA – Rapporto di ricerca (testo del sito)»
+(cartella Drive 08.1_Report finale). Ogni mezz'ora GitHub lo legge tramite il servizio del sito,
+lo converte con report/da_drive.py in rapporto.md e ripubblica la pagina: non modificare
+rapporto.md a mano, verrebbe sovrascritto. Questo script aggiunge testata, indice laterale e stile del sito.
 """
 import html
 import re
@@ -36,6 +38,14 @@ corpo = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel
 corpo = corpo.replace("<table>", '<div class="tabella"><table>').replace("</table>", "</table></div>")
 
 e = html.escape
+modificato = ""
+if meta.get("modificato"):  # aggiunto da da_drive.py: data dell'ultima modifica del Google Doc
+    from datetime import datetime, timezone, timedelta
+    try:
+        d = datetime.fromisoformat(meta["modificato"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=1)))
+        modificato = f'\n    <p class="piccolo">Ultima modifica del testo: {d:%d/%m/%Y, %H:%M}</p>'
+    except ValueError:
+        pass
 pagina = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -55,7 +65,7 @@ pagina = f"""<!DOCTYPE html>
     <p class="etichetta">Rapporto di ricerca · versione {e(meta.get("versione", ""))} · {e(meta.get("data", ""))}</p>
     <h1 style="font-size:clamp(34px,5vw,56px);max-width:900px">{e(meta.get("titolo", ""))}</h1>
     <p class="lead">{e(meta.get("sottotitolo", ""))}</p>
-    <p class="stato-report">{e(meta.get("stato", ""))}</p>
+    <p class="stato-report">{e(meta.get("stato", ""))}</p>{modificato}
   </div>
 </section>
 <section style="padding-top:40px">
@@ -63,7 +73,7 @@ pagina = f"""<!DOCTYPE html>
     <aside class="indice" aria-label="Indice del rapporto">
       <p class="etichetta">Indice</p>
       {indice}
-      <p class="piccolo" style="margin-top:18px"><a href="https://github.com/storia-torino/storia-torino/blob/main/report/rapporto.md">Testo sorgente e cronologia delle modifiche</a></p>
+      <p class="piccolo" style="margin-top:18px"><a href="https://github.com/storia-torino/storia-torino/commits/main/report/rapporto.md">Testo sorgente e cronologia delle modifiche</a></p>
     </aside>
     <article class="testo-report">
 {corpo}
