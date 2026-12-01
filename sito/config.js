@@ -37,6 +37,12 @@ window.STORIA = {
     finale:     { url: "https://docs.google.com/forms/d/e/1FAIpQLScsutob7SeV9Ak5CRVYjpRCd0q9PWTFKYLSvmZ44oSlhES7Mg/viewform", campoCodice: "entry.437852019" }    // 4. «La tua voce»
   },
 
+  /* ---- Servizio UniTo (Apps Script) ----
+     Indirizzo dell'«app web» che salva codici, risposte e registro nel Drive riservato
+     (istruzioni in servizio/README.md). Finisce con /exec.
+     Finché è null il sito funziona come prima: codice scritto a mano e Moduli Google incorporati. */
+  servizio: null,
+
   /* ---- Chat con i personaggi ----
      Indirizzo dell'app di Andriy quando sarà online, es. "https://...".
      Finché è null, la pagina mostra i personaggi con "in arrivo". */

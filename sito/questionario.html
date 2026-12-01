@@ -40,20 +40,202 @@
   document.getElementById("intro").textContent = T.intro;
   var corpo = document.getElementById("corpo");
 
+  function chiediCodice() {
+    corpo.innerHTML = '<div class="scheda"><form class="codice-box" id="f"><div><label for="cod">Prima inserisci il tuo codice</label><input id="cod" autocomplete="off" placeholder="S03-K7QX" required></div><button class="btn" type="submit">Continua</button></form>' +
+      '<p class="piccolo" id="err" role="alert" style="margin:8px 0 0">Se sei a un incontro e non hai ancora un codice, <a href="partecipa.html">parti da qui</a>.</p></div>';
+    document.getElementById("f").onsubmit = function (e) {
+      e.preventDefault();
+      var c = S.pulisciCodice(document.getElementById("cod").value), err = document.getElementById("err");
+      if (!c) { err.textContent = "Il codice ha lettere, numeri e trattino, ad esempio S03-K7QX."; return; }
+      if (!S.servizio()) { S.salvaCodice(c); disegna(); return; }
+      S.chiedi({ azione: "verifica", codice: c }).then(function (r) {
+        if (!r.ok) { err.textContent = "Questo codice non esiste: controlla di averlo copiato bene."; return; }
+        S.salvaCodice(r.codice, r); disegna();
+      }).catch(function () { err.textContent = "Connessione assente: riprova tra poco."; });
+    };
+  }
+  function fatto() {
+    corpo.innerHTML = '<div class="scheda" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b>Fatto, grazie! Le tue risposte sono salvate.</b>' +
+      '<a class="btn" href="partecipa.html">Vai al passo successivo →</a></div>';
+  }
+
+  /* ================= questionario disegnato nel sito ================= */
+  var M, stato, inizio = Date.now(), KB = "storia-bozza-" + tipo;
+  function bozza() { try { return JSON.parse(localStorage.getItem(KB)) || null; } catch (e) { return null; } }
+  function salvaBozza() { try { localStorage.setItem(KB, JSON.stringify(stato)); } catch (e) {} }
+
+  function interno() {
+    if (S.fatto(tipo)) { fatto(); return; }
+    corpo.innerHTML = "<p>Carico le domande…</p>";
+    S.chiedi({ azione: "modulo", id: tipo, codice: S.codice() }).then(function (m) {
+      if (!m.ok) {
+        if (m.errore === "Codice non trovato") { S.esci(); chiediCodice(); return; }
+        throw new Error(m.errore);
+      }
+      M = m;
+      var b = bozza();
+      stato = b && b.versione === m.versione ? b : { versione: m.versione, pila: [0], risposte: {} };
+      S.registra("questionario-apri", tipo);
+      corpo.addEventListener("change", salvaSilenzioso);
+      pagina();
+    }).catch(function () {
+      corpo.innerHTML = '<div class="avviso" role="alert">Non riesco a caricare le domande. Controlla la connessione e <a href="">ricarica la pagina</a>: le risposte già date restano salvate.</div>';
+    });
+  }
+
+  function idx() { return stato.pila[stato.pila.length - 1]; }
+  function campo(el) {
+    var id = "d" + el.id, r = stato.risposte[el.id], obb = el.obbligatoria ? ' <span class="obb" aria-hidden="true">*</span>' : "";
+    var testa = '<legend class="dom">' + esc(el.titolo) + obb + "</legend>" + (el.aiuto ? '<p class="aiuto">' + esc(el.aiuto) + "</p>" : "");
+    function opzioni(nome, lista, tipoInput, scelto, extra) {
+      return '<div class="scelte' + (extra || "") + '">' + lista.map(function (v, i) {
+        var on = tipoInput === "radio" ? scelto === v : (scelto || []).indexOf(v) >= 0;
+        return '<label class="scelta"><input type="' + tipoInput + '" name="' + nome + '" value="' + esc(v) + '"' + (on ? " checked" : "") + "><span>" + esc(v) + "</span></label>";
+      }).join("") + "</div>";
+    }
+    switch (el.tipo) {
+      case "testo":
+        return '<div class="domanda testo">' + (el.titolo ? "<h3>" + esc(el.titolo) + "</h3>" : "") + (el.aiuto ? "<p>" + esc(el.aiuto) + "</p>" : "") + "</div>";
+      case "breve":
+        if (el.codice) return '<div class="domanda"><p class="dom">' + esc(el.titolo) + '</p><p style="font-family:var(--mono);font-size:20px;margin:0">' + esc(S.codice()) + '</p><p class="aiuto">Inserito in automatico.</p></div>';
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + '<input class="testo-in" id="' + id + '" value="' + esc(r || "") + '"></fieldset>';
+      case "lungo":
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + '<textarea class="testo-in" rows="4" id="' + id + '">' + esc(r || "") + "</textarea></fieldset>";
+      case "singola": case "multipla": {
+        var vals = el.scelte.map(function (c) { return c.v; }), t = el.tipo === "singola" ? "radio" : "checkbox";
+        var altroVal = el.altro ? (t === "radio" ? (r && vals.indexOf(r) < 0 ? r : "") : ((r || []).filter(function (x) { return vals.indexOf(x) < 0; })[0] || "")) : "";
+        var h = opzioni(id, vals, t, r);
+        if (el.altro) h = h.replace(/<\/div>$/, '<label class="scelta altro"><input type="' + t + '" name="' + id + '" value="__altro"' + (altroVal ? " checked" : "") + '><span>Altro:</span> <input class="testo-in corto" data-altro="' + id + '" value="' + esc(altroVal) + '"></label></div>');
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + h + "</fieldset>";
+      }
+      case "elenco":
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + '<select class="testo-in" id="' + id + '"><option value="">Scegli…</option>' +
+          el.scelte.map(function (c) { return '<option' + (r === c.v ? " selected" : "") + ">" + esc(c.v) + "</option>"; }).join("") + "</select></fieldset>";
+      case "scala": {
+        var n = []; for (var k = el.min; k <= el.max; k++) n.push(String(k));
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + '<div class="scala">' + (el.etMin ? '<span class="et">' + esc(el.etMin) + "</span>" : "") +
+          opzioni(id, n, "radio", r == null ? null : String(r), " riga") + (el.etMax ? '<span class="et">' + esc(el.etMax) + "</span>" : "") + "</div></fieldset>";
+      }
+      case "griglia": case "griglia-multipla": {
+        var tt = el.tipo === "griglia" ? "radio" : "checkbox";
+        return '<fieldset class="domanda" data-id="' + el.id + '">' + testa + el.righe.map(function (riga, i) {
+          return '<div class="riga-griglia"><p class="riga">' + esc(riga) + "</p>" + opzioni(id + "_" + i, el.colonne, tt, (r || [])[i], " riga") + "</div>";
+        }).join("") + "</fieldset>";
+      }
+      default:
+        return "";
+    }
+  }
+  function leggiPagina() {
+    var P = M.pagine[idx()], manca = [];
+    P.elementi.forEach(function (el) {
+      var id = "d" + el.id, v = null, q = function (sel) { return [].slice.call(corpo.querySelectorAll(sel)); };
+      switch (el.tipo) {
+        case "breve": if (el.codice) return; v = (document.getElementById(id).value || "").trim(); break;
+        case "lungo": case "elenco": v = (document.getElementById(id).value || "").trim(); break;
+        case "singola": case "scala": {
+          var x = q('input[name="' + id + '"]:checked')[0];
+          v = x ? (x.value === "__altro" ? corpo.querySelector('[data-altro="' + id + '"]').value.trim() : x.value) : null;
+          if (el.tipo === "scala" && v != null) v = Number(v);
+          break;
+        }
+        case "multipla":
+          v = q('input[name="' + id + '"]:checked').map(function (x) { return x.value === "__altro" ? corpo.querySelector('[data-altro="' + id + '"]').value.trim() : x.value; }).filter(String);
+          break;
+        case "griglia":
+          v = el.righe.map(function (_, i) { var x = q('input[name="' + id + "_" + i + '"]:checked')[0]; return x ? x.value : null; });
+          if (v.every(function (x) { return x == null; })) v = null;
+          else if (el.obbligatoria && v.some(function (x) { return x == null; })) manca.push(el.id);
+          break;
+        case "griglia-multipla":
+          v = el.righe.map(function (_, i) { return q('input[name="' + id + "_" + i + '"]:checked').map(function (x) { return x.value; }); });
+          if (v.every(function (x) { return !x.length; })) v = null;
+          break;
+        default: return;
+      }
+      var vuoto = v == null || v === "" || (Array.isArray(v) && !v.length);
+      if (vuoto) delete stato.risposte[el.id]; else stato.risposte[el.id] = v;
+      if (el.obbligatoria && vuoto && manca.indexOf(el.id) < 0) manca.push(el.id);
+    });
+    salvaBozza();
+    return manca;
+  }
+  function prossima() {
+    var i = idx(), P = M.pagine[i], vai = null;
+    P.elementi.forEach(function (el) {
+      if ((el.tipo === "singola" || el.tipo === "elenco") && el.scelte) {
+        var c = el.scelte.filter(function (c) { return c.v === stato.risposte[el.id]; })[0];
+        if (c && c.vai) vai = c.vai;
+      }
+    });
+    vai = vai || P.dopo;
+    if (vai === "fine") return -1;
+    if (vai && vai !== "inizio") {
+      for (var k = 0; k < M.pagine.length; k++) if (String(M.pagine[k].id) === String(vai)) return k;
+    }
+    return i + 1 < M.pagine.length ? i + 1 : -1;
+  }
+  function pagina() {
+    var i = idx(), P = M.pagine[i], ultima = prossima() === -1;
+    var tot = M.pagine.length, perc = Math.round((i / tot) * 100);
+    corpo.innerHTML = '<div class="barra-avanz" aria-hidden="true"><span style="width:' + perc + '%"></span></div>' +
+      '<form class="questionario" id="qf" novalidate>' +
+      (P.titolo ? '<h2 class="titolo-pag">' + esc(P.titolo) + "</h2>" : "") + (P.descrizione ? '<p class="desc-pag">' + esc(P.descrizione) + "</p>" : "") +
+      (i === 0 && M.descrizione ? '<p class="desc-pag">' + esc(M.descrizione) + "</p>" : "") +
+      P.elementi.map(campo).join("") +
+      '<p class="piccolo" id="err" role="alert"></p>' +
+      '<div class="nav-q">' + (stato.pila.length > 1 ? '<button class="btn chiaro" type="button" id="indietro">← Indietro</button>' : "<span></span>") +
+      '<button class="btn' + (ultima ? " giallo" : "") + '" type="submit" id="avanti">' + (ultima ? "Invia le risposte" : "Avanti →") + "</button></div></form>";
+    // «Altro»: scrivere nel campo seleziona l'opzione
+    [].forEach.call(corpo.querySelectorAll("[data-altro]"), function (t) {
+      t.addEventListener("input", function () { var r = corpo.querySelector('input[name="' + t.dataset.altro + '"][value="__altro"]'); if (r) r.checked = !!t.value; });
+    });
+    if (document.getElementById("indietro")) document.getElementById("indietro").onclick = function () {
+      leggiPagina(); stato.pila.pop(); salvaBozza(); pagina(); su();
+    };
+    document.getElementById("qf").onsubmit = function (e) {
+      e.preventDefault();
+      var manca = leggiPagina();
+      [].forEach.call(corpo.querySelectorAll(".domanda.errore"), function (d) { d.classList.remove("errore"); });
+      if (manca.length) {
+        manca.forEach(function (id) { var d = corpo.querySelector('[data-id="' + id + '"]'); if (d) d.classList.add("errore"); });
+        document.getElementById("err").textContent = "Manca la risposta a " + (manca.length === 1 ? "una domanda obbligatoria" : manca.length + " domande obbligatorie") + " (segnate in rosso).";
+        var d = corpo.querySelector(".domanda.errore"); if (d) d.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      var n = prossima();
+      S.registra("questionario-pagina", tipo, { pagina: i + 1, di: tot });
+      if (n === -1) invia(); else { stato.pila.push(n); salvaBozza(); pagina(); su(); }
+    };
+  }
+  function salvaSilenzioso() { if (M) leggiPagina(); }
+  function su() { window.scrollTo({ top: document.getElementById("titolo").offsetTop - 20, behavior: "smooth" }); }
+  function invia(tentativo) {
+    tentativo = tentativo || 1;
+    var b = document.getElementById("avanti"); b.disabled = true; b.textContent = "Invio…";
+    // solo le risposte delle pagine viste davvero (con i salti, alcune pagine non si vedono)
+    var viste = {}; stato.pila.forEach(function (k) { M.pagine[k].elementi.forEach(function (el) { viste[el.id] = 1; }); });
+    var risposte = {}; Object.keys(stato.risposte).forEach(function (k) { if (viste[k]) risposte[k] = stato.risposte[k]; });
+    S.manda({ azione: "risposte", codice: S.codice(), modulo: tipo, risposte: risposte, durata: Math.round((Date.now() - inizio) / 1000) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.errore);
+        S.segnaFatto(tipo); S.registra("questionario-inviato", tipo);
+        try { localStorage.removeItem(KB); } catch (e) {}
+        fatto(); su();
+      }).catch(function (e) {
+        if (tentativo < 4) { setTimeout(function () { invia(tentativo + 1); }, 1500 * tentativo); return; }
+        b.disabled = false; b.textContent = "Riprova a inviare";
+        document.getElementById("err").textContent = "Invio non riuscito (" + ((e && e.message) || "rete") + "). Le risposte restano salvate su questo telefono: riprova tra poco.";
+      });
+  }
+
+  /* ================= vecchia modalità: Modulo Google incorporato ================= */
   function disegna() {
     var c = S.codice();
+    if (!c) { chiediCodice(); return; }
+    if (S.servizio()) { interno(); return; }
     if (!Q.url) {
       corpo.innerHTML = '<div class="avviso"><b>Questo questionario non è ancora attivo.</b> Lo apriremo durante l\'incontro: per ora puoi <a href="mappa/">esplorare la mappa</a>.</div>';
-      return;
-    }
-    if (!c) {
-      corpo.innerHTML = '<div class="scheda"><form class="codice-box" id="f"><div><label for="cod">Prima inserisci il tuo codice</label><input id="cod" autocomplete="off" placeholder="S1-07" required></div><button class="btn" type="submit">Continua</button></form>' +
-        '<p class="piccolo" id="err" role="alert" style="margin:8px 0 0">Lo trovi sul biglietto ricevuto all\'ingresso.</p></div>';
-      document.getElementById("f").onsubmit = function (e) {
-        e.preventDefault();
-        if (S.salvaCodice(document.getElementById("cod").value)) disegna();
-        else document.getElementById("err").textContent = "Il codice ha lettere, numeri e trattino, ad esempio S1-07.";
-      };
       return;
     }
     var nota = Q.campoCodice ? 'Il tuo codice <b style="font-family:var(--mono)">' + esc(c) + "</b> è già inserito nel modulo."

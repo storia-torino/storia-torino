@@ -187,3 +187,31 @@ footer.piede ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wr
 .testo-report td{padding:10px 12px;border-top:1px solid var(--linea);vertical-align:top}
 .in-arrivo{background:#FFF6D6;border:1px solid #F0D88A;border-left:6px solid var(--giallo);border-radius:10px;padding:14px 18px;margin:18px 0}
 .in-arrivo p{margin:0}
+
+/* questionari disegnati nel sito */
+.questionario{display:grid;gap:18px}
+.questionario .titolo-pag{font-size:26px;margin:6px 0 0}
+.questionario .desc-pag{margin:0;white-space:pre-line}
+.domanda{border:var(--tratto);border-radius:14px;background:#fff;padding:16px 18px;margin:0;min-width:0}
+.domanda.testo{border:0;background:none;padding:4px 0}
+.domanda.testo h3{font-size:22px;margin:0 0 4px}.domanda.testo p{margin:0;white-space:pre-line}
+.domanda.errore{border-color:#C0392B;box-shadow:0 0 0 3px #F6D5D1}
+.domanda .dom{font-weight:700;font-size:17px;padding:0;margin:0 0 6px}
+.domanda legend.dom{float:left;width:100%}.domanda legend.dom+*{clear:both}
+.domanda .obb{color:#C0392B}
+.domanda .aiuto{font-size:14px;color:var(--ardesia);margin:0 0 10px;white-space:pre-line}
+.scelte{display:grid;gap:8px}
+.scelte.riga{display:flex;flex-wrap:wrap;gap:8px}
+.scelta{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;cursor:pointer;background:var(--bianco,#fff)}
+.scelta:has(input:checked){border-color:var(--notte);background:var(--carta)}
+.scelta input{width:20px;height:20px;margin:0;accent-color:var(--notte);flex:none}
+.scelte.riga .scelta{padding:8px 12px}
+.scelta.altro .testo-in{flex:1;min-width:120px}
+.testo-in{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--notte);border-radius:10px;background:#fff;box-sizing:border-box}
+.testo-in.corto{padding:6px 10px;border-width:1px}
+.scala{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.scala .et{font-size:14px;color:var(--ardesia)}
+.riga-griglia{padding:10px 0;border-top:1px solid var(--linea)}.riga-griglia:first-of-type{border-top:0}
+.riga-griglia .riga{margin:0 0 8px;font-weight:600}
+.barra-avanz{height:8px;border-radius:99px;background:var(--carta);border:1px solid var(--linea);overflow:hidden;margin-bottom:18px}
+.barra-avanz span{display:block;height:100%;background:var(--verde)}
+.nav-q{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}

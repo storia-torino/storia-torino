@@ -76,6 +76,9 @@
   .pill.p-aziendale{background:#e3ebf6}.pill.p-sindacale{background:#f8e1dc}.pill.p-storiografica{background:#e2efe9}.pill.p-politica{background:#efe6f5}
   @media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{max-height:none}}
 </style>
+<!-- funzioni comuni del sito: codice partecipante e registro delle azioni (solo per chi partecipa a un incontro) -->
+<script src="../config.js"></script>
+<script src="../sito.js"></script>
 </head>
 <body>
 <div class="app">
@@ -186,7 +189,7 @@ function popup(p){
 
 const PERSP = {"aziendale/quadri":"p-aziendale","sindacale/operaia":"p-sindacale","storiografica":"p-storiografica","politica":"p-politica"};
 let dFilter = null, dId = null;
-function openDossier(id){ dId = id; dFilter = null; drawDossier(); document.getElementById("dossier").classList.add("open"); }
+function openDossier(id){ dId = id; dFilter = null; R("dossier", id); drawDossier(); document.getElementById("dossier").classList.add("open"); }
 function closeDossier(){ document.getElementById("dossier").classList.remove("open"); }
 function drawDossier(){
   const p = LUOGHI.features.find(f => f.properties.id === dId).properties, d = p.dossier;
@@ -219,13 +222,31 @@ function drawDossier(){
   });
 }
 
+/* Registro delle azioni: attivo solo se la persona ha un codice dell'incontro (vedi sito.js). */
+const ST = window.StorIA || {registra(){}, permesso(){ return true; }};
+const R = (tipo, oggetto, dettaglio) => ST.registra(tipo, oggetto, dettaglio);
+let aperto = null, apertoDa = 0;
+
 const markers = LUOGHI.features.map(f => {
   const p = f.properties, [lon, lat] = f.geometry.coordinates;
   const m = L.circleMarker([lat, lon], {radius:9, color:"#fff", weight:2, fillColor:COL[p.categoria], fillOpacity:.95})
     .bindPopup(popup(p), {maxWidth:300, maxHeight:440, autoPanPaddingTopLeft:[20,60]});
   m.bindTooltip(p.nome, {direction:"top", offset:[0,-8]});
+  m.on("popupopen", () => { aperto = p.id; apertoDa = Date.now(); R("luogo", p.id, {nome: p.nome}); });
+  m.on("popupclose", () => { if (aperto === p.id) R("luogo-chiuso", p.id, {secondi: Math.round((Date.now() - apertoDa) / 1000)}); aperto = null; });
   return {m, p};
 });
+// clic dentro le schede: foto, fonti, video
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.closest(".gal")) R("foto", aperto || "", {didascalia: (a.querySelector("img") || {}).alt || "", url: a.href});
+  else if (a.closest(".src")) R("fonte", aperto || "", {titolo: a.textContent.trim().slice(0, 150), url: a.href});
+  else if (a.closest(".vid")) R("video", aperto || "", {titolo: a.textContent.trim().slice(0, 150)});
+  else if (a.closest("#dossier")) R("dossier-link", dId || "", {titolo: a.textContent.trim().slice(0, 150), url: a.href});
+});
+let tZoom = null;
+map.on("moveend", () => { clearTimeout(tZoom); tZoom = setTimeout(() => { const c = map.getCenter();
+  R("vista", "", {zoom: map.getZoom(), lat: +c.lat.toFixed(4), lon: +c.lng.toFixed(4)}); }, 1500); });
 
 function visible(p){return (!fAg || p.agenti.includes(fAg)) && (!fCat || p.categoria === fCat)}
 
@@ -237,7 +258,7 @@ function render(){
       m.addTo(map); n++;
       const li = document.createElement("li");
       li.innerHTML = `<span class="dot" style="background:${COL[p.categoria]}"></span>${esc(p.nome)}<span class="meta">${CAT_LBL[p.categoria]} · ${p.agenti.map(a => AG[a]).join(", ")}</span>`;
-      li.onclick = () => { map.closePopup(); map.once("moveend", () => m.openPopup()); map.flyTo(m.getLatLng(), 16, {duration:.8}); };
+      li.onclick = () => { R("lista", p.id); map.closePopup(); map.once("moveend", () => m.openPopup()); map.flyTo(m.getLatLng(), 16, {duration:.8}); };
       ul.appendChild(li);
     } else map.removeLayer(m);
   });
@@ -252,7 +273,7 @@ function chips(el, items, get, set){
     b.className = "chip"; b.type = "button";
     b.innerHTML = (col ? `<span class="dot" style="background:${col}"></span>` : "") + lbl;
     b.setAttribute("aria-pressed", String(get() === k));
-    b.onclick = () => { set(k); [...box.children].forEach((c, i) => c.setAttribute("aria-pressed", String(all[i][0] === k))); render(); };
+    b.onclick = () => { R("filtro", el, k || "tutti"); set(k); [...box.children].forEach((c, i) => c.setAttribute("aria-pressed", String(all[i][0] === k))); render(); };
     box.appendChild(b);
   });
 }
@@ -260,6 +281,12 @@ chips("agenti", Object.entries(AG).map(([k, v]) => [k, v, null]), () => fAg, v =
 chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, COL[k]]), () => fCat, v => fCat = v);
 render();
 document.getElementById("nluoghi").textContent = LUOGHI.features.length;
+// chi è in un gruppo senza mappa (es. «solo avatar») non la vede durante l'incontro
+if (!ST.permesso("mappa")) {
+  R("bloccato", "mappa");
+  document.body.insertAdjacentHTML("beforeend", `<div style="position:fixed;inset:0;z-index:5000;background:#E4F1EE;display:grid;place-items:center;padding:24px;text-align:center;font:18px system-ui">
+    <div><p><b>In questo incontro il tuo gruppo non usa la mappa.</b></p><p><a href="../partecipa.html">Torna al tuo percorso</a></p></div></div>`);
+}
 </script>
 <div id="vbox" hidden role="dialog" aria-modal="true" onclick="if(event.target===this)chiudiVideo()">
   <div class="vcard"><div class="vhead"><div><div class="vt"></div><div class="vf"></div></div><button onclick="chiudiVideo()" aria-label="Chiudi">✕</button></div><div class="vframe"></div></div>
