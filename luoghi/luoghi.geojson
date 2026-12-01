@@ -1414,14 +1414,50 @@
    },
    "properties": {
     "id": "L20",
-    "nome": "Ex MOI – Villaggio olimpico (Lingotto)",
+    "nome": "Ex MOI – Mercati Generali e Villaggio olimpico",
     "categoria": "riconvertita",
     "agenti": [
-     "F"
+     "F",
+     "R"
     ],
     "anno_chiave": 2006,
-    "testo_breve": "Gli ex Mercati Generali vicino al Lingotto diventano il villaggio degli atleti per le Olimpiadi invernali del 2006. Dopo i Giochi gran parte degli edifici resta senza un uso stabile e in parte abbandonata. È uno dei luoghi dove si discute l'eredità delle Olimpiadi nella Circoscrizione 8.",
+    "testo_breve": "I Mercati Generali ortofrutticoli all'ingrosso (MOI) di via Giordano Bruno, progettati da Umberto Cuzzi e aperti nel 1933: padiglioni con grandi arcate in cemento e una torre all'ingresso, oggi edificio tutelato. Il mercato resta qui fino al 2001, poi si trasferisce fuori città. Per le Olimpiadi invernali del 2006 accanto alle arcate nasce il villaggio degli atleti: 39 palazzine colorate su progetto di Otto Steidle, coordinato da Benedetto Camerana, unite al Lingotto dalla passerella olimpica. Dopo i Giochi molte restano vuote. Dal marzo 2013 quattro palazzine vengono occupate da rifugiati e richiedenti asilo, fino a oltre 1.200 persone, soprattutto dall'Africa: una delle occupazioni più grandi d'Europa. Il progetto «MOI – Migranti un'Opportunità di Inclusione» (Comune, Regione, Prefettura, Diocesi e Compagnia di San Paolo) trasferisce 806 persone tra il 2017 e il 2019; le ultime due palazzine vengono liberate il 30 luglio 2019. Il 10 maggio 2023 sette palazzine riaprono come residenze a prezzi convenzionati per studenti e giovani lavoratori, con circa 400 posti letto. Per le arcate, vuote da anni, nel 2025 è stato annunciato un grande centro sportivo.",
     "fonti": [
+     {
+      "id": "NL16",
+      "titolo": "Storia di Torino, vol. VIII: i mercati generali di Umberto Cuzzi, 1933 (MuseoTorino, PDF)",
+      "url": "https://www.museotorino.it/resources/pdf/books/149/files/assets/common/downloads/page0468.pdf"
+     },
+     {
+      "id": "NL17",
+      "titolo": "PICCO Architetti, Social Housing Ex MOI (Archilovers, 2023)",
+      "url": "https://www.archilovers.com/projects/319859/social-housing-ex-moi.html"
+     },
+     {
+      "id": "NL18",
+      "titolo": "Il Post, Tensioni all'ex MOI (24/11/2016)",
+      "url": "https://www.ilpost.it/2016/11/24/tensioni-migranti-ex-moi-villaggio-olimpico-torino/"
+     },
+     {
+      "id": "NL19",
+      "titolo": "Regione Piemonte, DGR 29/5/2017 n. 5-5107: protocollo per il progetto MOI (PDF)",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2017/24/attach/dgr_05107_1030_29052017.pdf"
+     },
+     {
+      "id": "NL20",
+      "titolo": "Regione Piemonte, DGR 14/2/2020 n. 1-1012: cronologia delle liberazioni 2018-2019 (PDF)",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2020/09/attach/dgr_01012_1050_14022020.pdf"
+     },
+     {
+      "id": "NL21",
+      "titolo": "CDP e altri, comunicato stampa: inaugurazione delle palazzine ex MOI (10/5/2023, PDF)",
+      "url": "https://www.cdp.it/resources/cms/documents/Comunicato_stampa_n.44_del_10_05_2023_Inaugurazione_ex_MOI.pdf"
+     },
+     {
+      "id": "NL22",
+      "titolo": "Mentelocale, Torino e i progetti di rigenerazione urbana (13/10/2025)",
+      "url": "https://www.mentelocale.it/torino/94499-torino-e-i-progetti-di-rigenerazione-urbana-che-cambieranno-il-volto-della-citt.htm"
+     },
      {
       "id": "INV",
       "titolo": "Wikipedia – XX Giochi olimpici invernali",
@@ -1429,6 +1465,42 @@
      }
     ],
     "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Gabinio.Torino-Mercati_Generali%2C_Via_Giordano_Bruno%2C_Vista_Dell%27ingresso_Con_La_Torre_104B136.jpg/500px-Gabinio.Torino-Mercati_Generali%2C_Via_Giordano_Bruno%2C_Vista_Dell%27ingresso_Con_La_Torre_104B136.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Mercati_Generali,_Via_Giordano_Bruno,_Vista_Dell%27ingresso_Con_La_Torre_104B136.jpg",
+      "didascalia": "L'ingresso dei nuovi Mercati Generali con la torre, verso il 1934",
+      "autore": "Mario Gabinio",
+      "anno": "1934 ca.",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Gabinio.Nuovi_Mercati._Torino-Mercati_Generali%2C_Via_Giordano_Bruno%2C_Vista_Di_Scorcio_Dei_Padiglioni_104B144.jpg/500px-Gabinio.Nuovi_Mercati._Torino-Mercati_Generali%2C_Via_Giordano_Bruno%2C_Vista_Di_Scorcio_Dei_Padiglioni_104B144.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Nuovi_Mercati._Torino-Mercati_Generali,_Via_Giordano_Bruno,_Vista_Di_Scorcio_Dei_Padiglioni_104B144.jpg",
+      "didascalia": "Le arcate dei padiglioni dei Mercati Generali, verso il 1934",
+      "autore": "Mario Gabinio",
+      "anno": "1934 ca.",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Colours_of_the_Village_%28105274192%29.jpg/500px-Colours_of_the_Village_%28105274192%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Colours_of_the_Village_(105274192).jpg",
+      "didascalia": "Le palazzine colorate del Villaggio olimpico, dicembre 2005",
+      "autore": "Marco Scala",
+      "anno": "2005",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
      {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Le_village_olympique_%28Turin%29_%282875110946%29.jpg/500px-Le_village_olympique_%28Turin%29_%282875110946%29.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Le_village_olympique_(Turin)_(2875110946).jpg",
@@ -1464,9 +1536,21 @@
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": "IMG034"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Clocktower_Villaggio-Olimpico-Turin.jpg/500px-Clocktower_Villaggio-Olimpico-Turin.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Clocktower_Villaggio-Olimpico-Turin.jpg",
+      "didascalia": "La torre con l'orologio nell'ex villaggio olimpico, 2022",
+      "autore": "acediscovery",
+      "anno": "2022",
+      "licenza": "CC BY 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
      }
     ],
-    "verificato": "da verificare",
+    "verificato": "sì (MuseoTorino, Regione Piemonte, comunicato CDP 2023; futuro delle arcate da notizia di stampa 2025, da seguire)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
   },
