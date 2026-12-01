@@ -20,9 +20,10 @@ Coordinate: OpenStreetMap Nominatim, 2/11/2026 (© OpenStreetMap contributors, O
 
 | ID | Luogo | Verifica |
 |---|---|---|
-| L01–L03, L05, L08, L09 | Lingotto, Mirafiori, OGR, Piazza San Carlo, Polo del '900, Centro Storico Fiat | sì |
-| L04 | Teatro Nuovo (dossier marcia dei 40mila, 18 materiali) | sì |
-| L06, L07 | Parco Dora, Cittadella Politecnico | parziale |
-| L10–L12 | Ex Incet, Docks Dora, Grattacielo Lancia | da verificare |
-| L13–L22 | Nuvola Lavazza, Officine Grandi Motori, ex Fergat – EUT3, Campus Einaudi, Environment Park, ex Manifattura Tabacchi, ex ThyssenKrupp, ex MOI – Villaggio olimpico, Fondazione Merz, ex Diatto (aggiunti il 27/11/2026 dall'inventario dei siti; coordinate Nominatim) | parziale o da verificare: quasi tutte le fonti sono secondarie |
+| L01–L06, L08–L20, L22–L26 | Tutti i luoghi della mappa | sì: ogni luogo ha una scheda in 8 punti con fonti numerate nella cartella Drive «02.H_Schede luoghi (testi del progetto)», aggiornata il 1/12/2026 |
+| L04, L05 | Teatro Nuovo e Piazza San Carlo, con dossier (marcia dei 40mila; Berlinguer a Torino il 26/9/1980) | sì |
+| L12 | Area Lancia: dal 1/12/2026 comprende anche l'ex L21 Fondazione Merz | sì |
+| L07 | Cittadella Politecnico: dal 1/12/2026 confluita in L25 Spazio MRF | rimosso dalla mappa |
+| L19 | Ex ThyssenKrupp: tono sobrio (Guida), nomi delle vittime e foto da decidere | da confermare |
+| L27 | Michelin (Spina 3): scheda pronta su Drive, entra in mappa quando le coordinate sono verificate | da fare |
 | L23 | Fabbrica del Chinino, Borgo Filadelfia (Circoscrizione 8), con il reel della Circoscrizione 8 incorporato (liberatoria LIB-001 del 27/11/2026); un secondo reel è incorporato su L09 Centro Storico Fiat | parziale |
