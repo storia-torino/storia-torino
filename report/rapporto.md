@@ -4,7 +4,7 @@ sottotitolo: La deindustrializzazione, il patrimonio e i giovani, tra archivi, c
 versione: 0.2
 data: 30 novembre 2026
 stato: In costruzione. Le parti 1–7 e 9–10 sono scritte; i risultati dell'esperimento (parte 8) saranno aggiunti dopo l'ultimo incontro del 9 dicembre 2026.
-modificato: 2026-12-01T17:00:19.901Z
+modificato: 2026-12-01T17:25:38.584Z
 ---
 
 ## Sintesi
@@ -207,7 +207,7 @@ Il questionario «Come vivi la cultura», proposto a tutti i partecipanti, misur
 
 ### 7.1 Disegno
 
-Quattro incontri a Torino, con circa 25 partecipanti tra 18 e 35 anni ciascuno: sabato 26 settembre (Feat House), martedì 17 novembre (Centro Einaudi), mercoledì 2 e mercoledì 9 dicembre (Feat House). I risultati sono restituiti martedì 15 dicembre al Ramo d'Oro, in un evento aperto a tutti i partecipanti. Ogni incontro ha due fasi:
+Quattro incontri a Torino, con circa 25 partecipanti tra 18 e 35 anni ciascuno: sabato 26 settembre (Feat House), martedì 17 novembre (Centro Einaudi), mercoledì 2 e mercoledì 9 dicembre (Feat House). I risultati sono restituiti domenica 13 dicembre al Ramo d'Oro, durante una cena offerta a tutti i partecipanti. Ogni incontro ha due fasi:
 
 1. **individuale**, sul proprio telefono: questionari iniziali, poi conversazione con i personaggi oppure lettura di materiali curati dagli enti, poi il questionario «Com'è andata»;
 2. **collettiva**: la Guida, sul grande schermo, risponde alle domande della sala e presenta i messaggi del progetto; alla fine, il questionario «La tua voce».
@@ -244,7 +244,7 @@ I partecipanti sono identificati solo da un codice pseudonimo (es. S1-07) conseg
 ## 8. Risultati
 
 <div class="in-arrivo" markdown="1">
-**In arrivo. Questa parte sarà completata dopo l'ultimo incontro del 9 dicembre 2026** e presentata all'evento finale del 15 dicembre al Ramo d'Oro. I dati saranno pubblicati in forma aggregata e anonima, insieme al codice delle analisi.
+**In arrivo. Questa parte sarà completata dopo l'ultimo incontro del 9 dicembre 2026** e presentata all'evento finale di domenica 13 dicembre al Ramo d'Oro. I dati saranno pubblicati in forma aggregata e anonima, insieme al codice delle analisi.
 </div>
 
 ### 8.1 Chi ha partecipato
