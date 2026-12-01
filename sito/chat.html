@@ -20,7 +20,7 @@
     <div class="griglia g3" id="schede"></div>
 
     <div class="scheda scura" id="guida" style="margin-top:18px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center">
-      <div class="ritratto" style="background:var(--giallo);color:var(--notte);font-size:48px">?</div>
+      <div class="ritratto" style="background-image:url(img/grafiche/tessere-giallo.svg);color:var(--notte);font-size:48px">?</div>
       <div><p class="etichetta" style="color:var(--giallo)">Sul grande schermo, in sala</p><h3 style="color:#fff">La Guida</h3>
       <p style="margin:6px 0 0">Raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti. Non è nel telefono: la incontri nel momento «tutti insieme».</p></div>
     </div>
@@ -49,9 +49,9 @@
 (function () {
   var S = window.StorIA, C = window.STORIA, esc = S.esc;
   var P = [
-    { id: "riccardo", nome: "Riccardo", ruolo: "La linea di montaggio", colore: "var(--ruggine)", testo: "La fabbrica vista dal reparto: il lavoro alle linee, l'arrivo dal Sud, le lotte, l'autunno del 1980." },
-    { id: "giovanni", nome: "Giovanni", ruolo: "Gli uffici e i capi", colore: "var(--ardesia)", testo: "La fabbrica vista da chi la organizzava: gli uffici, la gerarchia, la marcia del 14 ottobre 1980." },
-    { id: "fatima", nome: "Fatima", ruolo: "La città dopo la fabbrica", colore: "var(--verde)", testo: "Le aree dismesse, le nuove generazioni, cosa resta e cosa nasce nei quartieri di oggi." }
+    { id: "riccardo", nome: "Riccardo", ruolo: "La linea di montaggio", colore: "var(--ruggine)", tessere: "ruggine", testo: "La fabbrica vista dal reparto: il lavoro alle linee, l'arrivo dal Sud, le lotte, l'autunno del 1980." },
+    { id: "giovanni", nome: "Giovanni", ruolo: "Gli uffici e i capi", colore: "var(--ardesia)", tessere: "ardesia", testo: "La fabbrica vista da chi la organizzava: gli uffici, la gerarchia, la marcia del 14 ottobre 1980." },
+    { id: "fatima", nome: "Fatima", ruolo: "La città dopo la fabbrica", colore: "var(--verde)", tessere: "verde", testo: "Le aree dismesse, le nuove generazioni, cosa resta e cosa nasce nei quartieri di oggi." }
   ];
   function link(p) {
     if (!C.appChat) return null;
@@ -66,7 +66,7 @@
       : '<div class="avviso"><b>Le conversazioni si aprono agli incontri.</b> I personaggi sono in fase di preparazione: qui trovi chi sono e come parlarci.</div>';
     document.getElementById("schede").innerHTML = P.map(function (p) {
       var l = link(p);
-      return '<article class="scheda personaggio" id="' + p.id + '"><div class="ritratto" style="background:' + p.colore + '">' + p.nome[0] + "</div>" +
+      return '<article class="scheda personaggio" id="' + p.id + '"><div class="ritratto" style="background-image:url(img/grafiche/tessere-' + p.tessere + '.svg)">' + p.nome[0] + "</div>" +
         "<h3>" + p.nome + '</h3><span class="ruolo">' + esc(p.ruolo) + "</span><p style=\"margin:0\">" + esc(p.testo) + "</p>" +
         (l ? '<a class="btn" data-chat href="' + esc(l) + '">Parla con ' + p.nome + "</a>" : '<span class="btn chiaro" aria-disabled="true">In arrivo</span>') + "</article>";
     }).join("");
