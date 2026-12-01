@@ -98,9 +98,19 @@
      "R",
      "G"
     ],
-    "anno_chiave": null,
-    "testo_breve": "La fabbrica-simbolo della Fiat. Qui i 35 giorni di sciopero (11 settembre–16 ottobre 1980) e, nel gennaio 2011, il referendum sull'accordo: sì al 54%, tra gli operai con 9 voti di scarto.",
+    "anno_chiave": 1939,
+    "testo_breve": "La fabbrica-simbolo della Fiat, inaugurata il 15 maggio 1939 alla presenza di Mussolini e di Giovanni Agnelli e progettata per 22.000 operai su due turni. Qui i 35 giorni di sciopero (11 settembre–16 ottobre 1980) e, nel gennaio 2011, il referendum sull'accordo: sì al 54%, tra gli operai con 9 voti di scarto. Dal 2017 il progetto «Mirafiori dopo il Mito» della Fondazione della Comunità di Mirafiori racconta il quartiere dopo la fabbrica, con un laboratorio, mostre e opere d'arte negli spazi del quartiere (vedi Spazio MRF e via Artom).",
     "fonti": [
+     {
+      "id": "NL14",
+      "titolo": "M. Triulzi, Mirafiori, la storia della fabbrica (l'Automobile ACI, 2025)",
+      "url": "https://www.lautomobile.aci.it/classiche/storie/mirafiori-storia-fabbrica-fiat/"
+     },
+     {
+      "id": "NL15",
+      "titolo": "C. Olmo, Torino 1938-1945: Mirafiori (Mirafiori accordi e lotte, PDF)",
+      "url": "https://www.mirafiori-accordielotte.org/wp-content/uploads/2012/11/Torino-1938-1945-Mirafiori-Carlo-Olmo.pdf"
+     },
      {
       "id": "R17",
       "titolo": "I 35 giorni – FIRSTonline",
@@ -110,6 +120,11 @@
       "id": "R18",
       "titolo": "Referendum 2011 – PMI.it",
       "url": "https://www.pmi.it/?p=196095"
+     },
+     {
+      "id": "NL07",
+      "titolo": "Mirafiori dopo il Mito 2021 (Fondazione della Comunità di Mirafiori)",
+      "url": "https://fondazionemirafiori.it/mirafiori-dopo-il-Mito_2021"
      }
     ],
     "immagini": [
@@ -184,6 +199,54 @@
       "id_liberatoria": "LIB-002",
       "quando": "dopo",
       "id_drive": "https://drive.google.com/file/d/1XLcykp0eDHLc4uszEaAXtfsMFgNSwiLE/view"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Stabilimento_Fiat_Mirafiori%2C_veduta_aerea%2C_Torino_1942_-_san_dl_SAN_IMG-00001319.jpg/500px-Stabilimento_Fiat_Mirafiori%2C_veduta_aerea%2C_Torino_1942_-_san_dl_SAN_IMG-00001319.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Stabilimento_Fiat_Mirafiori,_veduta_aerea,_Torino_1942_-_san_dl_SAN_IMG-00001319.jpg",
+      "didascalia": "Veduta aerea dello stabilimento, 1942 (Archivio Storico Fiat)",
+      "autore": "Sconosciuto",
+      "anno": "1942",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/FiatMirafiori9.jpg/500px-FiatMirafiori9.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:FiatMirafiori9.jpg",
+      "didascalia": "Una delle porte dello stabilimento, 2011",
+      "autore": "SurfAst",
+      "anno": "2011",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG015"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/FiatMirafiori10.jpg/500px-FiatMirafiori10.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:FiatMirafiori10.jpg",
+      "didascalia": "Una strada interna dello stabilimento, 2011",
+      "autore": "SurfAst",
+      "anno": "2011",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG006"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/FiatMirafiori11.jpg/500px-FiatMirafiori11.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:FiatMirafiori11.jpg",
+      "didascalia": "I capannoni di Mirafiori con le Alpi sullo sfondo, 2011",
+      "autore": "SurfAst",
+      "anno": "2011",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG007"
      }
     ],
     "verificato": "sì",
@@ -204,11 +267,27 @@
     "nome": "OGR – Officine Grandi Riparazioni",
     "categoria": "riconvertita",
     "agenti": [
+     "R",
      "F"
     ],
-    "anno_chiave": null,
-    "testo_breve": "Ex officine ferroviarie. Acquistate da Fondazione CRT nel 2013, riaperte come centro di cultura e innovazione il 30 settembre 2017.",
+    "anno_chiave": 1885,
+    "testo_breve": "Le officine dove si riparavano locomotive e carrozze delle ferrovie: progettate nel 1881 dall'ingegnere Callisto Candellero, costruite tra il 1885 e il 1895 su circa 190.000 m² e illuminate con la luce elettrica già dal 1887. Ci lavorano 2.023 persone nel 1889 e 2.400 nel 1909; intorno cresce Borgo San Paolo, che tra il 1901 e il 1911 passa da 4.000 a 20.000 abitanti. Bombardate tre volte tra il 1942 e il 1944, riparano locomotive a vapore fino al 1948 e poi mezzi elettrici; negli anni Settanta gli addetti sono circa mille. Chiudono nel 1992 e il piano regolatore del 1995 ne prevede la demolizione. Si salvano: nel 2011 ospitano la mostra Esperienza Italia 150, nel 2013 la Fondazione CRT le acquista da RFI Sistemi Urbani e il 30 settembre 2017 riaprono come centro di cultura e innovazione.",
     "fonti": [
+     {
+      "id": "NL04",
+      "titolo": "MuseoTorino Magazine, numero dedicato alle OGR (gennaio 2011, PDF)",
+      "url": "https://www.museotorino.it/resources/pdf/magazine/rivista_mt_ogr.pdf"
+     },
+     {
+      "id": "NL05",
+      "titolo": "Officine Grandi Riparazioni, scheda MuseoTorino",
+      "url": "https://www.museotorino.it/view/s/0c94f4572a1341db87e28433fb2ef6db"
+     },
+     {
+      "id": "NL06",
+      "titolo": "OGR, «Com'era com'è» (sito ufficiale)",
+      "url": "https://ogrtorino.it/en/areas/ogr-cult/comera-come"
+     },
      {
       "id": "S18",
       "titolo": "OGR Torino",
@@ -263,9 +342,81 @@
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": "IMG148"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/OGR_-_Officine_Grandi_Riparazioni_%284618216453%29.jpg/500px-OGR_-_Officine_Grandi_Riparazioni_%284618216453%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OGR_-_Officine_Grandi_Riparazioni_(4618216453).jpg",
+      "didascalia": "Una navata delle OGR abbandonate, 2010",
+      "autore": "Fulvio Spada",
+      "anno": "2010",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": "IMG133"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/OGR_-_Officine_Grandi_Riparazioni_%284618830688%29.jpg/500px-OGR_-_Officine_Grandi_Riparazioni_%284618830688%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OGR_-_Officine_Grandi_Riparazioni_(4618830688).jpg",
+      "didascalia": "Colonne e vetrate delle OGR dismesse, 2010",
+      "autore": "Fulvio Spada",
+      "anno": "2010",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": "IMG142"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Officine_Grandi_Riparazioni%2C_Torino%2C_ph_Ernesta_Caviola.jpg/500px-Officine_Grandi_Riparazioni%2C_Torino%2C_ph_Ernesta_Caviola.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Officine_Grandi_Riparazioni,_Torino,_ph_Ernesta_Caviola.jpg",
+      "didascalia": "Il cortile delle OGR nell'anno della mostra Esperienza Italia 150, 2011",
+      "autore": "Ernesta Caviola",
+      "anno": "2011",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": "IMG150"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Interni_EX_OGR.jpg/500px-Interni_EX_OGR.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Interni_EX_OGR.jpg",
+      "didascalia": "La torre dell'acqua e i capannoni nel giorno dell'inaugurazione, 1 ottobre 2017",
+      "autore": "Pmk58",
+      "anno": "2017",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG149"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/OGR_-_Officine_Grandi_Riparazioni_%40_Turin_%2849434022281%29.jpg/500px-OGR_-_Officine_Grandi_Riparazioni_%40_Turin_%2849434022281%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OGR_-_Officine_Grandi_Riparazioni_@_Turin_(49434022281).jpg",
+      "didascalia": "Le OGR riaperte, 2019",
+      "autore": "Guilhem Vellut",
+      "anno": "2019",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG151"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/OGR_-_Officine_Grandi_Riparazioni_%40_Turin_%2849434248042%29.jpg/500px-OGR_-_Officine_Grandi_Riparazioni_%40_Turin_%2849434248042%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OGR_-_Officine_Grandi_Riparazioni_@_Turin_(49434248042).jpg",
+      "didascalia": "Il piazzale delle OGR riaperte, 2019",
+      "autore": "Guilhem Vellut",
+      "anno": "2019",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG152"
      }
     ],
-    "verificato": "sì (URL sito da verificare)",
+    "verificato": "sì (MuseoTorino 2011 e scheda; superficie 190.000 m² secondo MuseoTorino, altre fonti 180.000)",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
    }
   },
@@ -560,7 +711,32 @@
       "url": "https://archivi.polodel900.it/"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Palazzi_Juvarriani.jpg/500px-Palazzi_Juvarriani.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Palazzi_Juvarriani.jpg",
+      "didascalia": "I Quartieri militari juvarriani di via del Carmine, sede del Polo del '900",
+      "autore": "Comunicarecultura",
+      "anno": "2017",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Entrata_Polo_del_%27900.jpg/500px-Entrata_Polo_del_%27900.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Entrata_Polo_del_%27900.jpg",
+      "didascalia": "L'ingresso del Polo del '900",
+      "autore": "Comunicarecultura",
+      "anno": "2017",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "sì",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
    }
@@ -590,7 +766,20 @@
       "url": "https://centrostoricofiat.com/en/archive/"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Pubblicit%C3%A0_525_SS_-_Centro_Storico_Fiat.jpg/500px-Pubblicit%C3%A0_525_SS_-_Centro_Storico_Fiat.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Pubblicit%C3%A0_525_SS_-_Centro_Storico_Fiat.jpg",
+      "didascalia": "Pubblicità d'epoca della Fiat 525 SS (Centro Storico Fiat)",
+      "autore": "Anonimo",
+      "anno": "",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": null
+     }
+    ],
     "verificato": "sì",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
     "video": [
@@ -617,23 +806,76 @@
    },
    "properties": {
     "id": "L10",
-    "nome": "Ex Incet",
+    "nome": "Ex Incet – Open Incet",
     "categoria": "riconvertita",
     "agenti": [
+     "R",
      "F"
     ],
-    "anno_chiave": null,
-    "testo_breve": "Ex fabbrica a Barriera di Milano, oggi spazio di innovazione sociale (Open Incet).",
+    "anno_chiave": 1888,
+    "testo_breve": "Un isolato intero di Barriera di Milano, tra corso Vercelli, piazza Crispi e via Cigna. Qui dal 1888 la ditta dei fratelli Tedeschi produce cavi elettrici: diventerà l'INCET, Industria Nazionale Cavi Elettrici Torino. Nei primi anni Quaranta ha più di 2.000 addetti su 65.200 m², viene colpita dai bombardamenti e i suoi operai partecipano agli scioperi del marzo 1944. Nel 1968 la Pirelli la assorbe e sposta la produzione a Livorno Ferraris; i capannoni restano vuoti fino al 2009 (gli edifici del 1955, passati alla SICME, fino al 2004). Il recupero, con i programmi PISL, PISU e Urban Barriera, si chiude nel 2017: oggi ci sono il Museo Ettore Fico (2014), EDIT, abitazioni, una scuola dell'infanzia e, dalla fine del 2015, Open Incet, centro di innovazione sociale nato da un partenariato pubblico-privato (via Cigna 96/17).",
     "fonti": [
+     {
+      "id": "NL01",
+      "titolo": "A. Primavera, scheda sul complesso INCET (MuseoTorino, PDF)",
+      "url": "https://www.museotorino.it/pdfs/c8/b8/4c/bb/c8b84cbb6fd440d38f42c531ebde2751.pdf"
+     },
+     {
+      "id": "NL02",
+      "titolo": "Open Incet, presentazione del progetto (Cultura e Sviluppo, 2017, PDF)",
+      "url": "https://www.culturaesviluppo.it/wp-content/uploads/2017/09/PresOpenINCET_Alessandria_2ott17.pdf"
+     },
+     {
+      "id": "NL03",
+      "titolo": "Gli scioperi a Torino 1943-1944 (Mirafiori accordi e lotte, PDF)",
+      "url": "https://www.mirafiori-accordielotte.org/wp-content/uploads/2012/11/1943-1944-Gli-scioperi-a-Torino.pdf"
+     },
      {
       "id": "S07",
       "titolo": "Immagini del cambiamento",
       "url": "http://www.immaginidelcambiamento.it"
      }
     ],
-    "immagini": [],
-    "verificato": "da verificare",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/INCET.jpg/500px-INCET.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:INCET.jpg",
+      "didascalia": "La scritta «INCET – Industria Nazionale Cavi Elettrici Torino» conservata nel complesso recuperato",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/INCET_2.jpg/500px-INCET_2.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:INCET_2.jpg",
+      "didascalia": "Gli edifici dell'ex INCET dopo la ristrutturazione",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Facciata_Museo_Ettore_Fico.jpg/500px-Facciata_Museo_Ettore_Fico.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Facciata_Museo_Ettore_Fico.jpg",
+      "didascalia": "Il Museo Ettore Fico negli ex capannoni SICME",
+      "autore": "Pmk58",
+      "anno": "2014",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
+    "verificato": "sì (storia e recupero da MuseoTorino; attività attuale di Open Incet da verificare)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026 (via Cigna 96 int. 17 ricontrollato il 1/12/2026)"
    }
   },
   {
@@ -661,7 +903,44 @@
       "url": "http://www.immaginidelcambiamento.it"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Docks_Dora.jpg/500px-Docks_Dora.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Docks_Dora.jpg",
+      "didascalia": "L'ingresso dei Docks Dora, 2016",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ingresso_Dokcs.jpg/500px-Ingresso_Dokcs.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ingresso_Dokcs.jpg",
+      "didascalia": "La palazzina sotto la tettoia dei Docks Dora, 2016",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Locale_Docks_Dora.jpg/500px-Locale_Docks_Dora.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Locale_Docks_Dora.jpg",
+      "didascalia": "Un vecchio vagone ferroviario riusato come dehors, 2016",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "da verificare",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
    }
@@ -760,7 +1039,44 @@
       "url": "https://it.wikipedia.org/wiki/Nuvola_Lavazza"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/La_Centrale_Lavazza.jpg/500px-La_Centrale_Lavazza.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:La_Centrale_Lavazza.jpg",
+      "didascalia": "La Centrale, ex centrale elettrica oggi spazio eventi della Nuvola Lavazza, 2019",
+      "autore": "AnTOn!0",
+      "anno": "2019",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG046"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Retro_museo_Lavazza.jpg/500px-Retro_museo_Lavazza.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Retro_museo_Lavazza.jpg",
+      "didascalia": "Il retro del Museo Lavazza, 2019",
+      "autore": "AnTOn!0",
+      "anno": "2019",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG047"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Fontana_Lavazza.jpg/500px-Fontana_Lavazza.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fontana_Lavazza.jpg",
+      "didascalia": "La fontana nella piazza della Nuvola, 2022",
+      "autore": "Pmk58",
+      "anno": "2022",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG045"
+     }
+    ],
     "verificato": "parziale (fonti secondarie)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
@@ -887,7 +1203,44 @@
       "url": "https://it.wikipedia.org/wiki/Campus_Luigi_Einaudi"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Campus_Einaudi.jpg/500px-Campus_Einaudi.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Campus_Einaudi.jpg",
+      "didascalia": "Il Campus Luigi Einaudi, 2013",
+      "autore": "Deplaw2012",
+      "anno": "2013",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Campus_Universitario.JPG/500px-Campus_Universitario.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Campus_Universitario.JPG",
+      "didascalia": "L'ingresso del Campus, 2014",
+      "autore": "Pmk58",
+      "anno": "2014",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Luigi_Einaudi_Campus_-_Mole_skyline.jpg/500px-Luigi_Einaudi_Campus_-_Mole_skyline.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Luigi_Einaudi_Campus_-_Mole_skyline.jpg",
+      "didascalia": "Il Campus con la Mole sullo sfondo, 2016",
+      "autore": "Deplaw2012",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "parziale (date Italgas da verificare)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
@@ -917,7 +1270,32 @@
       "url": "https://www.rapporto-rota.it/images/rapporti/docs/2004/9_Trasformazioni-urbane.pdf"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Environment_Park%2C_Torino%2C_Italy.jpg/500px-Environment_Park%2C_Torino%2C_Italy.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Environment_Park,_Torino,_Italy.jpg",
+      "didascalia": "L'ingresso dell'Environment Park, 2022",
+      "autore": "SetteTreSette",
+      "anno": "2022",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Environmental_Park_Torino.jpg/500px-Environmental_Park_Torino.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Environmental_Park_Torino.jpg",
+      "didascalia": "Il prato e la scritta all'ingresso dell'Environment Park, 2014",
+      "autore": "GiraSole",
+      "anno": "2014",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "sì (date); superficie da verificare",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
@@ -952,7 +1330,44 @@
       "url": "https://pininfarina.it/it/progetti/il-progetto-di-riqualificazione-dellex-manifattura-tabacchi/"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Sigaraie_Torino.jpg/500px-Sigaraie_Torino.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Sigaraie_Torino.jpg",
+      "didascalia": "Sigaraie al lavoro nello stabilimento di Regio Parco, 1920",
+      "autore": "Sconosciuto",
+      "anno": "1920",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Torino_manifattura_tabacchi.JPG/500px-Torino_manifattura_tabacchi.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_manifattura_tabacchi.JPG",
+      "didascalia": "La Manifattura Tabacchi nel quartiere Regio Parco, 2007",
+      "autore": "Franco56",
+      "anno": "2007",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Manifattura_Tabacchi.JPG/500px-Manifattura_Tabacchi.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Manifattura_Tabacchi.JPG",
+      "didascalia": "Il portale della Manifattura Tabacchi",
+      "autore": "Pmk58",
+      "anno": "",
+      "licenza": "CC BY 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "parziale (date di fondazione e chiusura da verificare)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026 (punto approssimato: via di accesso)"
    }
@@ -1013,7 +1428,44 @@
       "url": "https://it.wikipedia.org/wiki/XX_Giochi_olimpici_invernali"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Le_village_olympique_%28Turin%29_%282875110946%29.jpg/500px-Le_village_olympique_%28Turin%29_%282875110946%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Le_village_olympique_(Turin)_(2875110946).jpg",
+      "didascalia": "Il Villaggio olimpico del 2006 accanto agli ex Mercati Generali, 2008",
+      "autore": "Jean-Pierre Dalbéra",
+      "anno": "2008",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Ex_Mercati_Generali_%40_Lingotto_%40_Turin_%2849056427988%29.jpg/500px-Ex_Mercati_Generali_%40_Lingotto_%40_Turin_%2849056427988%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ex_Mercati_Generali_@_Lingotto_@_Turin_(49056427988).jpg",
+      "didascalia": "Gli ex Mercati Generali, 2019",
+      "autore": "Guilhem Vellut",
+      "anno": "2019",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Olympic_Village_%40_Lingotto_%40_Turin_%2849056913926%29.jpg/500px-Olympic_Village_%40_Lingotto_%40_Turin_%2849056913926%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Olympic_Village_@_Lingotto_@_Turin_(49056913926).jpg",
+      "didascalia": "Il Villaggio olimpico al Lingotto, 2019",
+      "autore": "Guilhem Vellut",
+      "anno": "2019",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG034"
+     }
+    ],
     "verificato": "da verificare",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
@@ -1043,7 +1495,20 @@
       "url": "https://it.wikipedia.org/wiki/Fondazione_Merz"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg/500px-Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
+      "didascalia": "Uno spazio espositivo della Fondazione Merz, nell'ex centrale termica Lancia, 2024",
+      "autore": "Barbaragerosa",
+      "anno": "2024",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "verificato": "parziale (fonti secondarie)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
    }
@@ -1113,7 +1578,32 @@
       "url": "https://webthesis.biblio.polito.it/13632/1/tesi.pdf"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Ex_fabbr2.png/500px-Ex_fabbr2.png",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ex_fabbr2.png",
+      "didascalia": "L'ex Fabbrica del Chinino oggi",
+      "autore": "Classe 2A, scuola Pertini di Torino",
+      "anno": "2022",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ex_fabbr.png",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ex_fabbr.png",
+      "didascalia": "La facciata dell'ex Fabbrica del Chinino di sera",
+      "autore": "Classe 2A, scuola Pertini di Torino",
+      "anno": "2022",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
     "video": [
      {
       "titolo": "La Fabbrica del Chinino, da vecchia fabbrica a luogo d'incontro",
@@ -1241,6 +1731,147 @@
     ],
     "verificato": "parziale (progetto verificato; punto sulla mappa indicativo del quartiere, non dei singoli scatti)",
     "coord_fonte": "Indicativa: centro di Mirafiori Sud, da confermare con il percorso del walking tour"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.620107,
+     45.028944
+    ]
+   },
+   "properties": {
+    "id": "L25",
+    "nome": "Spazio MRF (ex DAI ed ex Gommatura, Mirafiori)",
+    "categoria": "riconvertita",
+    "agenti": [
+     "R",
+     "F"
+    ],
+    "anno_chiave": 2019,
+    "testo_breve": "Due capannoni dismessi dell'area Fiat, l'ex DAI e l'ex Gommatura, con i loro cortili: circa 10.000 m² in corso Settembrini 164. Oggi ospitano eventi e set cinematografici; sotto la copertura dell'ex DAI il Politecnico ha aperto il Centro del Design. È uno dei luoghi di «Mirafiori dopo il Mito», il progetto della Fondazione della Comunità di Mirafiori coordinato da Giuseppe Berta: partito nel 2017, nel 2019 è diventato un living lab e una mostra al Polo del '900, nel 2021 una mostra diffusa nel quartiere, con opere come IDOLO di Mike Nelson sulla passerella del Sangone.",
+    "fonti": [
+     {
+      "id": "NL07",
+      "titolo": "Mirafiori dopo il Mito 2021 (Fondazione della Comunità di Mirafiori)",
+      "url": "https://fondazionemirafiori.it/mirafiori-dopo-il-Mito_2021"
+     },
+     {
+      "id": "NL08",
+      "titolo": "Mirafiori dopo il Mito, sito del progetto (archivio e catalogo)",
+      "url": "https://mirafioridopoilmito.it/atelier-mirafiori/"
+     },
+     {
+      "id": "NL09",
+      "titolo": "IDOLO di Mike Nelson, passerella sul Sangone (Mirafiori dopo il Mito)",
+      "url": "https://mirafioridopoilmito.it/idolo-mike-nelson/"
+     },
+     {
+      "id": "NL10",
+      "titolo": "Spazio MRF, scheda location (Italy for Movies)",
+      "url": "https://www.italyformovies.com/location/detail/353/spazio-mrf-torino"
+     }
+    ],
+    "immagini": [],
+    "verificato": "parziale (indirizzo e superficie da Italy for Movies; nessuna foto con licenza aperta trovata: solo link)",
+    "coord_fonte": "OpenStreetMap Nominatim, corso Settembrini 164, 1/12/2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.648629,
+     45.015006
+    ]
+   },
+   "properties": {
+    "id": "L26",
+    "nome": "Via Artom (Mirafiori Sud)",
+    "categoria": "riconvertita",
+    "agenti": [
+     "R",
+     "F"
+    ],
+    "anno_chiave": 2003,
+    "testo_breve": "Il quartiere di case popolari costruito per le famiglie arrivate a lavorare in Fiat: le torri di nove piani furono tirate su in un anno, dal 14 aprile 1965 al 14 aprile 1966, con una prefabbricazione pesante già allora considerata superata. Negli anni Novanta via Artom diventa uno dei Programmi di Recupero Urbano più noti d'Italia (protocollo Regione–Comune del 21 luglio 2000), con interventi sulle case, sugli spazi pubblici e di accompagnamento sociale. A fine dicembre 2003 due delle otto torri vengono abbattute. Poco lontano, in via Onorato Vigliani 102, lo Spazio WOW è uno dei luoghi di «Mirafiori dopo il Mito».",
+    "fonti": [
+     {
+      "id": "NL11",
+      "titolo": "S. Caselli, l'Unità, 27 dicembre 2003, p. 10 (torri di via Artom)",
+      "url": "https://archivio.unita.news/assets/main/2003/12/27/page_010.pdf"
+     },
+     {
+      "id": "NL12",
+      "titolo": "C. Quaglio, Le molte storie del Programma di Recupero Urbano di via Artom (PoliTo)",
+      "url": "https://iris.polito.it/bitstream/11583/2965071/1/_Quaglio%2c%20Le%20molte%20storie%20del%20Programma%20di%20Recupero%20Urbano%20di%20Via%20Artom.pdf"
+     },
+     {
+      "id": "NL13",
+      "titolo": "Regione Piemonte, BUR n. 21 del 26/5/2005: PRU via Artom",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2005/21/siste/00000020.htm"
+     },
+     {
+      "id": "NL07",
+      "titolo": "Mirafiori dopo il Mito 2021 (Fondazione della Comunità di Mirafiori)",
+      "url": "https://fondazionemirafiori.it/mirafiori-dopo-il-Mito_2021"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Torino_palazzi_via_Artom.JPG/500px-Torino_palazzi_via_Artom.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_palazzi_via_Artom.JPG",
+      "didascalia": "I palazzi di via Artom, 2012",
+      "autore": "Georgius LXXXIX",
+      "anno": "2012",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Torri_di_Via_Artom.jpg/500px-Torri_di_Via_Artom.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torri_di_Via_Artom.jpg",
+      "didascalia": "Alcune torri del quartiere di via Artom, 2017",
+      "autore": "Falnini",
+      "anno": "2017",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Via_Artom1.jpg/500px-Via_Artom1.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Via_Artom1.jpg",
+      "didascalia": "Un murale sulla facciata di una torre di via Artom, 2019",
+      "autore": "Pmk58",
+      "anno": "2019",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Building_at_number_102_on_Via_Onorato_Vigliani_seen_from_Via_Augustin-Louis_Cauchy%2C_Turin%2C_Italy.jpg/500px-Building_at_number_102_on_Via_Onorato_Vigliani_seen_from_Via_Augustin-Louis_Cauchy%2C_Turin%2C_Italy.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Building_at_number_102_on_Via_Onorato_Vigliani_seen_from_Via_Augustin-Louis_Cauchy,_Turin,_Italy.jpg",
+      "didascalia": "L'edificio di via Onorato Vigliani 102, sede dello Spazio WOW, 2026",
+      "autore": "SetteTreSette",
+      "anno": "2026",
+      "licenza": "CC BY 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
+     }
+    ],
+    "verificato": "sì (date delle torri e dell'abbattimento da l'Unità 27/12/2003; PRU da Regione Piemonte e Quaglio)",
+    "coord_fonte": "OpenStreetMap Nominatim, via Emanuele Artom, 1/12/2026"
    }
   }
  ],
