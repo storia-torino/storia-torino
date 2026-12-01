@@ -440,14 +440,14 @@
     "testo_breve": "14 ottobre 1980: i capi e quadri Fiat, convocati qui dal loro coordinamento, partono in corteo: è la «marcia dei quarantamila» che chiude i 35 giorni.",
     "fonti": [
      {
-      "id": "IlPost2020",
-      "titolo": "Il Post, marcia dei quarantamila",
+      "id": "C10",
+      "titolo": "Il Post, Cosa fu la marcia dei quarantamila (2020)",
       "url": "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"
      },
      {
-      "id": "FIRST2020",
-      "titolo": "FIRSTonline, Accadde oggi (2020)",
-      "url": "https://www.firstonline.info/en/accadde-oggi-la-marcia-dei-40mila-della-fiat-40-anni-fa/"
+      "id": "NL55",
+      "titolo": "FIRSTonline, Accadde oggi: la marcia dei 40mila (2020)",
+      "url": "https://www.firstonline.info/?p=285868"
      }
     ],
     "immagini": [
@@ -486,12 +486,17 @@
      "R"
     ],
     "anno_chiave": 1980,
-    "testo_breve": "Durante i 35 giorni Enrico Berlinguer incontra gli operai ai cancelli di Mirafiori e poi parla in piazza San Carlo. La data dell'incontro varia tra le fonti (25 o 26 settembre).",
+    "testo_breve": "26 settembre 1980: la mattina Enrico Berlinguer è ai cancelli di Mirafiori e dice che il PCI sosterrà un'eventuale occupazione; la sera parla qui, davanti a una folla «davvero immensa» (l'Unità).",
     "fonti": [
      {
-      "id": "Panorama",
-      "titolo": "Panorama – Mirafiori",
-      "url": "https://www.panorama.it/attualita/economia/chiusura-mirafiori-agnelli-torino-fiat"
+      "id": "NL51",
+      "titolo": "l'Unità, 28 settembre 1980, p. 15",
+      "url": "https://archivio.unita.news/assets/main/1980/09/28/page_015.pdf"
+     },
+     {
+      "id": "C10",
+      "titolo": "Il Post, Cosa fu la marcia dei quarantamila (2020)",
+      "url": "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"
      }
     ],
     "immagini": [
@@ -520,8 +525,9 @@
       "id_drive": ""
      }
     ],
-    "verificato": "sì (date discordanti)",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "verificato": "sì (data 26/9 confermata da l'Unità)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
+    "dossier": "dossier/L05-berlinguer-1980.json"
    }
   },
   {
@@ -544,19 +550,24 @@
     "testo_breve": "Il parco nasce sulla Spina 3, dove sorgevano le Ferriere Fiat e la Michelin. È diviso in cinque lotti: Vitali, Ingest e Valdocco prendono il nome dalle Ferriere, poi Michelin e Mortara. I primi tre aprono nella primavera 2011, Mortara nel 2012. Restano la tettoia del capannone di strippaggio, oggi piazza coperta e skatepark, i pilastri dell'Ingest e la torre evaporativa Michelin, visibile da tutto il parco.",
     "fonti": [
      {
-      "id": "R13",
-      "titolo": "Postfordismo e trasformazione urbana (IRES 2016)",
-      "url": "https://iris.polito.it/retrieve/e384c42f-3e02-d4b2-e053-9f05fe0a1d67/testo%20completo.pdf"
+      "id": "NL70",
+      "titolo": "«Il nuovo Parco Dora - Spina 3 a Torino», articolo di progetto (premio International Architecture Award 2012), PDF Archilovers",
+      "url": "https://cdn.archilovers.com/projects/8ca7bf57-7fb3-43ff-b0b9-6690781fe8c0.pdf"
      },
      {
-      "id": "XD2",
-      "titolo": "D. Robotti, Parco Dora: la valle dell'acciaio (2015)",
-      "url": "https://www.vd.ch/fileadmin/user_upload/organisation/chancellerie/ACV/fichiers_pdf/colloque-AAA-2015/col-2015-7e-AAA-Present-Diego-Robotti.pdf"
+      "id": "NL72",
+      "titolo": "Tesi di laurea magistrale, Politecnico di Torino (storia delle Ferriere Piemontesi e dell'area Vitali, con cartografia 1923 e 1952)",
+      "url": "https://webthesis.biblio.polito.it/19809/1/tesi.pdf"
      },
      {
-      "id": "web",
-      "titolo": "Parco Dora, italia.it (Ministero del Turismo)",
-      "url": "https://www.italia.it/it/piemonte/torino/parco-dora"
+      "id": "NL69",
+      "titolo": "«Parco Dora», scheda di progetto (Latz + Partner con Città di Torino), Architonic",
+      "url": "https://www.architonic.com/es/pr/parco-dora/5101739"
+     },
+     {
+      "id": "NL68",
+      "titolo": "«Parco Dora», Turismo Torino e Provincia",
+      "url": "https://turismotorino.org/it/decouvrir/a-voir-a-faire/outdoor/parco-dora"
      }
     ],
     "immagini": [
@@ -645,38 +656,9 @@
       "id_drive": "IMG075"
      }
     ],
-    "verificato": "sì (lotti e date: fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     7.618614,
-     45.030436
-    ]
-   },
-   "properties": {
-    "id": "L07",
-    "nome": "Cittadella Politecnico – Mirafiori",
-    "categoria": "riconvertita",
-    "agenti": [
-     "F"
-    ],
-    "anno_chiave": 2011,
-    "testo_breve": "Dal 2011 il Politecnico porta in un'area dello stabilimento di Mirafiori la Cittadella del Design e della Mobilità.",
-    "fonti": [
-     {
-      "id": "R13",
-      "titolo": "Postfordismo e trasformazione urbana (IRES 2016)",
-      "url": "https://iris.polito.it/retrieve/e384c42f-3e02-d4b2-e053-9f05fe0a1d67/testo%20completo.pdf"
-     }
-    ],
-    "immagini": [],
-    "verificato": "parziale",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -698,16 +680,26 @@
      "F"
     ],
     "anno_chiave": null,
-    "testo_breve": "Sede di Fondazione Gramsci (fondo Fiom Mirafiori) e Istoreto. Il portale 9CentRo dà accesso ai fondi digitalizzati.",
+    "testo_breve": "Il centro culturale che riunisce gli archivi del Novecento torinese: qui si conservano le carte dei sindacati, dei partiti e degli istituti che hanno raccontato la Torino della fabbrica.",
     "fonti": [
      {
-      "id": "S05",
-      "titolo": "Fondazione Gramsci Torino",
-      "url": "http://www.gramscitorino.it"
+      "id": "NM35",
+      "titolo": "«Nasce a Torino il Polo del '900», comunicato stampa, 22 aprile 2016 (Urbanpromo)",
+      "url": "https://urbanpromo.it/content/uploads/sites/9/2016/09/CS-Nasce-aTorino-ilPolodel900.pdf"
+     },
+     {
+      "id": "NM33",
+      "titolo": "Regione Piemonte, Deliberazione del Consiglio regionale 8 marzo 2016 n. 125-8327, costituzione della Fondazione Polo del '900",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2016/11/attach/dcr125.pdf"
+     },
+     {
+      "id": "NM34",
+      "titolo": "Polo del '900, Carta dei servizi (enti partner e soci fondatori)",
+      "url": "https://history.polodel900.it/wp-content/uploads/2019/02/Carta-dei-servizi-Polo-del-900-1.pdf"
      },
      {
       "id": "S06",
-      "titolo": "9CentRo – Polo del '900",
+      "titolo": "9CentRo — archivi del Polo del '900",
       "url": "https://archivi.polodel900.it/"
      }
     ],
@@ -737,8 +729,9 @@
       "id_drive": null
      }
     ],
-    "verificato": "sì",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -758,11 +751,21 @@
      "G"
     ],
     "anno_chiave": null,
-    "testo_breve": "Archivio storico dell'azienda: inventari online del fondo Relazioni esterne 1955–1997.",
+    "testo_breve": "Il museo e l'archivio dell'azienda, nell'edificio liberty che nel 1907 ampliò le prime officine Fiat di corso Dante: qui la storia di Torino è raccontata dal punto di vista dell'impresa.",
     "fonti": [
      {
+      "id": "NM36",
+      "titolo": "«Centro Storico Fiat», Turismo Torino e Provincia",
+      "url": "https://www.turismotorino.org/en/centro-storico-fiat"
+     },
+     {
+      "id": "NM37",
+      "titolo": "«Centro Storico Fiat», Museionline",
+      "url": "https://www.museionline.info/musei/centro-storico-fiat"
+     },
+     {
       "id": "S08",
-      "titolo": "Archivio Storico Fiat",
+      "titolo": "Archivio Storico Fiat — inventari online",
       "url": "https://centrostoricofiat.com/en/archive/"
      }
     ],
@@ -780,7 +783,7 @@
       "id_drive": null
      }
     ],
-    "verificato": "sì",
+    "verificato": "sì (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
     "video": [
      {
@@ -792,7 +795,8 @@
       "id_liberatoria": "LIB-001",
       "incorpora": true
      }
-    ]
+    ],
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -895,12 +899,27 @@
      "F"
     ],
     "anno_chiave": null,
-    "testo_breve": "Ex magazzini a Barriera di Milano, oggi spazi per arte, musica e laboratori.",
+    "testo_breve": "I magazzini generali costruiti accanto alla ferrovia e alla cinta daziaria nel 1912, dove arrivavano le merci della città industriale: oggi ci si va per concerti, studi d'artista, graffiti e ristoranti.",
     "fonti": [
      {
-      "id": "S07",
-      "titolo": "Immagini del cambiamento",
-      "url": "http://www.immaginidelcambiamento.it"
+      "id": "NL86",
+      "titolo": "Città di Torino, catalogo dei beni culturali architettonici: «Docks Dora, via Valprato 68», MuseoTorino, libro 151",
+      "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0550.pdf"
+     },
+     {
+      "id": "NL88",
+      "titolo": "«Woc – È finita!», scheda evento Docks 74, Artribune (storia del complesso)",
+      "url": "https://www.artribune.com/mostre-evento-arte/woc-e-finita"
+     },
+     {
+      "id": "NL91",
+      "titolo": "«Pane, burro e acciughe in una vecchia fabbrica di vermouth: la cucina di Alberto Fluttero ai Docks Dora», L'Espresso, 8 ottobre 2026",
+      "url": "https://lespresso.it/c/magazine/2026/10/08/pane-burro-e-acciughe-in-una-vecchia-fabbrica-di-vermouth-la-cucina-di-alberto-fluttero-ai-docks-dora/65136"
+     },
+     {
+      "id": "NL89",
+      "titolo": "«C'erano una volta i Docks Dora di Torino…», Artribune (centenario degli ex magazzini)",
+      "url": "https://www.artribune.com/?p=64217"
      }
     ],
     "immagini": [
@@ -941,8 +960,9 @@
       "id_drive": null
      }
     ],
-    "verificato": "da verificare",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -956,19 +976,34 @@
    },
    "properties": {
     "id": "L12",
-    "nome": "Grattacielo Lancia",
+    "nome": "Area Lancia – grattacielo e Fondazione Merz",
     "categoria": "riconvertita",
     "agenti": [
-     "R",
-     "G"
+     "G",
+     "R"
     ],
-    "anno_chiave": null,
-    "testo_breve": "Torre dell'area Lancia a Borgo San Paolo: dalla produzione automobilistica a uffici e residenze.",
+    "anno_chiave": 1954,
+    "testo_breve": "In Borgo San Paolo la Lancia costruiva automobili: della fabbrica restano un grattacielo a ponte sulla strada, oggi uffici e spazio per l'arte, e la vecchia centrale termica diventata la Fondazione Merz.",
     "fonti": [
      {
-      "id": "S07",
-      "titolo": "Immagini del cambiamento",
-      "url": "http://www.immaginidelcambiamento.it"
+      "id": "NM10",
+      "titolo": "Politecnico di Torino, Anatomia urbana, scheda IN 124 «Stabilimento Lancia» (corso Peschiera, corso Racconigi, via Cumiana)",
+      "url": "https://anatomiaurbana.polito.it/schede_ED/IN_124.pdf"
+     },
+     {
+      "id": "NM08",
+      "titolo": "MuseoTorino, scheda del grattacielo Lancia (costruito da Nino Rosani tra il 1954 e il 1957 per Gianni Lancia)",
+      "url": "https://museotorino.it/view/s/9a67d1e643cc403b8846056ed04f09f2"
+     },
+     {
+      "id": "NM09",
+      "titolo": "«Nasce Spazio Lancia a Torino. Uno storico grattacielo rivive grazie ad arte e cultura», Artribune, febbraio 2019",
+      "url": "https://www.artribune.com/arti-visive/arte-contemporanea/2019/02/nasce-spazio-lancia-a-torino-uno-storico-grattacielo-rivive-grazie-ad-arte-e-cultura/"
+     },
+     {
+      "id": "NM11",
+      "titolo": "G. Fassiano, C. Roluti, B. Giardino, «Fondazione Merz», scheda di progetto, Divisare",
+      "url": "https://divisare.com/projects/111839-giovanni-fassiano-cesare-roluti-beppe-giardino-fondazione-merz"
      }
     ],
     "immagini": [
@@ -1007,10 +1042,23 @@
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": "IMG024"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg/500px-Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
+      "didascalia": "Uno spazio espositivo della Fondazione Merz, nell'ex centrale termica Lancia, 2024",
+      "autore": "Barbaragerosa",
+      "anno": "2024",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": null
      }
     ],
-    "verificato": "da verificare",
-    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1031,12 +1079,27 @@
      "F"
     ],
     "anno_chiave": 2018,
-    "testo_breve": "Nel quartiere Aurora, dove c'era una centrale elettrica di fine Ottocento, Lavazza ha costruito la sua sede: uffici, museo, una scuola di design e i resti di una basilica paleocristiana emersi negli scavi. Aperta nel 2018. Un esempio di impresa privata che rigenera un'area dismessa in un quartiere popolare.",
+    "testo_breve": "La sede di Lavazza costruita sull'area di una vecchia centrale elettrica in Aurora: uffici, museo, una scuola di design e, sotto, i resti di una basilica di sedici secoli fa.",
     "fonti": [
      {
-      "id": "INV",
-      "titolo": "Wikipedia – Nuvola Lavazza",
-      "url": "https://it.wikipedia.org/wiki/Nuvola_Lavazza"
+      "id": "NL93",
+      "titolo": "«Nuvola Lavazza. A Torino un nuovo spazio polifunzionale di 30mila mq in un'ex centrale elettrica», Artribune, 2018",
+      "url": "https://www.artribune.com/?p=540402"
+     },
+     {
+      "id": "NL97",
+      "titolo": "Archivio storico Lavazza, «From Factory to Nuvola» (mostra online con foto dell'area ex Enel 2011)",
+      "url": "https://archiviostorico.lavazza.com/en/from-factory-to-nuvola"
+     },
+     {
+      "id": "NL94",
+      "titolo": "«Inaugurazione Nuvola Lavazza», fotogalleria Sky TG24, 12 aprile 2018",
+      "url": "https://tg24.sky.it/cronaca/2018/04/12/inaugurazione-nuvola-lavazza"
+     },
+     {
+      "id": "NL95",
+      "titolo": "«La Nuvola: nuova sede per Lavazza a Torino», Dissapore, 2018",
+      "url": "https://www.dissapore.com/notizie/torino-la-nuvola-lavazza-inaugurata-nuova-sede/"
      }
     ],
     "immagini": [
@@ -1077,8 +1140,9 @@
       "id_drive": "IMG045"
      }
     ],
-    "verificato": "parziale (fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1099,17 +1163,27 @@
      "R"
     ],
     "anno_chiave": 1971,
-    "testo_breve": "Prima officine Ansaldi, poi Fiat Grandi Motori: qui si costruivano motori per navi e treni. La dismissione inizia nel 1971. Oggi è un cantiere lento: a nord un supermercato e un hub logistico, a sud un parco, residenze e uno studentato. La bonifica dal cromo esavalente rallenta i lavori.",
+    "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi un cantiere che va avanti piano.",
     "fonti": [
      {
-      "id": "NB10",
-      "titolo": "Casaland – OGM Aurora, riqualificazione 2026",
-      "url": "https://www.casaland.it/ogm-aurora-torino-riqualificazione-2026/"
+      "id": "NM14",
+      "titolo": "C. Cabodi, N. Caruso, S. Mela, E. Pede, C. Rossignolo, S. Saccomani, «Aurora: a sud di Torino Nord», Politecnico di Torino, 2020",
+      "url": "https://iris.polito.it/bitstream/11583/2918136/1/Aurora-a-sud-di-Torino-nord.pdf"
      },
      {
-      "id": "INV",
-      "titolo": "TorinoCronaca – riqualificazione a rilento",
-      "url": "https://www.torinocronaca.it/news/torino/593023/aurora-ex-officine-grandi-motori-riqualificazione-a-rilento-per-demolizioni-e-bonifiche.html"
+      "id": "NM17",
+      "titolo": "C. Dorato, L. Rosso, «Oltre la fabbrica. Un progetto di riqualificazione delle ex OGM», tesi magistrale, Politecnico di Torino, 2024/25",
+      "url": "https://webthesis.biblio.polito.it/36650/1/tesi.pdf"
+     },
+     {
+      "id": "NM15",
+      "titolo": "«Torino e i progetti di rigenerazione urbana che cambieranno il volto della città», Mentelocale",
+      "url": "https://www.mentelocale.it/torino/94499-torino-e-i-progetti-di-rigenerazione-urbana-che-cambieranno-il-volto-della-citt.htm"
+     },
+     {
+      "id": "NM16",
+      "titolo": "«OGM Aurora, riqualificazione 2026», Casaland (notizia immobiliare)",
+      "url": "https://www.casaland.it/ogm-aurora-torino-riqualificazione-2026/"
      }
     ],
     "immagini": [
@@ -1138,8 +1212,9 @@
       "id_drive": ""
      }
     ],
-    "verificato": "parziale (fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1160,22 +1235,33 @@
      "F"
     ],
     "anno_chiave": 1977,
-    "testo_breve": "Fabbrica Fiat di ruote e radiatori in Borgo San Paolo, chiusa nel 1977 e recuperata a metà anni Novanta per laboratori artigiani e servizi. Ospita l'Ecomuseo urbano della Circoscrizione 3, riaperto il 22 settembre 2026 con il Politecnico: un luogo dove la memoria del quartiere operaio si raccoglie e si racconta.",
+    "testo_breve": "Una fabbrica di ruote e radiatori per auto in Borgo San Paolo che, dopo la chiusura, è diventata la casa della memoria del quartiere: l'Ecomuseo urbano della Circoscrizione 3.",
     "fonti": [
      {
+      "id": "NM19",
+      "titolo": "Politecnico di Torino, Anatomia urbana, scheda IN 115 «Stabilimento FERGAT, via Millio 20»",
+      "url": "https://anatomiaurbana.polito.it/schede_ED/IN_115.pdf"
+     },
+     {
       "id": "NB06",
-      "titolo": "MuseoTorino – Fergat",
+      "titolo": "MuseoTorino, schede dei luoghi (es. Fergat, Linea 2 e Variante 200) e API",
       "url": "https://www.museotorino.it/view/s/8c6bd210c09c4e84b385287adb23cb45"
      },
      {
-      "id": "ND10",
-      "titolo": "Politecnico – riapre l'Ecomuseo EUT3",
+      "id": "NM18",
+      "titolo": "Politecnico di Torino, «Riapre l'Ecomuseo Urbano EUT3 della Circoscrizione 3», Poliflash, 23 settembre 2026",
       "url": "https://www.polito.it/ateneo/comunicazione-e-ufficio-stampa/poliflash/riapre-l-ecomuseo-urbano-eut3-della-circoscrizione-3-un"
+     },
+     {
+      "id": "NM20",
+      "titolo": "Circoscrizione 3, deliberazione 28/2026 del 10 giugno 2026, «Gestione condivisa dell'Ecomuseo urbano di via Millio»",
+      "url": "https://decentramento.comune.torino.it/circoscrizione3/media/475/download"
      }
     ],
     "immagini": [],
-    "verificato": "sì (date); parziale (usi attuali)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1195,12 +1281,27 @@
      "F"
     ],
     "anno_chiave": 2012,
-    "testo_breve": "Sull'area di un'ex officina del gas lungo la Dora, l'Università di Torino apre nel 2012 il campus di giurisprudenza e scienze politiche e sociali, progettato dallo studio Foster. Dove si produceva energia per la città industriale oggi studiano migliaia di giovani: è il volto «città universitaria» della Torino post-Fiat.",
+    "testo_breve": "Dove l'Italgas produceva e stoccava il gas per la città, dal 2012 c'è il campus di diritto, scienze politiche ed economico-sociali dell'Università: il volto «città universitaria» della Torino dopo la Fiat.",
     "fonti": [
      {
-      "id": "INV",
-      "titolo": "Wikipedia – Campus Luigi Einaudi",
-      "url": "https://it.wikipedia.org/wiki/Campus_Luigi_Einaudi"
+      "id": "NM02",
+      "titolo": "«Campus Einaudi», scheda progetto, Infobuild (2012)",
+      "url": "https://www.infobuild.it/?p=385461"
+     },
+     {
+      "id": "NM03",
+      "titolo": "«Campus Luigi Einaudi», Infobuildenergia (storia dell'area ex Italgas)",
+      "url": "https://www.infobuildenergia.it/?p=64468"
+     },
+     {
+      "id": "NM06",
+      "titolo": "Tesi di laurea, Politecnico di Torino, sulle Officine Vanchiglia e i gasometri Italgas di corso Regina Margherita",
+      "url": "https://webthesis.biblio.polito.it/10153/1/tesi.pdf"
+     },
+     {
+      "id": "NM04",
+      "titolo": "Foster + Partners, «Campus Luigi Einaudi», scheda di progetto, Divisare",
+      "url": "https://divisare.com/projects/239439-foster-partners-campus-luigi-einaudi"
      }
     ],
     "immagini": [
@@ -1241,8 +1342,9 @@
       "id_drive": null
      }
     ],
-    "verificato": "parziale (date Italgas da verificare)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1262,12 +1364,27 @@
      "G"
     ],
     "anno_chiave": 2000,
-    "testo_breve": "Su parte dell'area siderurgica Teksid, nella Spina 3, nasce tra il 1997 e il 2000 un parco tecnologico per le imprese dell'ambiente, costruito anche con fondi europei. È uno dei primi tentativi di sostituire l'acciaio con l'innovazione nello stesso luogo.",
+    "testo_breve": "Dove le Ferriere Fiat fondevano l'acciaio, alla fine degli anni Novanta nasce un parco tecnologico per le imprese dell'ambiente: una delle prime scommesse di Torino sul «dopo fabbrica».",
     "fonti": [
      {
-      "id": "NB01",
-      "titolo": "Rapporto Rota 2004 – Trasformazioni urbane",
-      "url": "https://www.rapporto-rota.it/images/rapporti/docs/2004/9_Trasformazioni-urbane.pdf"
+      "id": "NL80",
+      "titolo": "«Environment Park», Atlas Landscapefor (area Valdocco, Spina 3)",
+      "url": "https://atlas.landscapefor.eu/category/parco-naturale/poi/7115-area-valdocco/6773-environment-park/"
+     },
+     {
+      "id": "NL72",
+      "titolo": "Tesi di laurea magistrale, Politecnico di Torino (storia delle Ferriere Piemontesi e dell'area Vitali, con cartografia 1923 e 1952)",
+      "url": "https://webthesis.biblio.polito.it/19809/1/tesi.pdf"
+     },
+     {
+      "id": "NL81",
+      "titolo": "B. Camerana, A. Piovano, «Environment Park», scheda di progetto, Divisare",
+      "url": "https://divisare.com/projects/124259-benedetto-camerana-alberto-piovano-environment-park"
+     },
+     {
+      "id": "NL83",
+      "titolo": "Environment Park, Bilancio di mandato 2014-2016",
+      "url": "https://www.envipark.com/wp-content/uploads/2021/09/Bilancio-di-mandato-2014-2016-peremail.pdf"
      }
     ],
     "immagini": [
@@ -1296,8 +1413,9 @@
       "id_drive": null
      }
     ],
-    "verificato": "sì (date); superficie da verificare",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1317,17 +1435,27 @@
      "F"
     ],
     "anno_chiave": 2026,
-    "testo_breve": "Storica manifattura statale dei tabacchi al Regio Parco. Chiusa da anni, è al centro di un progetto per un polo culturale, archivistico e universitario con studentati. Le demolizioni delle parti non storiche sono previste tra novembre 2026 e gennaio 2027.",
+    "testo_breve": "La fabbrica di Stato dei tabacchi, voluta dal re nel Settecento, dove per due secoli lavorarono soprattutto donne: chiusa nel 1996, oggi diventa un polo per gli archivi, la cultura e l'università.",
     "fonti": [
      {
-      "id": "NB10",
-      "titolo": "Mole24 – demolizioni ex Manifattura Tabacchi",
-      "url": "https://mole24.it/2026/10/02/lavori-demolizione-ex-manifattura-tabacchi-di-torino/"
+      "id": "NM21",
+      "titolo": "Regione Piemonte, «Un nuovo distretto culturale per Torino» (storia della Manifattura Tabacchi e protocollo 2022)",
+      "url": "https://www.regione.piemonte.it/web/node/14890"
      },
      {
-      "id": "INV",
-      "titolo": "Pininfarina – progetto di riqualificazione",
-      "url": "https://pininfarina.it/it/progetti/il-progetto-di-riqualificazione-dellex-manifattura-tabacchi/"
+      "id": "NM23",
+      "titolo": "Città di Torino, Consiglio comunale, allegato alla deliberazione 2014 06345 (inquadramento storico del Regio Parco e della Manifattura)",
+      "url": "https://servizi.comune.torino.it/consiglio/prg/documenti1/atti/allegati/201406345_1.pdf"
+     },
+     {
+      "id": "NM25",
+      "titolo": "Regione Piemonte, DGR 39-7708 del 13 novembre 2023 (accordo per la riqualificazione della ex Manifattura Tabacchi)",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2023/46/attach/dgr_07708_1030_13112023.pdf"
+     },
+     {
+      "id": "NM24",
+      "titolo": "M. C. Voci, «Ex Manifattura Tabacchi, a virtuous example of public-private collaboration», Il Sole 24 Ore",
+      "url": "https://en.ilsole24ore.com/art/former-tobacco-factory-virtuous-example-of-public-private-collaboration-AH8HIIE"
      }
     ],
     "immagini": [
@@ -1368,8 +1496,9 @@
       "id_drive": null
      }
     ],
-    "verificato": "parziale (date di fondazione e chiusura da verificare)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026 (punto approssimato: via di accesso)"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026 (punto approssimato: via di accesso)",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1393,14 +1522,30 @@
     "testo_breve": "Nella notte tra il 5 e il 6 dicembre 2007 un incendio sulla linea 5 dell'acciaieria uccide sette operai. È la ferita più recente del lavoro industriale torinese. L'area è destinata a parco dal 2024 e la bonifica dovrebbe durare fino al 2029.",
     "fonti": [
      {
-      "id": "INV",
-      "titolo": "TorinOggi – un anno dopo l'avvio dei lavori",
-      "url": "https://www.torinoggi.it/2025/10/23/leggi-notizia/argomenti/attualita-8/articolo/ad-un-anno-dal-via-dei-lavori-ancora-aperta-la-ferita-thyssen-bonifiche-lente-e-dubbi-sul-futuro-d.html"
+      "id": "NM38",
+      "titolo": "«La storia del rogo della ThyssenKrupp», Il Post, 16 aprile 2011",
+      "url": "https://www.ilpost.it/2011/04/16/la-storia-del-rogo-della-thyssenkrupp/"
+     },
+     {
+      "id": "NM40",
+      "titolo": "«L'incidente della Thyssenkrupp di Torino e le lunghe battaglie legali», Geopop, 24 febbraio 2025",
+      "url": "https://www.geopop.it/lincidente-della-thyssenkrupp-di-torino-e-le-lunghe-battaglie-legali/"
+     },
+     {
+      "id": "NM39",
+      "titolo": "«Thyssen, Cassazione conferma condanne», AGI, 13 maggio 2016",
+      "url": "https://agi.it/cronaca/2016/05/13/news/thyssen_cassazione_conferma_condanne-773323"
+     },
+     {
+      "id": "NM41",
+      "titolo": "«Cromo esavalente a Torino 88 volte superiore ai limiti di legge: è iniziata la bonifica parziale all'ex ThyssenKrupp», GreenMe",
+      "url": "https://www.greenme.it/?p=1195554"
      }
     ],
     "immagini": [],
-    "verificato": "parziale (data del rogo da fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì, tono da confermare (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1457,11 +1602,6 @@
       "id": "NL22",
       "titolo": "Mentelocale, Torino e i progetti di rigenerazione urbana (13/10/2025)",
       "url": "https://www.mentelocale.it/torino/94499-torino-e-i-progetti-di-rigenerazione-urbana-che-cambieranno-il-volto-della-citt.htm"
-     },
-     {
-      "id": "INV",
-      "titolo": "Wikipedia – XX Giochi olimpici invernali",
-      "url": "https://it.wikipedia.org/wiki/XX_Giochi_olimpici_invernali"
      }
     ],
     "immagini": [
@@ -1559,49 +1699,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     7.642805,
-     45.062092
-    ]
-   },
-   "properties": {
-    "id": "L21",
-    "nome": "Fondazione Merz (ex centrale termica Lancia)",
-    "categoria": "riconvertita",
-    "agenti": [
-     "G"
-    ],
-    "anno_chiave": 2005,
-    "testo_breve": "La centrale termica degli stabilimenti Lancia di Borgo San Paolo, degli anni Trenta, diventa nel 2005 la sede della Fondazione Merz per l'arte contemporanea. Un piccolo edificio industriale che racconta il passaggio dalla fabbrica alla cultura.",
-    "fonti": [
-     {
-      "id": "INV",
-      "titolo": "Wikipedia – Fondazione Merz",
-      "url": "https://it.wikipedia.org/wiki/Fondazione_Merz"
-     }
-    ],
-    "immagini": [
-     {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg/500px-Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_-_Fondazione_Merz_-_2024-09-19_15-41-04_001.jpg",
-      "didascalia": "Uno spazio espositivo della Fondazione Merz, nell'ex centrale termica Lancia, 2024",
-      "autore": "Barbaragerosa",
-      "anno": "2024",
-      "licenza": "CC BY-SA 4.0",
-      "fonte": "Wikimedia Commons",
-      "id_liberatoria": null,
-      "quando": "dopo",
-      "id_drive": null
-     }
-    ],
-    "verificato": "parziale (fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      7.65073,
      45.0709
     ]
@@ -1614,22 +1711,28 @@
      "F"
     ],
     "anno_chiave": 2026,
-    "testo_breve": "Edificio del 1905 progettato da Pietro Fenoglio per le automobili Diatto, poi SNIA Viscosa, infine uffici comunali fino al 2012. Con l'accordo dell'8 luglio 2026 tra Città e Politecnico diventerà uno studentato da 600 posti e un luogo di comunità per il quartiere Cenisia.",
+    "testo_breve": "Una delle prime fabbriche di automobili di Torino, poi uffici del Comune, che il Politecnico vuole trasformare in uno spazio per i giovani del quartiere.",
     "fonti": [
      {
-      "id": "NB10",
-      "titolo": "TorinoTechMap – il Politecnico trasforma le ex fabbriche di Cenisia",
-      "url": "https://torinotechmap.it/notizie/il-politecnico-di-torino-trasforma-le-ex-fabbriche-di-cenisia-in-un-hub-universitario-aperto-alla-citta/"
+      "id": "NM28",
+      "titolo": "Politecnico di Torino, capitolo «Ex Diatto, ex Westinghouse, due casi emblematici per le politiche di rivitalizzazione delle aree industrial",
+      "url": "https://iris.polito.it/retrieve/handle/11583/2645510/320325/capitolo_ex_diatto.pdf"
      },
      {
-      "id": "INV",
-      "titolo": "Politecnico – capitolo sull'ex Diatto",
-      "url": "https://iris.polito.it/retrieve/handle/11583/2645510/320325/capitolo_ex_diatto.pdf"
+      "id": "NM27",
+      "titolo": "Politecnico di Torino, comunicato stampa «Nasce un nuovo spazio dedicato ai giovani… in via Frejus», 23 giugno 2026",
+      "url": "https://www.polito.it/sites/default/files/2026-06/CS%20PoliTO%20nuovo%20spazio%20dedicato%20ai%20giovani%20in%20Via%20Frejus.pdf"
+     },
+     {
+      "id": "NM29",
+      "titolo": "«Il Politecnico di Torino trasforma le ex fabbriche di Cenisia», TorinoTechMap (notizia, 2026)",
+      "url": "https://torinotechmap.it/notizie/il-politecnico-di-torino-trasforma-le-ex-fabbriche-di-cenisia-in-un-hub-universitario-aperto-alla-citta/"
      }
     ],
     "immagini": [],
-    "verificato": "parziale (fonti secondarie)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1649,16 +1752,21 @@
      "F"
     ],
     "anno_chiave": 1956,
-    "testo_breve": "Nel Borgo Filadelfia, la fabbrica statale del chinino, il farmaco contro la malaria, poi Farmacia centrale militare. Il complesso degli uffici è del 1922: bombardato in guerra, viene dismesso nel 1956. Oggi una parte è uno spazio di comunità aperto al quartiere, con laboratori e attività per tutte le età.",
+    "testo_breve": "La fabbrica di Stato del chinino, il farmaco contro la malaria, poi farmacia militare: oggi una parte è tornata al quartiere come spazio di comunità.",
     "fonti": [
      {
-      "id": "INV",
-      "titolo": "Politecnico di Torino, Anatomia urbana – scheda IN 142, Uffici ex fabbrica Chinino",
+      "id": "NM31",
+      "titolo": "Politecnico di Torino, Anatomia urbana, scheda IN 147 «Ex Laboratorio Chinino di Stato, via Giordano Bruno 142»",
+      "url": "https://anatomiaurbana.polito.it/schede_ED/IN_147.pdf"
+     },
+     {
+      "id": "NM30",
+      "titolo": "Politecnico di Torino, Anatomia urbana, scheda IN 142 «Uffici ex fabbrica Chinino, poi Farmacia Centrale Militare»",
       "url": "https://anatomiaurbana.polito.it/schede_ED/IN_142.pdf"
      },
      {
-      "id": "INV",
-      "titolo": "Politecnico di Torino, tesi sul «Chinino Dehor» e il programma AxTO",
+      "id": "NM32",
+      "titolo": "Tesi di laurea, Politecnico di Torino, «Sperimentazione di un cantiere collaborativo e circolare… per il Chinino Dehor» (programma AxTO)",
       "url": "https://webthesis.biblio.polito.it/13632/1/tesi.pdf"
      }
     ],
@@ -1699,8 +1807,9 @@
       "incorpora": true
      }
     ],
-    "verificato": "parziale (date dalla scheda del Politecnico; usi attuali dal reel)",
-    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
@@ -1724,19 +1833,19 @@
     "testo_breve": "Il quartiere operaio cresciuto accanto alla fabbrica, sul Sangone. Dal 2018 al 2023 è stato il laboratorio torinese del progetto europeo proGIreg (Horizon 2020), che sperimenta il verde come strumento di rigenerazione delle aree post-industriali: orti urbani, nuovo suolo, tetti e pareti verdi, corridoi ecologici, costruiti insieme agli abitanti e alle scuole. Qui è passato anche il walking tour dei Global Shapers del 26 settembre 2026: giardini curati dai residenti, negozi chiusi, le Panda di tre generazioni parcheggiate in fila.",
     "fonti": [
      {
-      "id": "web",
-      "titolo": "Mirafiori Sud Living Lab (NetworkNature, UE)",
+      "id": "NM47",
+      "titolo": "«proGIreg project», Build Up (Commissione europea)",
+      "url": "https://build-up.ec.europa.eu/en/resources-and-tools/links/progireg-project"
+     },
+     {
+      "id": "NM45",
+      "titolo": "«Mirafiori Sud Living Lab», NetworkNature (Commissione europea)",
       "url": "https://networknature.eu/node/20114"
      },
      {
-      "id": "web",
-      "titolo": "S. Barbero, F. Larcher, The Turin Living Lab (Routledge, open access)",
+      "id": "NM46",
+      "titolo": "S. Barbero, F. Larcher et al., «The Turin Living Lab», Routledge (capitolo ad accesso aperto)",
       "url": "https://www.taylorfrancis.com/chapters/oa-edit/10.4324/9781003474869-9/turin-living-lab-silvia-barbero-federica-larcher"
-     },
-     {
-      "id": "web",
-      "titolo": "proGIreg, scheda Build Up (Commissione europea)",
-      "url": "https://build-up.ec.europa.eu/en/resources-and-tools/links/progireg-project"
      }
     ],
     "immagini": [
@@ -1813,8 +1922,9 @@
       "id_drive": "https://drive.google.com/file/d/1O6JgI73GhHhdtYsV_whyFqBrK_f0m_vx/view"
      }
     ],
-    "verificato": "parziale (progetto verificato; punto sulla mappa indicativo del quartiere, non dei singoli scatti)",
-    "coord_fonte": "Indicativa: centro di Mirafiori Sud, da confermare con il percorso del walking tour"
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "Indicativa: centro di Mirafiori Sud, da confermare con il percorso del walking tour",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
   },
   {
