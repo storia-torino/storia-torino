@@ -1,10 +1,11 @@
-/* Stor-IA di Torino — stile comune (direzione "Sintesi").
+/* Stor-IA di Torino — stile comune (identità «Due voci a mosaico», dicembre 2026).
    Caratteri ospitati nel sito: nessuna chiamata a Google Fonts. */
 @import url(caratteri.css);
 
 :root{
   --notte:#101618; --ardesia:#3B4649; --verde:#0B7A6B; --verde-scuro:#085A4F;
-  --ruggine:#C4471F; --giallo:#F2B705; --carta:#F4F5F3; --bianco:#fff; --linea:#DCE0DD;
+  --ruggine:#C4471F; --giallo:#F2B705; --ocra:#E0A100; --acqua:#9FD3C7; --carta:#E4F1EE; --bianco:#fff; --linea:#C5DDD7;
+  --tratto:2px solid var(--notte); --ombra:4px 4px 0 var(--notte);
   --titoli:"Bricolage Grotesque",system-ui,sans-serif;
   --testo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -48,12 +49,12 @@ nav a[aria-current="page"]{background:var(--notte);color:#fff}
 }
 
 /* bottoni */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--notte);background:var(--notte);color:#fff;cursor:pointer;font:inherit;font-weight:600}
-.btn:hover{background:var(--ardesia);border-color:var(--ardesia);color:#fff}
-.btn.chiaro{background:transparent;color:var(--notte)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;box-shadow:3px 3px 0 var(--notte);transition:transform .08s,box-shadow .08s;font-weight:600;text-decoration:none;border:2px solid var(--notte);background:var(--notte);color:#fff;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:var(--ardesia);border-color:var(--notte);color:#fff;transform:translate(1px,1px);box-shadow:2px 2px 0 var(--notte)}
+.btn.chiaro{background:var(--bianco);color:var(--notte)}
 .btn.chiaro:hover{background:var(--notte);color:#fff}
-.btn.giallo{background:var(--giallo);border-color:var(--giallo);color:var(--notte)}
-.btn.giallo:hover{background:#ffcb2b;border-color:#ffcb2b}
+.btn.giallo{background:var(--giallo);border-color:var(--notte);color:var(--notte)}
+.btn.giallo:hover{background:#ffcb2b;border-color:var(--notte);color:var(--notte)}
 .btn[aria-disabled="true"],.btn:disabled{opacity:.45;pointer-events:none}
 .azioni{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
@@ -62,18 +63,22 @@ nav a[aria-current="page"]{background:var(--notte);color:#fff}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.scheda{background:var(--bianco);border:1px solid var(--linea);border-radius:16px;padding:22px}
-.scheda.scura{background:var(--notte);color:#fff;border-color:var(--notte)}
+.scheda{background:var(--bianco);border:var(--tratto);border-radius:16px;padding:22px;box-shadow:var(--ombra)}
+.scheda.scura{background:var(--notte);color:#fff;border-color:var(--notte);box-shadow:4px 4px 0 var(--verde)}
 .scheda.scura .etichetta{color:#AEB8B5}
 
 /* hero */
-.hero{background:var(--notte);color:#fff;padding:72px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero .etichetta{color:var(--giallo)}
-.hero p.lead{font-size:19px;color:#D5DCDA;max-width:560px;margin:20px 0 0}
-.hero .btn.chiaro{color:#fff;border-color:#fff}.hero .btn.chiaro:hover{background:#fff;color:var(--notte)}
+.hero{background:var(--carta);color:var(--notte);padding:64px 0 88px;border-bottom:var(--tratto)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .etichetta{color:var(--ruggine)}
+.hero p.lead{font-size:19px;color:var(--ardesia);max-width:560px;margin:20px 0 0}
+.hero .visuale{position:relative}
+.hero .illustrazione{display:block;width:100%;height:auto}
+.hero .visuale .anteprima{position:relative;margin:-56px 0 0 14%;box-shadow:5px 5px 0 var(--verde)}
+.hero .anteprima .risposta{min-height:72px}
+@media (max-width:900px){.hero .visuale .anteprima{margin:-30px 0 0 6%}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.anteprima{background:#1B2427;border-radius:18px;padding:18px;border:1px solid #2C383C}
+.anteprima{background:var(--notte);color:#fff;border-radius:18px;padding:18px;border:var(--tratto)}
 .anteprima .domanda{background:var(--verde);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;margin-left:18%;font-size:15px}
 .anteprima .chi{display:flex;align-items:center;gap:10px;margin:16px 0 8px}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--titoli);font-weight:800;color:#fff;flex:0 0 auto}
@@ -106,12 +111,12 @@ nav a[aria-current="page"]{background:var(--notte);color:#fff}
 
 /* personaggi */
 .personaggio{display:flex;flex-direction:column;gap:10px}
-.ritratto{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--titoli);font-size:64px;font-weight:800}
+.ritratto{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--titoli);font-size:64px;font-weight:800;background-size:cover;background-position:center;border:var(--tratto);-webkit-text-stroke:2px var(--notte);paint-order:stroke fill;text-shadow:3px 3px 0 var(--notte)}
 .ruolo{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 
 /* linea del tempo */
 .tappe{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tappe button{font-family:var(--mono);font-weight:500;font-size:15px;padding:10px 16px;border-radius:10px;border:0;background:var(--notte);color:#fff;cursor:pointer}
+.tappe button{font-family:var(--mono);font-weight:500;font-size:15px;padding:10px 16px;border-radius:10px;border:var(--tratto);background:var(--notte);color:#fff;cursor:pointer}
 .tappe button[aria-pressed="true"]{background:var(--giallo);color:var(--notte)}
 .tappa{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
 @media (max-width:760px){.tappa{grid-template-columns:1fr}}
