@@ -37,6 +37,11 @@ jobs:
           python sito/numeri.py _site/numeri.json
           pip install --quiet markdown==3.7
           python report/build_report.py _site/report.html
+      - name: Versione nei link a script e stili (il browser non usa copie vecchie dopo un aggiornamento)
+        run: |
+          V=${GITHUB_SHA::8}
+          find _site -name '*.html' -exec sed -i -E "s#(src|href)=\"((\.\./)?(config|sito)\.js|(\.\./)?(stile|caratteri)\.css)\"#\1=\"\2?v=$V\"#g" {} +
+          grep -c "?v=$V" _site/partecipa.html _site/mappa/index.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

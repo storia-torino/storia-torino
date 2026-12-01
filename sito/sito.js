@@ -195,6 +195,10 @@
       '<header class="nav"><div class="wrap"><a class="marchio" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span class="nome">Stor<span>-IA</span> di Torino</span></a>' +
       '<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>' +
       '<nav id="menu" aria-label="Principale"><ul>' + nav + "</ul></nav></div></header>";
+    // chi partecipa a un incontro vede sempre il suo codice e la strada per tornare al percorso
+    if (S.codice() && pagina !== "partecipa") {
+      h += '<div class="barra-partecipante"><div class="wrap"><span>Codice <b>' + esc(S.codice()) + '</b></span><a href="partecipa.html">Torna al tuo percorso →</a></div></div>';
+    }
     document.body.insertAdjacentHTML("afterbegin", h);
     var b = document.querySelector(".menu-btn"), n = document.getElementById("menu");
     b.addEventListener("click", function () {
