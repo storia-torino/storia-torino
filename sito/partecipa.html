@@ -102,8 +102,16 @@
   function accedi() {
     return '<form class="codice-box" id="f" style="margin-top:16px"><div><label for="cod">Hai già un codice?</label><input id="cod" autocomplete="off" placeholder="S03-K7QX" required></div>' +
       '<button class="btn" type="submit">Riprendi</button></form><p class="piccolo" id="err2" role="alert" style="margin:8px 0 0">' +
-      (S.servizio() ? "Se sei a un incontro e non hai un codice, inquadra il QR code dell'incontro." : "Lo trovi sul biglietto che ti abbiamo dato all'ingresso, sotto il QR code.") + "</p>";
+      (S.servizio() ? "Se sei a un incontro e non hai un codice, inquadra il QR code dell'incontro." : "Lo trovi sul biglietto che ti abbiamo dato all'ingresso, sotto il QR code.") + "</p>" + bloccoProva();
   }
+  /* ---- prova del percorso dal menu, senza QR (codici PROVA-…) ---- */
+  function bloccoProva() {
+    if (!S.servizio() || !C.sessioneProva) return "";
+    return '<div class="prova-box"><p style="margin:0 0 10px"><b>Vuoi provare il percorso?</b> Ricevi un codice di prova e fai tutto come in un incontro: ' +
+      "questionari, mappa, fino alla fine. Le risposte delle prove si riconoscono dal codice (PROVA-…) e non entrano nell'analisi.</p>" +
+      '<a class="btn giallo" href="partecipa.html?sessione=' + encodeURIComponent(C.sessioneProva) + '">Prova il percorso</a></div>';
+  }
+  function inProva() { return C.sessioneProva && S.sessione() === C.sessioneProva; }
   function collegaAccedi() {
     document.getElementById("f").onsubmit = function (e) {
       e.preventDefault();
@@ -127,7 +135,9 @@
       if (a && !S.permesso(x[1])) a.parentNode.remove();
     });
     if (!c) { box.innerHTML = accedi(); collegaAccedi(); disegnaPercorso(); return; }
-    box.innerHTML = (nuovo ? '<div class="avviso verde" style="margin-bottom:14px"><b>Ecco il tuo codice.</b> Salvalo: fai uno screenshot o copialo. Ti serve se chiudi la pagina o cambi telefono.</div>' : "") +
+    box.innerHTML = (inProva() ? '<div class="avviso" style="margin-bottom:14px"><b>Percorso di prova.</b> Le risposte con questo codice non entrano nell\'analisi. ' +
+        '<button class="btn chiaro" id="ricomincia" type="button" style="margin-top:8px">Ricomincia la prova con un codice nuovo</button></div>' : "") +
+      (nuovo ? '<div class="avviso verde" style="margin-bottom:14px"><b>Ecco il tuo codice.</b> Salvalo: fai uno screenshot o copialo. Ti serve se chiudi la pagina o cambi telefono.</div>' : "") +
       '<p class="etichetta">Il tuo codice</p><p style="font-family:var(--mono);font-size:' + (nuovo ? 44 : 30) + 'px;letter-spacing:.04em;margin:4px 0 12px" id="cod-vis">' + esc(c) + "</p>" +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn chiaro" id="copia" type="button">Copia il codice</button>' +
       '<button class="btn chiaro" id="cambia" type="button">Esci / non è il mio codice</button></div>';
@@ -135,6 +145,10 @@
       var b = this;
       (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = "Copiato ✓"; },
         function () { var r = document.createRange(); r.selectNode(document.getElementById("cod-vis")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selezionato: copialo"; });
+    };
+    if (inProva()) document.getElementById("ricomincia").onclick = function () {
+      S.esci(); ["iniziale", "preferenze", "intermedio", "finale"].forEach(function (t) { try { localStorage.removeItem("storia-bozza-" + t); } catch (e) {} });
+      location.href = "partecipa.html?sessione=" + encodeURIComponent(C.sessioneProva);
     };
     document.getElementById("cambia").onclick = function () {
       if (confirmaUscita()) { S.esci(); mostra(false); }
@@ -200,7 +214,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (sessioneQR && S.servizio() && (!S.codice() || (S.sessione() && S.sessione() !== sessioneQR))) ingresso();
+    // con il QR di una sessione: codice nuovo se non c'è, se è di un'altra sessione o se è un vecchio codice senza sessione
+    if (sessioneQR && S.servizio() && (!S.codice() || S.sessione() !== sessioneQR)) ingresso();
     else { if (sessioneQR) togliSessioneDalLink(); mostra(false); }
   });
 })();
