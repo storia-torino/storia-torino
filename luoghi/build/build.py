@@ -1,13 +1,20 @@
 """Genera mappa/index.html e luoghi/luoghi.kml da luoghi/luoghi.geojson e luoghi/dossier/*.json.
 
+La linea del tempo della mappa usa anche luoghi/fasi.csv (che cosa era ogni luogo, anno per anno)
+e kb/testi/linea_del_tempo_1899-2027.csv (gli eventi, con i luoghi collegati nella colonna Luoghi).
+
 Uso (dalla radice del repository):
     python luoghi/build/build.py
 
 Nessuna dipendenza esterna: solo libreria standard di Python 3.9+.
 """
+import csv
 import html
 import json
+import re
 from pathlib import Path
+
+import catalogo
 
 ROOT = Path(__file__).resolve().parents[2]
 LUOGHI = ROOT / "luoghi"
@@ -27,9 +34,43 @@ def carica():
     return fc
 
 
-def scrivi_mappa(fc):
+def anni(testo):
+    """Primo e ultimo anno citati in una data scritta a mano («16–18/10/1980», «1954–1957», «fine 1969»)."""
+    a = [int(x) for x in re.findall(r"(1[789]\d\d|20\d\d)", testo)]
+    return (a[0], a[-1]) if a else (None, None)
+
+
+def solo_wikipedia(link):
+    u = [x.strip() for x in re.split(r"\s+;\s+", link) if x.strip()]
+    return not u or all("wikipedia.org" in x for x in u)
+
+
+def carica_tempo():
+    """Fasi dei luoghi (con le fonti risolte dal catalogo) ed eventi della linea del tempo."""
+    cat = catalogo.indice()
+    fasi = {}
+    for r in csv.DictReader((LUOGHI / "fasi.csv").open(encoding="utf-8")):
+        fasi.setdefault(r["luogo"], []).append({
+            "stato": r["stato"], "dal": int(r["dal"]), "al": int(r["al"]) if r["al"] else None,
+            "incerto": r["incerto"], "nota": r["nota"],
+            "fonti": [cat[i] for i in r["fonti"].split()]})
+    eventi, esclusi = [], 0
+    for r in csv.DictReader((ROOT / "kb" / "testi" / "linea_del_tempo_1899-2027.csv").open(encoding="utf-8")):
+        a, b = anni(r["Data"])
+        if a is None or solo_wikipedia(r["Link"]):
+            esclusi += 1
+            continue
+        eventi.append({"data": r["Data"], "a": a, "b": b, "testo": r["Evento"], "fonte": r["Fonte"],
+                       "stato": r["Stato"], "agenti": [x.strip() for x in r["Agenti"].split(",") if x.strip()],
+                       "luoghi": r["Luoghi"].split(), "link": [x.strip() for x in re.split(r"\s+;\s+", r["Link"]) if x.strip()]})
+    return {"fasi": fasi, "eventi": eventi, "esclusi": esclusi}
+
+
+def scrivi_mappa(fc, tempo):
     t = (LUOGHI / "build" / "template.html").read_text(encoding="utf-8")
-    t = t.replace("/*LUOGHI*/", json.dumps(fc, ensure_ascii=False)).replace("/*VERSIONE*/", VERSIONE)
+    t = (t.replace("/*LUOGHI*/", json.dumps(fc, ensure_ascii=False))
+          .replace("/*TEMPO*/", json.dumps(tempo, ensure_ascii=False))
+          .replace("/*VERSIONE*/", VERSIONE))
     out = ROOT / "mappa" / "index.html"
     out.write_text(t, encoding="utf-8")
     return out
@@ -83,5 +124,7 @@ def scrivi_kml(fc):
 
 if __name__ == "__main__":
     fc = carica()
-    print("scritto", scrivi_mappa(fc).relative_to(ROOT))
+    tempo = carica_tempo()
+    print("scritto", scrivi_mappa(fc, tempo).relative_to(ROOT),
+          f"({len(tempo['eventi'])} eventi sulla linea del tempo, {tempo['esclusi']} esclusi perché solo Wikipedia)")
     print("scritto", scrivi_kml(fc).relative_to(ROOT))

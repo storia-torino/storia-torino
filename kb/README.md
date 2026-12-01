@@ -8,7 +8,7 @@ Sei strati: **A** quadro, **B** territorio, **C** testimonianze, **D** attivazio
 | `catalogo/sitografia_fonti.csv` | Ricerca approfondita del 2/11/2026: siti S01–S20 e fonti R01–R30 |
 | `catalogo/nuove_fonti_2026-11-27.csv` | Ricerca approfondita del 27/11/2026: 88 nuove voci NA01–NG07, per strato A–G, con accesso, licenza, agenti e cartella del Drive |
 | `testi/dossier_torino_1899-2026_v1.md` | Dossier di ricerca: storia per periodi, dibattiti, mappatura delle fonti, lacune. Etichette V / V-s / DV per ogni dato |
-| `testi/linea_del_tempo_1899-2027.csv` | 102 date con fonte, stato di verifica e agenti |
+| `testi/linea_del_tempo_1899-2027.csv` | 129 date con fonte, stato di verifica, agenti e luoghi della mappa collegati (colonna Luoghi) |
 | `testi/cifre_contese.csv` | 22 cifre con valori diversi secondo la fonte, affiancati, e come usarle |
 | `liberatorie.csv` | Registro pubblico delle liberatorie (solo metadati; le prove stanno nel Drive, 02.G) |
 | `schema/metadati.schema.json` | I 10 campi di metadati per ogni documento caricato |

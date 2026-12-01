@@ -5,6 +5,8 @@
 - ogni immagine ha URL https, didascalia, autore, licenza e fonte; se la licenza non è aperta serve id_liberatoria
 - ogni dossier referenziato esiste ed è JSON valido
 - i CSV del catalogo hanno ID unici
+- luoghi/fasi.csv: luoghi esistenti, stati ammessi, anni in ordine e senza sovrapposizioni, fonti presenti nel catalogo
+- linea del tempo: ogni data ha un anno, i luoghi della colonna Luoghi esistono
 Uso: python luoghi/build/valida.py
 """
 import csv
@@ -12,6 +14,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import catalogo
 
 ROOT = Path(__file__).resolve().parents[2]
 errori = []
@@ -89,7 +93,52 @@ for f in sorted((ROOT / "kb" / "catalogo").glob("*.csv")):
             errori.append(f"ID {i} usato sia in {visti_id[i]} sia in {f.name}")
         visti_id.setdefault(i, f.name)
 
+# --- linea del tempo: fasi dei luoghi ---
+STATI = {"attivo", "dismesso", "trasformazione", "riconvertito", "quartiere", "archivio"}
+CAT = catalogo.indice()
+fasi = {}
+for n, r in enumerate(csv.DictReader((ROOT / "luoghi" / "fasi.csv").open(encoding="utf-8")), 2):
+    dove = f"fasi.csv riga {n} ({r['luogo']})"
+    if r["luogo"] not in visti:
+        errori.append(f"{dove}: luogo non presente in luoghi.geojson")
+    if r["stato"] not in STATI:
+        errori.append(f"{dove}: stato '{r['stato']}' non ammesso ({', '.join(sorted(STATI))})")
+    if r["incerto"] not in ("", "inizio", "fine", "date"):
+        errori.append(f"{dove}: incerto deve essere vuoto, inizio, fine o date")
+    if not r["fonti"].split():
+        errori.append(f"{dove}: manca la fonte")
+    for i in r["fonti"].split():
+        if i not in CAT:
+            errori.append(f"{dove}: la fonte {i} non è nel catalogo (kb/catalogo)")
+    try:
+        dal, al = int(r["dal"]), (int(r["al"]) if r["al"] else None)
+    except ValueError:
+        errori.append(f"{dove}: dal e al devono essere anni (al vuoto = ancora oggi)")
+        continue
+    if al is not None and al < dal:
+        errori.append(f"{dove}: l'anno di fine viene prima di quello d'inizio")
+    fasi.setdefault(r["luogo"], []).append((dal, al, n))
+for lid, ff in fasi.items():
+    for (d1, a1, n1), (d2, a2, n2) in zip(ff, ff[1:]):
+        if d2 < d1 or (a1 is not None and d2 < a1):
+            errori.append(f"fasi.csv righe {n1} e {n2} ({lid}): fasi fuori ordine o sovrapposte")
+
+# --- linea del tempo: eventi ---
+avvisi = []
+LINEA = ROOT / "kb" / "testi" / "linea_del_tempo_1899-2027.csv"
+for n, r in enumerate(csv.DictReader(LINEA.open(encoding="utf-8")), 2):
+    if not re.search(r"(1[789]\d\d|20\d\d)", r["Data"]):
+        errori.append(f"linea del tempo riga {n}: nella data «{r['Data']}» non c'è un anno")
+    for lid in r.get("Luoghi", "").split():
+        if lid not in visti:
+            errori.append(f"linea del tempo riga {n}: luogo {lid} non presente in luoghi.geojson")
+    link = [x.strip() for x in re.split(r"\s+;\s+", r["Link"]) if x.strip()]
+    if not link or all("wikipedia.org" in x for x in link):
+        avvisi.append(f"linea del tempo riga {n} ({r['Data']}): solo Wikipedia, resta fuori dalla mappa")
+
+for a in avvisi:
+    print("AVVISO " + a)
 if errori:
     print("\n".join("ERRORE " + e for e in errori))
     sys.exit(1)
-print(f"OK: {len(visti)} luoghi, cataloghi senza ID duplicati")
+print(f"OK: {len(visti)} luoghi, {sum(map(len, fasi.values()))} fasi, cataloghi senza ID duplicati")

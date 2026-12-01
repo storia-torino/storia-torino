@@ -38,7 +38,7 @@
   S.permesso = function (attivita) { var c = S.condizione(); return !c || c.indexOf(attivita) >= 0; };
   S.esci = function (silenzioso) {
     if (!silenzioso) S.svuota(true);
-    ["storia-codice", "storia-sessione", "storia-condizione", "storia-coda"].forEach(function (k) { scrivi(k, null); });
+    ["storia-codice", "storia-sessione", "storia-condizione", "storia-coda", "storia-cena"].forEach(function (k) { scrivi(k, null); });
     ["iniziale", "preferenze", "individuale", "chat", "intermedio", "mappa", "finale"].forEach(function (m) { scrivi("storia-fatto-" + m, null); });
   };
   S.segnaFatto = function (passo) { scrivi("storia-fatto-" + passo, "1"); };

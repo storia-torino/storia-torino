@@ -1,0 +1,60 @@
+luogo,stato,dal,al,incerto,fonti,nota
+L01,attivo,1923,1982,,NA01 S17,Inaugurato nel 1923; la produzione chiude nel 1982.
+L01,trasformazione,1983,2003,,S17,"Concorso 1983-84, poi la trasformazione su progetto di Renzo Piano (1983-2003)."
+L01,riconvertito,2003,,,S17,"Centro polifunzionale: fiere, congressi, negozi, uffici."
+L02,attivo,1939,,,NL15,Inaugurato il 15 maggio 1939; produce ancora oggi.
+L03,attivo,1885,1992,,NL04 NL05,"Costruite tra il 1885 e il 1895, chiudono nel 1992."
+L03,dismesso,1992,2013,,NL04,Il piano regolatore del 1995 ne prevede la demolizione.
+L03,trasformazione,2013,2017,,S18,Nel 2013 la Fondazione CRT le acquista.
+L03,riconvertito,2017,,,NL06 S18,Riaprono il 30 settembre 2017 come centro di cultura e innovazione.
+L06,attivo,1915,1990,date,NL72 NL69 NL68,"Le Ferriere passano alla Fiat durante la Prima guerra mondiale; la chiusura è collocata negli anni Ottanta (NL69) o Novanta (NL68): anni indicativi."
+L06,dismesso,1990,2005,inizio,NL69 NL68,Anno d'inizio indicativo.
+L06,trasformazione,2005,2011,,XD2,Intorno al parco sorgono torri residenziali (2005-2008).
+L06,riconvertito,2011,,,XD2,"Primavera 2011: aprono Ingest, Vitali e Valdocco; nel 2012 il lotto Mortara."
+L08,archivio,2016,,,NM33 NM35,Fondazione Polo del '900 costituita e aperta nel 2016.
+L09,attivo,1907,,fine,NM36,Edificio del 1907 per ampliare le prime officine Fiat; la fine della produzione qui non è datata nelle fonti della scheda.
+L09,archivio,1963,,,NM36,Il Centro Storico Fiat è inaugurato nel 1963.
+L10,attivo,1888,1968,,NL01,"Cavi elettrici dei fratelli Tedeschi, poi INCET; nel 1968 la Pirelli sposta la produzione."
+L10,dismesso,1968,2009,,NL01,Capannoni vuoti fino al 2009.
+L10,trasformazione,2009,2017,,NL01 NL02,"Recupero con i programmi PISL, PISU e Urban Barriera."
+L10,riconvertito,2017,,,NL02,"Museo Ettore Fico (2014), Open Incet (2015), abitazioni, scuola."
+L11,attivo,1914,1965,fine,NL86 NL88,Costruiti nel 1912-14; dismessi negli anni Sessanta (anno indicativo).
+L11,dismesso,1965,1990,date,NL88 NL89,Anni indicativi.
+L11,riconvertito,1990,,inizio,NL89,"Dagli anni Novanta locali, poi studi d'artista e gallerie (anno indicativo)."
+L12,attivo,1936,1957,fine,NM11 NM08,Centrale termica delle Officine Lancia (1936); grattacielo costruito nel 1954-57. Fine della produzione non datata nelle fonti della scheda.
+L12,dismesso,1985,2005,inizio,NM13,"Nel 2005 la centrale era «abbandonata da decenni»: anno d'inizio indicativo."
+L12,riconvertito,2005,,,NM12,La Fondazione Merz apre il 29 aprile 2005.
+L13,attivo,1896,,fine,NL93,Il complesso della centrale elettrica risale al 1896; la fine dell'attività non è datata nelle fonti della scheda.
+L13,trasformazione,2010,2018,,NL97,Il progetto «Una Nuvola Verde» è del 2010.
+L13,riconvertito,2018,,,NL94,Inaugurazione il 12 aprile 2018.
+L14,attivo,1905,1971,,NM14,Officine Grandi Motori Fiat.
+L14,dismesso,1971,2025,,NM14,Mezzo secolo di abbandono.
+L14,trasformazione,2025,,,NM16 NM15,Prima demolizione simbolica nel febbraio 2025.
+L15,attivo,1930,1977,,NM49,"Stabilimento costruito nel 1929, la Fergat ci lavora dal 1930."
+L15,dismesso,1977,1994,,NM49,Nei primi anni Ottanta diventa della Città.
+L15,trasformazione,1994,1996,,NM49,Riqualificazione per artigiani e servizi.
+L15,riconvertito,1996,,,NM49 NM18,Dal 2007 c'è l'Ecomuseo EUT3; riapre il 22 settembre 2026.
+L16,trasformazione,1998,2012,,NM02 NM03,L'Università chiude l'acquisto delle aree Italgas dismesse nel 1998.
+L16,riconvertito,2012,,,NL99,Campus inaugurato il 22 settembre 2012.
+L17,attivo,1890,1997,date,NL80,"«Dalla fine dell'Ottocento agli ultimi anni Novanta»: anni indicativi."
+L17,trasformazione,1997,2000,,NL80,Costruzione del parco tecnologico con fondi europei.
+L17,riconvertito,2000,,,NL83,Environment Park apre nel 2000.
+L18,attivo,1758,1996,,NM21,"Regia Fabbrica dei Tabacchi: avviata nel 1758, completata nel 1789, chiusa nel 1996."
+L18,dismesso,1996,2022,,NM21,
+L18,trasformazione,2022,,,NM21 NM25 NM26,Protocollo del 30 maggio 2022; demolizioni delle parti non storiche previste tra novembre 2026 e gennaio 2027.
+L19,dismesso,2008,,inizio,NM40 NM41,"Lo stabilimento era già destinato alla dismissione; oggi è un'area da bonificare. Anno indicativo."
+L20,attivo,1933,2001,,NL16 NL48,Mercati Generali di Umberto Cuzzi; il mercato si trasferisce nel 2001.
+L20,trasformazione,2001,2006,inizio,NL17,Costruzione del villaggio olimpico.
+L20,riconvertito,2006,,,NL17 NL44 NL46 NL47,"Villaggio olimpico (2006); occupato dal 2013 al 2019; residenze per studenti e giovani lavoratori dal 2023."
+L22,dismesso,2012,2026,,NM28,Fino al 2012 ospita uffici comunali.
+L22,trasformazione,2026,,,NM27,Accordo tra Politecnico e Città del 23 giugno 2026.
+L23,attivo,1922,1956,date,NM30,Date da verificare sulla scheda del Politecnico.
+L23,dismesso,1956,,inizio,NM30 NM32,"Anno da verificare; oggi una parte è recuperata come «Chinino Dehor» (anno non indicato nelle fonti)."
+L24,trasformazione,2018,2023,,NM47 NM45,Laboratorio del progetto europeo proGIreg.
+L24,quartiere,2023,,,NM45,Da verificare quali interventi di proGIreg sono ancora curati.
+L25,attivo,1939,,fine,NL15 NL10,Capannoni dell'area di Mirafiori; la fine della produzione qui non è datata nelle fonti della scheda.
+L25,trasformazione,2005,2017,inizio,NB10,Torino Nuova Economia (2005) deve riqualificare le aree Fiat non più usate. Anno indicativo.
+L25,riconvertito,2017,,inizio,NL07 NL42 NL10,"«Mirafiori dopo il Mito» parte nel 2017; l'anno di apertura del Centro del Design è conteso."
+L26,quartiere,1966,2000,,NL11,Torri costruite dal 14 aprile 1965 al 14 aprile 1966.
+L26,trasformazione,2000,2005,fine,NL13 NL12,Protocollo del Programma di Recupero Urbano (21 luglio 2000); nel 2003 abbattute due torri.
+L26,quartiere,2005,,inizio,NL12,Dopo il Programma di Recupero Urbano (anno indicativo).

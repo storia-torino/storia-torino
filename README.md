@@ -46,7 +46,7 @@ Le versioni seguono il calendario dell'esperimento. Ogni release è archiviata s
 | v0.1.0 | 2/11/2026 | Struttura del repository, catalogo, primi 12 luoghi |
 | v0.9.0 | 19/11/2026 | Versione del pilota |
 | **v1.0.0** | **23/11/2026** | **Agenti congelati: la versione usata in tutti e quattro gli incontri** |
-| v1.1.0 | 15/12/2026 | Report, seme e lista di randomizzazione, dati anonimizzati |
+| v1.1.0 | 13/12/2026 | Report, seme e lista di randomizzazione, dati anonimizzati |
 
 ## Come citare
 

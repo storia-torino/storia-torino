@@ -5,9 +5,11 @@
 | `luoghi.geojson` | I luoghi (L01…), schema in [`docs/schema-dati.md`](../docs/schema-dati.md) |
 | `dossier/` | Un file per dossier: materiali ordinati per tipo e per punto di vista |
 | `luoghi.kml` | Generato: da importare in Google Earth web |
+| `fasi.csv` | Linea del tempo della mappa: che cosa era ogni luogo, anno per anno (sotto) |
 | `inventario_siti.csv` | 25 siti industriali e riconvertiti (uso, chiusura, nuovo uso, stato 2026, fonti), dal dossier del 27/11/2026: candidati per i prossimi luoghi L13… |
 | `build/build.py` | Genera `mappa/index.html` e `luoghi.kml` |
 | `build/valida.py` | Controlli automatici sui dati |
+| `build/catalogo.py` | Legge le sigle delle fonti da `kb/catalogo/*.csv` (per le fasi) |
 | `build/sfondo_osm.geojson` | Confine comunale, fiumi e Valentino da OpenStreetMap (sfondo vettoriale per le anteprime offline) |
 
 Coordinate: OpenStreetMap Nominatim, 2/11/2026 (© OpenStreetMap contributors, ODbL). Per Mirafiori il punto è sul civico di corso Agnelli 200, non al centro dello stabilimento.
@@ -27,3 +29,22 @@ Coordinate: OpenStreetMap Nominatim, 2/11/2026 (© OpenStreetMap contributors, O
 | L19 | Ex ThyssenKrupp: tono sobrio (Guida), nomi delle vittime e foto da decidere | da confermare |
 | L27 | Michelin (Spina 3): scheda pronta su Drive, entra in mappa quando le coordinate sono verificate | da fare |
 | L23 | Fabbrica del Chinino, Borgo Filadelfia (Circoscrizione 8), con il reel della Circoscrizione 8 incorporato (liberatoria LIB-001 del 27/11/2026); un secondo reel è incorporato su L09 Centro Storico Fiat | parziale |
+
+## Linea del tempo (1/12/2026)
+
+Sulla mappa, «Linea del tempo» apre un cursore dal 1880 a oggi: i punti prendono il colore della fase del luogo in quell'anno e sotto compaiono gli eventi dell'anno, con fonte e luoghi collegati. Link diretto a un anno e a un luogo: `mappa/?anno=1980#L04`.
+
+`fasi.csv` ha una riga per fase:
+
+| Colonna | Cosa scrivere |
+|---|---|
+| `luogo` | ID del luogo (L01…) |
+| `stato` | `attivo`, `dismesso`, `trasformazione`, `riconvertito`, `quartiere` o `archivio` |
+| `dal`, `al` | anni; `al` vuoto = ancora oggi (o, se `incerto` è `fine`, fino alla fase dopo) |
+| `incerto` | vuoto se le date sono nelle fonti; `inizio`, `fine` o `date` se sono indicative (sulla mappa la fase è tratteggiata) |
+| `fonti` | sigle del catalogo separate da spazi (es. `NL04 NL05`) |
+| `nota` | una frase per chi legge la scheda |
+
+Regola: un anno entra solo se una fonte della scheda lo sostiene. Dove le fonti non dicono nulla non si inventa una fase: il punto resta grigio («nessuna fase documentata»).
+
+Gli eventi vengono da `kb/testi/linea_del_tempo_1899-2027.csv` (colonna `Luoghi` per collegarli ai punti). Le righe che citano solo Wikipedia restano fuori dalla mappa: `valida.py` le elenca come avvisi.

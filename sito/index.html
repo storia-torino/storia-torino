@@ -31,7 +31,7 @@
       <div class="domanda">Quanti eravate alla marcia del 14 ottobre 1980?</div>
       <div class="chi"><span class="avatar" style="background:var(--ruggine)">G</span><div><b>Giovanni</b><br><span class="piccolo" style="color:#AEB8B5">personaggio generato con IA</span></div></div>
       <div class="risposta"><span id="digitato"></span><span class="cursore" aria-hidden="true"></span></div>
-      <p class="fonte">FONTI · <a href="https://it.wikipedia.org/wiki/Marcia_dei_quarantamila">Wikipedia it</a> · <a href="https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/">Il Post, 14/10/2020</a> · <a href="https://libcom.org/article/1980-defeat-fiat-marco-revelli">M. Revelli</a></p>
+      <p class="fonte">FONTI · <a href="https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/">Il Post, 14/10/2020</a> · <a href="https://megaror.ondarossa.info/Redazione/vecchie/libro/libroROR/fiat.doc">Radio Onda Rossa (di parte)</a> · <a href="https://libcom.org/article/1980-defeat-fiat-marco-revelli">M. Revelli</a></p>
     </div>
     </div>
   </div>
@@ -162,7 +162,7 @@
   var C = window.STORIA, S = window.StorIA, esc = S.esc;
 
   /* risposta di esempio che si scrive da sola */
-  var msg = "Quella mattina ci avevano convocati al Teatro Nuovo, noi capi e quadri. Quanti eravamo? Dipende da chi lo racconta: dodicimila per la Questura, ventimila per Revelli, trentamila per La Stampa. Il nome «quarantamila» è rimasto, ma è il più alto di tutti.";
+  var msg = "Quella mattina ci avevano convocati al Teatro Nuovo, noi capi e quadri. Quanti eravamo? Dipende da chi lo racconta: dodici-quindicimila per la Questura, ventimila per Revelli, trentamila per La Stampa. Il nome «quarantamila» è rimasto, ma è il più alto di tutti.";
   var el = document.getElementById("digitato"), n = 0;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = msg; }
   else setInterval(function () { n = n >= msg.length + 60 ? 0 : n + 1; el.textContent = msg.slice(0, n); }, 40);
@@ -213,10 +213,10 @@
   var TAPPE = [
     { anno: "1899", etichetta: "11 luglio", titolo: "Nasce la Fiat", testo: "A Palazzo Bricherasio viene fondata la Fabbrica Italiana Automobili Torino. Per un secolo darà forma alla città, ai quartieri e al lavoro di centinaia di migliaia di persone.", fonti: [["FIRSTonline", "https://www.firstonline.info/en/accadde-oggi-l11-luglio-1899-nasce-la-fiat/"]], foto: null },
     { anno: "1939", etichetta: "15 maggio", titolo: "Apre Mirafiori", testo: "Mussolini inaugura lo stabilimento che diventerà il simbolo della Torino industriale; secondo lo storico Carlo Olmo, gli operai lo accolsero con freddezza.", fonti: [["C. Olmo, Mirafiori 1938–1945", "https://www.mirafiori-accordielotte.org/wp-content/uploads/2012/11/Torino-1938-1945-Mirafiori-Carlo-Olmo.pdf"]], foto: ["L02", 0], luogo: "L02" },
-    { anno: "1980", etichetta: "11 settembre – 14 ottobre", titolo: "I 35 giorni", testo: "La Fiat annuncia 14.469 licenziamenti e i cancelli restano bloccati per settimane (35 giorni nella memoria comune, 45 in alcune testimonianze). Il 14 ottobre i quadri sfilano dal Teatro Nuovo: quanti fossero è ancora conteso.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Marcia_dei_quarantamila"], ["Il Post 2020", "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"]], foto: ["L04", 0], luogo: "L04" },
-    { anno: "1982", etichetta: "La prima grande chiusura", titolo: "Il Lingotto smette di produrre", testo: "Viene decisa la chiusura dello stabilimento di via Nizza. Dopo una consultazione internazionale, l'incarico va a Renzo Piano: nel 1991 apre Lingotto Fiere e la fabbrica diventa un centro per fiere e congressi.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Stabilimento_Fiat_del_Lingotto"]], foto: ["L01", 0], luogo: "L01" },
+    { anno: "1980", etichetta: "11 settembre – 14 ottobre", titolo: "I 35 giorni", testo: "L'11 settembre la Fiat annuncia circa 14.000 licenziamenti: i sindacati rispondono con lo sciopero e il presidio dei cancelli, che restano bloccati per 35 giorni. Il 14 ottobre i capi e i quadri sfilano dal Teatro Nuovo: quanti fossero è ancora conteso.", fonti: [["Avvenire 2010", "https://www.avvenire.it/economia/lavoro/1980-i-40-mila-in-marcia-la-nuova-era-fiat_6585"], ["Il Post 2020", "https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/"]], foto: ["L04", 0], luogo: "L04" },
+    { anno: "1982", etichetta: "La prima grande chiusura", titolo: "Il Lingotto smette di produrre", testo: "Lo stabilimento di via Nizza chiude nel 1982. Dopo il concorso del 1983-84 la fabbrica viene trasformata su progetto di Renzo Piano, con lavori fino al 2003: diventa un centro per fiere, congressi, negozi e uffici.", fonti: [["Renzo Piano Building Workshop", "https://www.rpbw.com/project/lingotto-factory-conversion"]], foto: ["L01", 0], luogo: "L01" },
     { anno: "2011", etichetta: "13–15 gennaio", titolo: "Il referendum di Mirafiori", testo: "Sull'accordo proposto dall'azienda vincono i sì con il 54,05%. A fine anno arriva un contratto aziendale senza la Fiom e la Fiat esce da Confindustria.", fonti: [["Il Post", "https://www.ilpost.it/2011/01/15/a-mirafiori-ha-vinto-il-si/"], ["Eurofound", "https://www.eurofound.europa.eu/da/publications/all/fiat-leaves-confindustria-and-signs-new-company-agreement"]], foto: ["L02", 3], luogo: "L02" },
-    { anno: "Oggi", etichetta: "Tocca a te", titolo: "La città dopo la fabbrica", testo: "Parchi, campus, spazi culturali dove c'erano capannoni: il Parco Dora apre a lotti tra il 2011 e il 2016 sulle aree industriali lungo la Dora. Fatima ti porta nei luoghi riconvertiti: cosa resta, cosa nasce.", fonti: [["Wikipedia it", "https://it.wikipedia.org/wiki/Parco_Dora"]], foto: ["L06", 0], luogo: "L06" }
+    { anno: "Oggi", etichetta: "Tocca a te", titolo: "La città dopo la fabbrica", testo: "Parchi, campus, spazi culturali dove c'erano capannoni: il Parco Dora apre a lotti tra il 2011 e il 2012 sulle aree delle Ferriere Fiat lungo la Dora. Fatima ti porta nei luoghi riconvertiti: cosa resta, cosa nasce.", fonti: [["D. Robotti, colloquio AAA 2015", "https://www.vd.ch/fileadmin/user_upload/organisation/chancellerie/ACV/fichiers_pdf/colloque-AAA-2015/col-2015-7e-AAA-Present-Diego-Robotti.pdf"]], foto: ["L06", 0], luogo: "L06" }
   ];
   var luoghi = {};
   var scelta = 2, box = document.getElementById("tappa"), bott = document.getElementById("tappe");
@@ -233,7 +233,7 @@
     var im = t.foto && luoghi[t.foto[0]] ? (luoghi[t.foto[0]].immagini || [])[t.foto[1]] : null;
     box.innerHTML = figura(im, t.titolo) + '<div><p class="etichetta">' + esc(t.etichetta) + "</p><h3 style=\"font-size:32px;margin:6px 0 12px\">" + esc(t.titolo) + "</h3><p>" + esc(t.testo) + "</p>" +
       '<p class="fonti-mini">FONTI · ' + t.fonti.map(function (f) { return '<a href="' + esc(f[1]) + '">' + esc(f[0]) + "</a>"; }).join(" · ") +
-      (t.luogo ? ' · <a href="mappa/">sulla mappa: ' + esc(t.luogo) + "</a>" : "") + "</p></div>";
+      (t.luogo ? ' · <a href="mappa/?anno=' + (/^\d{4}$/.test(t.anno) ? t.anno : 2026) + "#" + esc(t.luogo) + '">sulla mappa, nel ' + (/^\d{4}$/.test(t.anno) ? t.anno : "2026") + "</a>" : "") + "</p></div>";
   }
   mostra();
 

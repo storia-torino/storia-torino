@@ -61,9 +61,12 @@ Nella scheda **Sessioni** del Foglio:
 | `foto` · `fonte` · `video` | ID luogo | didascalia o titolo, link |
 | `dossier` · `dossier-link` | ID luogo | titolo, link |
 | `filtro` | `agenti` / `categorie` | valore scelto |
+| `tempo` | anno scelto sul cursore della linea del tempo | `play` se è partito lo scorrimento automatico |
+| `tempo-evento` | ID luogo | data e testo dell'evento cliccato |
 | `vista` | — | zoom e centro della mappa (dopo 1,5 s di fermo) |
 | `apri-chat` | personaggio | — |
 | `bloccato` | `chat` / `mappa` | — (ha provato ad aprire un'attività non del suo gruppo) |
+| `cena` | `si` / `no` | — (risposta all'invito alla cena finale; per contare i posti: filtra tipo = cena e tieni l'ultima risposta di ogni codice) |
 | `chat-domanda`, `chat-risposta`… | personaggio | dall'app della chat (sotto) |
 
 Il sito spedisce gli eventi a lotti (ogni 15 secondi, ogni 20 eventi e quando la pagina si chiude); se manca la rete restano sul telefono e partono al giro dopo.

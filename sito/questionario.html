@@ -29,7 +29,7 @@
     iniziale: { passo: "Passo 1 di 6", titolo: "Da dove parti", intro: "Qualche domanda su cosa sai già. Non è un esame e non c'è un punteggio da superare: se non sai una risposta, scegli «Non lo so».", dopo: ["questionario.html?tipo=preferenze", "Passo 2: come vivi la cultura"] },
     preferenze: { passo: "Passo 2 di 6", titolo: "Come vivi la cultura", intro: "Come scopri e frequenti musei, eventi, podcast e contenuti online. Non ci sono risposte giuste.", dopo: ["chat.html", "Passo 3: la parte individuale"] },
     intermedio: { passo: "Passo 4 di 6", titolo: "Com'è andata", intro: "Hai appena finito la parte individuale. Rispondi pensando solo a quello che hai fatto finora, non alla parte tutti insieme che arriva dopo.", dopo: ["mappa/", "Passo 5: esplora la mappa mentre aspetti gli altri"] },
-    finale: { passo: "Passo 6 di 6", titolo: "La tua voce", intro: "Ultime domande: com'è andata con i personaggi, con la Guida e che cosa ti porti a casa. Grazie di essere arrivato fin qui!", dopo: ["index.html", "Torna alla home"] }
+    finale: { passo: "Passo 6 di 6", titolo: "La tua voce", intro: "Ultime domande: com'è andata con i personaggi, con la Guida e che cosa ti porti a casa. Grazie di essere arrivato fin qui!", dopo: ["partecipa.html#premio", "Scopri il tuo premio"] }
   };
   var tipo = new URLSearchParams(location.search).get("tipo");
   if (!TIPI[tipo]) tipo = "iniziale";
