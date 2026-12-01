@@ -4,7 +4,7 @@ sottotitolo: La deindustrializzazione, il patrimonio e i giovani, tra archivi, c
 versione: 0.2
 data: 30 novembre 2026
 stato: In costruzione. Le parti 1–7 e 9–10 sono scritte; i risultati dell'esperimento (parte 8) saranno aggiunti dopo l'ultimo incontro del 9 dicembre 2026.
-modificato: 2026-12-01T17:12:00Z
+modificato: 2026-12-01T17:00:19.901Z
 ---
 
 ## Sintesi
