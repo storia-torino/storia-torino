@@ -45,6 +45,12 @@ window.STORIA = {
      Finché è null il sito funziona come prima: codice scritto a mano e Moduli Google incorporati. */
   servizio: "https://script.google.com/macros/s/AKfycbwBRDBS5CKHXdeKB488fkTguFaLWrVTVNVTdF4T10PqTvnzxNFZrkEYN9oJjhCxmI4fVw/exec",
 
+
+  /* Sessione per provare il percorso dal menu «Partecipa», senza QR: chi preme
+     «Prova il percorso» riceve un codice PROVA-…, come in un incontro vero.
+     Deve esistere nella scheda Sessioni del Foglio con aperta = sì.
+     I codici PROVA-… vanno tolti prima dell'analisi. null = pulsante nascosto. */
+  sessioneProva: "PROVA",
   /* ---- Chat con i personaggi ----
      Indirizzo dell'app di Andriy quando sarà online, es. "https://...".
      Finché è null, la pagina mostra i personaggi con "in arrivo". */
