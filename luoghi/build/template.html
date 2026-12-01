@@ -79,6 +79,31 @@
   .item .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
   .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:#f1ece2}
   .pill.p-aziendale{background:#e3ebf6}.pill.p-sindacale{background:#f8e1dc}.pill.p-storiografica{background:#e2efe9}.pill.p-politica{background:#efe6f5}
+  /* percorsi guidati */
+  .perc{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+  .perc button{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px;line-height:1.3}
+  .perc button:hover{background:#fff6d6}
+  .perc button[aria-pressed="true"]{background:#101618;color:#fff;border-color:#101618}
+  .perc .n{font:800 15px "Bricolage Grotesque",system-ui,sans-serif;flex:0 0 auto}
+  .perc small{display:block;color:var(--muted);font-size:12px}
+  .perc button[aria-pressed="true"] small{color:#cfd3d6}
+  #tappa{position:absolute;top:12px;right:12px;z-index:950;width:340px;max-height:calc(100% - 120px);overflow:auto;background:#fffdf9;border:2px solid #101618;border-radius:14px;box-shadow:0 6px 0 #101618;padding:12px 14px;font-size:14px;line-height:1.45}
+  #tappa .tt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-weight:700}
+  #tappa .tt .n{font:800 18px "Bricolage Grotesque",system-ui,sans-serif;margin-right:6px}
+  #tappa .x{border:0;background:#eee;border-radius:6px;padding:3px 8px;cursor:pointer;flex:0 0 auto}
+  #tappa .pass{font-size:12px;color:var(--muted);margin:6px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+  #tappa h3{margin:0 0 6px;font:800 19px/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+  #tappa figure{margin:6px 0}
+  #tappa img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#ddd}
+  #tappa figcaption{font-size:11px;color:var(--muted);margin-top:3px}
+  #tappa .dom{background:#fff6d6;border-radius:8px;padding:6px 9px;margin:8px 0}
+  #tappa .az{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  #tappa .az button{border:2px solid #101618;background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font:600 13px inherit;font-family:inherit}
+  #tappa .az button.av{background:#ffd84d}
+  #tappa .elenco{margin:6px 0 0;padding-left:20px}
+  #tappa .elenco li{margin:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc}
+  .numtappa{background:#101618;color:#ffd84d;border:2px solid #ffd84d;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font:800 13px "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+  .numtappa.qui{background:#ffd84d;color:#101618;border-color:#101618;transform:scale(1.25)}
   /* linea del tempo */
   .mapbox{position:relative;height:100%;min-height:0}
   #tempo{position:absolute;left:12px;right:12px;bottom:22px;z-index:900;background:#fffdf9;border:2px solid #101618;border-radius:14px;box-shadow:0 6px 0 #101618;padding:10px 14px 10px;max-width:760px;margin:0 auto}
@@ -115,6 +140,8 @@
   .pp .nt li .n{color:var(--muted)}
   .pp .nt li a{color:var(--archivio)}
   @media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{max-height:none}
+    #tappa{left:6px;right:6px;top:6px;width:auto;max-height:46%;padding:9px 11px;font-size:13px}#tappa figure{display:none}
+    #tappa .az{position:sticky;bottom:-9px;background:#fffdf9;padding:6px 0 8px;margin-bottom:-9px}.leaflet-control-zoom{display:none}
     #tempo{left:6px;right:6px;bottom:14px;padding:8px 10px}#tempo .anno{font-size:24px;min-width:62px}#tempo .assi{margin:0 40px 0 112px}#t-eventi{max-height:20vh}}
 </style>
 <!-- funzioni comuni del sito: codice partecipante e registro delle azioni (solo per chi partecipa a un incontro) -->
@@ -129,6 +156,9 @@
     <h1>Stor-IA di Torino</h1>
     <p class="sub">Mappa dei luoghi (strato D della knowledge base), versione /*VERSIONE*/. <span id="nluoghi"></span> luoghi collegati agli agenti e alle fonti del catalogo.</p>
 
+    <div class="grp">Percorsi guidati</div>
+    <div class="perc" id="percorsi"></div>
+
     <div class="grp">Agente</div>
     <div class="chips" id="agenti"></div>
 
@@ -141,6 +171,7 @@
     <p class="note">Mappa © OpenStreetMap contributors. Coordinate da OSM Nominatim (ODbL). Dati e codice: <a href="https://github.com/storia-torino/storia-torino">repository del progetto</a>. Le foto sono collegate da Wikimedia Commons con autore e licenza aperta (CC BY, CC BY-SA, pubblico dominio); le altre entrano solo con la liberatoria (strato G).</p>
   </aside>
   <div class="mapbox"><div id="map"></div>
+    <section id="tappa" hidden aria-live="polite" aria-label="Percorso guidato"></section>
     <section id="tempo" aria-label="Linea del tempo">
       <button class="apri" type="button" id="t-apri">🕰 Linea del tempo <small>· guarda come cambiano i luoghi, anno per anno</small></button>
       <div id="t-corpo" hidden>
@@ -165,7 +196,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const LUOGHI = /*LUOGHI*/;
-const TEMPO = /*TEMPO*/;   // fasi dei luoghi (luoghi/fasi.csv) ed eventi (kb/testi/linea_del_tempo_1899-2027.csv)
+const TEMPO = /*TEMPO*/;
+const PERCORSI = /*PERCORSI*/;   // percorsi guidati (luoghi/percorsi.json)   // fasi dei luoghi (luoghi/fasi.csv) ed eventi (kb/testi/linea_del_tempo_1899-2027.csv)
 
 const COL = {fabbrica:"#b23a2e", riconvertita:"#2f7d6d", evento:"#c7781d", archivio:"#3b5b92"};
 const CAT_LBL = {fabbrica:"Fabbrica", riconvertita:"Riconvertita", evento:"Evento", archivio:"Archivio"};
@@ -357,9 +389,17 @@ let tZoom = null;
 map.on("moveend", () => { clearTimeout(tZoom); tZoom = setTimeout(() => { const c = map.getCenter();
   R("vista", "", {zoom: map.getZoom(), lat: +c.lat.toFixed(4), lon: +c.lng.toFixed(4)}); }, 1500); });
 
-function visible(p){return (!fAg || p.agenti.includes(fAg)) && (!fCat || p.categoria === fCat)}
+let perc = null, pIdx = -1, pLayer = null;
+const inPerc = id => perc && perc.tappe.some(t => t.luogo === id);
+function visible(p){return inPerc(p.id) || ((!fAg || p.agenti.includes(fAg)) && (!fCat || p.categoria === fCat))}
 
 function stile(p){
+  if (perc && !inPerc(p.id)) {   // durante un percorso gli altri luoghi restano, ma sullo sfondo
+    const b = stile0(p); return Object.assign(b, {radius:6, fillOpacity:.3, weight:1});
+  }
+  return stile0(p);
+}
+function stile0(p){
   if (!tAcceso) return {radius:9, color:"#fff", weight:2, dashArray:null, fillColor:COL[p.categoria], fillOpacity:.95};
   const f = fase(p.id, tAnno), ev = eventiDi(p.id).some(e => inAnno(e, tAnno));
   const base = f ? {radius:9, color:f.incerto ? "#3b4148" : "#fff", weight:2, dashArray:f.incerto ? "3 3" : null,
@@ -391,6 +431,92 @@ function render(){
   if (tAcceso) disegnaEventi();
 }
 const ev0 = p => tAcceso && eventiDi(p.id).some(e => inAnno(e, tAnno));
+
+/* ---------- Percorsi guidati ---------- */
+const luogo = id => LUOGHI.features.find(f => f.properties.id === id).properties;
+const mk = id => markers.find(k => k.p.id === id);
+document.getElementById("percorsi").innerHTML = PERCORSI.map(pc =>
+  `<button type="button" data-perc="${pc.id}" aria-pressed="false"><span class="n">#${pc.numero}</span><span>${esc(pc.titolo)}<small>${esc(pc.zona)} · ${pc.tappe.length} tappe</small></span></button>`).join("");
+document.getElementById("percorsi").addEventListener("click", e => {
+  const b = e.target.closest("[data-perc]"); if (!b) return;
+  if (perc && perc.id === b.dataset.perc) esciPercorso(); else apriPercorso(b.dataset.perc, -1);
+});
+function apriPercorso(id, idx){
+  perc = PERCORSI.find(x => x.id === id); if (!perc) return;
+  document.querySelectorAll("#percorsi [data-perc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.perc === id)));
+  if (pLayer) map.removeLayer(pLayer);
+  const ll = perc.tappe.map(t => mk(t.luogo).m.getLatLng());
+  pLayer = L.layerGroup([L.polyline(ll, {color:"#101618", weight:3, dashArray:"6 7", opacity:.75})].concat(
+    perc.tappe.map((t, i) => L.marker(ll[i], {icon: L.divIcon({className:"", html:`<div class="numtappa" data-i="${i}">${i + 1}</div>`, iconSize:[26, 26], iconAnchor:[13, 13]}),
+      title: luogo(t.luogo).nome, zIndexOffset:1000}).on("click", () => vaiTappa(i))))).addTo(map);
+  render();
+  R("percorso", id, {azione: "apri"});
+  if (idx >= 0) vaiTappa(idx); else { pIdx = -1; mostraTappa(); map.flyToBounds(L.latLngBounds(ll), margini()); }
+}
+function esciPercorso(){
+  R("percorso", perc ? perc.id : "", {azione: "esci", tappa: pIdx + 1});
+  perc = null; pIdx = -1; if (pLayer) map.removeLayer(pLayer); pLayer = null;
+  document.getElementById("tappa").hidden = true;
+  document.querySelectorAll("#percorsi [data-perc]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  aggiornaLink(); render();
+}
+function margini(){
+  const c = document.getElementById("tappa"), stretto = window.innerWidth < 760;
+  return stretto ? {paddingTopLeft:[20, (c.offsetHeight || 200) + 20], paddingBottomRight:[20, 90], maxZoom:15, duration:.8}
+                 : {paddingTopLeft:[40, 40], paddingBottomRight:[(c.offsetWidth || 340) + 40, 90], maxZoom:15, duration:.8};
+}
+function vaiTappa(i){
+  if (!perc) return;
+  pIdx = i; mostraTappa();
+  const t = perc.tappe[i], x = mk(t.luogo);
+  map.closePopup();
+  map.flyToBounds(L.latLngBounds([x.m.getLatLng(), x.m.getLatLng()]), margini());
+  R("percorso", perc.id, {azione: "tappa", tappa: i + 1, di: perc.tappe.length, luogo: t.luogo});
+}
+function aggiornaLink(){
+  const u = new URL(location.href);
+  if (perc) { u.searchParams.set("percorso", perc.id); if (pIdx >= 0) u.searchParams.set("tappa", pIdx + 1); else u.searchParams.delete("tappa"); }
+  else { u.searchParams.delete("percorso"); u.searchParams.delete("tappa"); }
+  history.replaceState(null, "", u.pathname + u.search + u.hash);
+}
+function mostraTappa(){
+  const c = document.getElementById("tappa"), n = perc.tappe.length;
+  document.querySelectorAll(".numtappa").forEach(d => d.classList.toggle("qui", +d.dataset.i === pIdx));
+  const testa = `<div class="tt"><span><span class="n">#${perc.numero}</span>${esc(perc.titolo)}</span><button class="x" type="button" data-az="esci" aria-label="Esci dal percorso">✕</button></div>`;
+  if (pIdx < 0) {
+    c.innerHTML = testa + `<div class="pass">${esc(perc.zona)} · ${n} tappe</div><p>${esc(perc.intro)}</p>
+      <ol class="elenco">${perc.tappe.map((t, i) => `<li data-i="${i}">${esc(luogo(t.luogo).nome)}</li>`).join("")}</ol>
+      <div class="az"><button class="av" type="button" data-az="avanti">Inizia dalla tappa 1 →</button></div>`;
+  } else if (pIdx >= n) {
+    const altri = PERCORSI.filter(x => x.id !== perc.id);
+    c.innerHTML = testa + `<h3 style="margin-top:8px">Fine del percorso</h3><p>Hai visto le ${n} tappe. Puoi riaprire una tappa dall'elenco o scegliere un altro percorso:</p>
+      <ol class="elenco">${perc.tappe.map((t, i) => `<li data-i="${i}">${esc(luogo(t.luogo).nome)}</li>`).join("")}</ol>
+      <div class="az">${altri.map(x => `<button type="button" data-altro="${x.id}">#${x.numero} ${esc(x.titolo)}</button>`).join("")}</div>`;
+    R("percorso", perc.id, {azione: "fine"});
+  } else {
+    const t = perc.tappe[pIdx], p = luogo(t.luogo), im = t.foto !== null && t.foto !== undefined ? p.immagini[t.foto] : null;
+    c.innerHTML = testa + `<div class="pass">Tappa ${pIdx + 1} di ${n}</div><h3>${esc(p.nome)}</h3>
+      ${im ? `<figure><img src="${esc(im.url)}" alt="${esc(im.didascalia)}" loading="lazy"><figcaption>${esc(im.didascalia)} · ${esc(im.autore)} · ${esc(im.licenza)}</figcaption></figure>` : ""}
+      <p><b>Da guardare.</b> ${esc(t.guarda)}</p>
+      <p class="dom"><b>Una domanda da portarti dietro.</b> ${esc(t.domanda)}</p>
+      <div class="az"><button type="button" data-az="indietro">← ${pIdx ? "Indietro" : "Inizio"}</button>
+        <button type="button" data-az="scheda">Apri la scheda</button>
+        ${t.anno ? `<button type="button" data-az="anno">🕰 ${t.anno}</button>` : ""}
+        <button class="av" type="button" data-az="avanti">${pIdx + 1 < n ? "Avanti →" : "Fine →"}</button></div>`;
+  }
+  c.hidden = false; c.scrollTop = 0; aggiornaLink();
+}
+document.getElementById("tappa").addEventListener("click", e => {
+  const li = e.target.closest("[data-i]"); if (li) return vaiTappa(+li.dataset.i);
+  const al = e.target.closest("[data-altro]"); if (al) return apriPercorso(al.dataset.altro, -1);
+  const b = e.target.closest("[data-az]"); if (!b) return;
+  const az = b.dataset.az;
+  if (az === "esci") esciPercorso();
+  else if (az === "avanti") { if (pIdx + 1 < perc.tappe.length) vaiTappa(pIdx + 1); else { pIdx = perc.tappe.length; mostraTappa(); } }
+  else if (az === "indietro") { if (pIdx > 0) vaiTappa(pIdx - 1); else { pIdx = -1; mostraTappa(); } }
+  else if (az === "scheda") { const x = mk(perc.tappe[pIdx].luogo); R("percorso", perc.id, {azione: "scheda", tappa: pIdx + 1}); x.m.openPopup(); }
+  else if (az === "anno") { const a = perc.tappe[pIdx].anno; R("percorso", perc.id, {azione: "anno", tappa: pIdx + 1, anno: a}); accendi(true, a); }
+});
 
 // pannello della linea del tempo
 const tR = document.getElementById("t-range"), tC = document.getElementById("t-corpo");
@@ -471,6 +597,8 @@ document.getElementById("nluoghi").textContent = LUOGHI.features.length;
 {
   const q = new URLSearchParams(location.search), a = parseInt(q.get("anno"), 10);
   if (a) accendi(true, a);
+  const pc = q.get("percorso"), tp = parseInt(q.get("tappa"), 10);
+  if (pc) apriPercorso(pc, tp > 0 ? tp - 1 : -1);
   const h = location.hash.slice(1), x = markers.find(k => k.p.id === h);
   if (x) { map.setView(x.m.getLatLng(), 15); x.m.openPopup(); }
 }
@@ -479,6 +607,7 @@ if (ST.codice && ST.codice()) {
   const t = document.querySelector("a.torna"); t.href = "../partecipa.html"; t.textContent = "← Torna al tuo percorso";
   document.getElementById("guida").innerHTML = `<div class="guida"><b>Esplora la mappa · circa 20 minuti</b>
     Tocca un punto sulla mappa o un nome nell'elenco: si apre la scheda del luogo con la storia, le foto di <i>prima</i> e di <i>oggi</i> e le fonti.
+    Non sai da dove partire? Scegli uno dei <b>percorsi guidati</b> qui sotto: ti porta di tappa in tappa.
     <details><summary>Altri consigli</summary><ol><li>Scorri le foto e apri le fonti che ti incuriosiscono.</li>
     <li>Con «Agente» vedi i luoghi di cui parla Riccardo, Giovanni o Fatima; con «Categoria» scegli fabbriche, luoghi riconvertiti, eventi o archivi.</li>
     <li>Apri la <b>linea del tempo</b> in basso: sposta il cursore (o premi ▶) e guarda i luoghi cambiare colore, da fabbrica a capannone vuoto a luogo riconvertito. Sotto compaiono gli eventi di quell'anno.</li>

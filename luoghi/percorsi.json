@@ -1,0 +1,127 @@
+{
+  "_nota": "Percorsi guidati sulla mappa e nella pagina percorsi.html. Testi presi dalle schede dei luoghi (le fonti sono nelle schede): niente fatti nuovi qui. foto = posizione dell'immagine nell'elenco «immagini» del luogo in luoghi.geojson (null = nessuna foto). anno = anno su cui la tappa apre la linea del tempo.",
+  "percorsi": [
+    {
+      "id": "sud",
+      "numero": "01",
+      "titolo": "Il sud della città-fabbrica",
+      "zona": "Lingotto, Nizza Millefonti, Mirafiori",
+      "intro": "Dalla prima grande fabbrica Fiat a quella che per decenni è stata il simbolo di Torino, fino ai quartieri cresciuti accanto ai cancelli. È il percorso più lungo: sette tappe dove la fabbrica ha deciso la forma della città.",
+      "copertina": { "luogo": "L02", "foto": 5 },
+      "tappe": [
+        { "luogo": "L01", "foto": 2, "anno": 1982,
+          "guarda": "La lunga fabbrica di via Nizza: chiude nel 1982 e, dopo il concorso del 1983-84, Renzo Piano la trasforma in un centro di fiere, congressi, negozi e uffici.",
+          "domanda": "Che cosa resta della fabbrica in un edificio dove oggi si va per una fiera o per fare acquisti?" },
+        { "luogo": "L20", "foto": 2, "anno": 2006,
+          "guarda": "Le grandi arcate in cemento dei Mercati Generali del 1933 e, accanto, le palazzine colorate del villaggio olimpico del 2006, oggi in parte residenze per studenti e giovani lavoratori.",
+          "domanda": "Mercato, villaggio degli atleti, occupazione, residenze: chi ha vissuto questo luogo in ognuna delle sue vite?" },
+        { "luogo": "L23", "foto": 0, "anno": 1956,
+          "guarda": "La fabbrica di Stato del chinino, il farmaco contro la malaria, poi farmacia militare: oggi una parte è tornata al quartiere come spazio di comunità.",
+          "domanda": "Che cosa cambia quando una fabbrica torna al quartiere, invece di diventare un museo o un centro commerciale?" },
+        { "luogo": "L02", "foto": 5, "anno": 1980,
+          "guarda": "La fabbrica-simbolo della Fiat, inaugurata nel 1939 e progettata per 22.000 operai su due turni. Qui iniziano i 35 giorni del 1980 e qui, nel 2011, si vota il referendum sull'accordo.",
+          "domanda": "Perché proprio davanti a questi cancelli si decidono passaggi che riguardano tutta la città?" },
+        { "luogo": "L25", "foto": null, "anno": 2019,
+          "guarda": "Due capannoni dismessi dell'area Fiat, l'ex DAI e l'ex Gommatura: oggi eventi, set cinematografici e il Centro del Design del Politecnico.",
+          "domanda": "Accanto, la fabbrica produce ancora: come convivono la parte che lavora e quella che ha cambiato uso?" },
+        { "luogo": "L24", "foto": 5, "anno": 2018,
+          "guarda": "Il quartiere operaio sul Sangone: giardini curati dagli abitanti, orti urbani e i segni del progetto europeo proGIreg (2018-2023). Nelle foto del walking tour: negozi chiusi e tre generazioni di Panda in fila.",
+          "domanda": "Che cosa rimane di un quartiere quando la fabbrica accanto non è più il centro della vita di tutti?" },
+        { "luogo": "L26", "foto": 1, "anno": 2003,
+          "guarda": "Le torri di case popolari tirate su in un anno, dal 1965 al 1966, per le famiglie arrivate a lavorare in Fiat. Nel 2003 due delle otto torri vengono abbattute.",
+          "domanda": "Perché si decide di abbattere case costruite meno di quarant'anni prima?" }
+      ]
+    },
+    {
+      "id": "1980",
+      "numero": "02",
+      "titolo": "Autunno 1980: i 35 giorni",
+      "zona": "Centro, San Salvario",
+      "intro": "Settembre e ottobre 1980: la Fiat annuncia i licenziamenti, i cancelli restano bloccati per 35 giorni, poi la marcia dei capi e dei quadri chiude la vertenza. Quattro tappe in centro per seguire la storia e i punti di vista di chi l'ha raccontata.",
+      "copertina": { "luogo": "L04", "foto": 0 },
+      "tappe": [
+        { "luogo": "L05", "foto": 1, "anno": 1980,
+          "guarda": "26 settembre 1980: la mattina Enrico Berlinguer è ai cancelli di Mirafiori, la sera parla in questa piazza davanti a una folla «davvero immensa» (così l'Unità).",
+          "domanda": "Che cosa significa portare una vertenza di fabbrica nella piazza più elegante della città?" },
+        { "luogo": "L04", "foto": 0, "anno": 1980,
+          "guarda": "14 ottobre 1980: da qui partono in corteo i capi e i quadri Fiat. È la «marcia dei quarantamila» che chiude i 35 giorni.",
+          "domanda": "Quanti erano davvero? Nella scheda trovi cifre diverse a seconda della fonte: quale ti convince, e perché?" },
+        { "luogo": "L09", "foto": 0, "anno": 1963,
+          "guarda": "Il museo e l'archivio della Fiat, nell'edificio liberty che nel 1907 ampliò le prime officine di corso Dante: la storia di Torino raccontata dal punto di vista dell'impresa.",
+          "domanda": "Come cambia il racconto del 1980 se a raccontarlo è l'azienda invece del sindacato?" },
+        { "luogo": "L08", "foto": 1, "anno": 2016,
+          "guarda": "Gli archivi del Novecento torinese riuniti in un solo centro: le carte di sindacati, partiti e istituti che hanno raccontato la Torino della fabbrica.",
+          "domanda": "Quali documenti ti servirebbero per ricostruire i 35 giorni da più punti di vista?" }
+      ]
+    },
+    {
+      "id": "dora",
+      "numero": "03",
+      "titolo": "Lungo la Dora: dalle ferriere al parco",
+      "zona": "Spina 3, Borgo Vittoria, Aurora",
+      "intro": "Lungo il fiume c'erano acciaierie, ferriere e magazzini. Oggi ci sono un parco, imprese dell'ambiente e locali. Ma c'è anche il luogo della ferita più recente del lavoro industriale torinese.",
+      "copertina": { "luogo": "L06", "foto": 0 },
+      "tappe": [
+        { "luogo": "L19", "foto": null, "anno": 2007,
+          "guarda": "Il luogo dell'incendio della notte tra il 5 e il 6 dicembre 2007, in cui morirono sette operai. Oggi è un'area da bonificare, destinata a parco.",
+          "domanda": "Come si può ricordare quello che è successo qui, quando l'area diventerà un parco?" },
+        { "luogo": "L06", "foto": 0, "anno": 2011,
+          "guarda": "La torre evaporativa Michelin, visibile da tutto il parco, i pilastri dell'Ingest e la tettoia del capannone di strippaggio, oggi piazza coperta e skatepark.",
+          "domanda": "Perché conservare pezzi di fabbrica dentro un parco, invece di demolirli?" },
+        { "luogo": "L17", "foto": 0, "anno": 2000,
+          "guarda": "Dove le Ferriere Fiat fondevano l'acciaio, alla fine degli anni Novanta nasce un parco tecnologico per le imprese dell'ambiente.",
+          "domanda": "Un'acciaieria che diventa un parco per le imprese dell'ambiente: è una scelta simbolica?" },
+        { "luogo": "L11", "foto": 0, "anno": 1912,
+          "guarda": "I magazzini generali del 1912, accanto alla ferrovia e alla cinta daziaria: oggi concerti, studi d'artista, graffiti e ristoranti.",
+          "domanda": "Chi frequenta questi spazi oggi, e chi ci lavorava cento anni fa?" }
+      ]
+    },
+    {
+      "id": "aurora",
+      "numero": "04",
+      "titolo": "Aurora, Barriera, Regio Parco: la città che si riusa",
+      "zona": "Barriera di Milano, Aurora, Vanchiglia, Regio Parco",
+      "intro": "Cavi elettrici, motori, gas, tabacco: a nord del centro le fabbriche erano tante e diverse. Alcune sono diventate musei, sedi e campus; altre aspettano da cinquant'anni.",
+      "copertina": { "luogo": "L10", "foto": 0 },
+      "tappe": [
+        { "luogo": "L10", "foto": 0, "anno": 2017,
+          "guarda": "La scritta «INCET» conservata sull'isolato dove dal 1888 si producevano cavi elettrici. Oggi ci sono un museo, una scuola, abitazioni e Open Incet.",
+          "domanda": "Che cosa serve perché un recupero funzioni anche per chi abita già nel quartiere?" },
+        { "luogo": "L14", "foto": 0, "anno": 1971,
+          "guarda": "I capannoni su corso Vercelli dove la Fiat costruiva motori per navi e treni, dal 1905 al 1971: poi mezzo secolo di abbandono, oggi un cantiere.",
+          "domanda": "Perché alcuni luoghi si trasformano in pochi anni e altri restano vuoti per cinquant'anni?" },
+        { "luogo": "L13", "foto": 0, "anno": 2018,
+          "guarda": "La sede Lavazza sull'area di una vecchia centrale elettrica: uffici, museo, una scuola di design e, sotto, i resti di una basilica di sedici secoli fa.",
+          "domanda": "Quando un'impresa costruisce la sua sede in un quartiere popolare, che cosa cambia per chi ci vive?" },
+        { "luogo": "L16", "foto": 2, "anno": 2012,
+          "guarda": "Dove l'Italgas produceva e stoccava il gas per la città, dal 2012 c'è il campus di diritto, scienze politiche ed economico-sociali dell'Università.",
+          "domanda": "La Torino «città universitaria» dopo la Fiat: è una nuova città-fabbrica o qualcosa di diverso?" },
+        { "luogo": "L18", "foto": 0, "anno": 1996,
+          "guarda": "La fabbrica di Stato dei tabacchi, voluta dal re nel Settecento, dove per due secoli lavorarono soprattutto donne. Chiusa nel 1996, diventa un polo per archivi, cultura e università.",
+          "domanda": "La storia industriale di Torino è anche una storia di lavoro femminile: dove la vedi, sulla mappa?" }
+      ]
+    },
+    {
+      "id": "ovest",
+      "numero": "05",
+      "titolo": "Le officine dell'ovest",
+      "zona": "Borgo San Paolo, Cenisia, San Donato",
+      "intro": "Intorno alle officine delle ferrovie cresce un borgo operaio, poi arrivano le fabbriche di automobili. Oggi ci sono cultura, arte, un ecomuseo e progetti per i giovani.",
+      "copertina": { "luogo": "L12", "foto": 0 },
+      "tappe": [
+        { "luogo": "L03", "foto": 0, "anno": 2017,
+          "guarda": "Le officine dove si riparavano locomotive e carrozze, dal 1885 al 1992: intorno cresce Borgo San Paolo. Il piano del 1995 ne prevede la demolizione; dal 2017 sono un centro di cultura e innovazione.",
+          "domanda": "Un luogo che doveva essere demolito è diventato uno dei simboli della città: che cosa l'ha salvato?" },
+        { "luogo": "L22", "foto": null, "anno": 2026,
+          "guarda": "Una delle prime fabbriche di automobili di Torino, poi uffici del Comune: il Politecnico vuole trasformarla in uno spazio per i giovani del quartiere.",
+          "domanda": "Che cosa metteresti tu in una fabbrica vuota del tuo quartiere?" },
+        { "luogo": "L12", "foto": 0, "anno": 2005,
+          "guarda": "Della fabbrica Lancia restano il grattacielo a ponte sulla strada e la vecchia centrale termica, dal 2005 Fondazione Merz.",
+          "domanda": "Arte contemporanea dentro una centrale termica: che rapporto c'è tra il nuovo uso e quello vecchio?" },
+        { "luogo": "L15", "foto": null, "anno": 1977,
+          "guarda": "Una fabbrica di ruote e radiatori per auto che, dopo la chiusura, è diventata la casa della memoria del quartiere: l'Ecomuseo urbano della Circoscrizione 3.",
+          "domanda": "Chi decide che cosa ricordare di un quartiere industriale?" }
+      ]
+    }
+  ]
+}

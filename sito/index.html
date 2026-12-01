@@ -99,9 +99,13 @@
       <p class="etichetta" id="mappa-conta">Luoghi · dossier con più punti di vista</p>
       <h2>La storia ha un indirizzo</h2>
       <p>Dai cancelli di Mirafiori al Parco Dora. Clicca un punto: cosa è successo, chi ne parla, da quali fonti lo sappiamo, com'era prima e com'è oggi.</p>
-      <div class="azioni"><a class="btn" href="mappa/">Apri la mappa</a></div>
+      <div class="azioni"><a class="btn" href="mappa/">Apri la mappa</a><a class="btn chiaro" href="percorsi.html">I percorsi guidati</a></div>
     </div>
-    <div class="scheda"><ul id="mappa-elenco" style="columns:2;gap:24px;margin:0;padding-left:18px;font-size:15px"></ul></div>
+    <div class="scheda">
+      <p class="etichetta" style="margin:0 0 4px">Non sai da dove partire?</p>
+      <h3 style="font-size:24px;margin:0 0 12px">Cinque percorsi guidati</h3>
+      <ol id="mappa-percorsi" style="list-style:none;margin:0;padding:0"></ol>
+    </div>
   </div>
 </section>
 
@@ -244,7 +248,13 @@
     mostra();
     document.getElementById("mappa-conta").textContent = feats.length + " luoghi · dossier con più punti di vista";
     document.getElementById("n-luoghi").textContent = feats.length;
-    document.getElementById("mappa-elenco").innerHTML = feats.map(function (p) { return "<li>" + esc(p.nome) + "</li>"; }).join("");
+    fetch("percorsi.json").then(function (r) { return r.json(); }).then(function (d) {
+      document.getElementById("mappa-percorsi").innerHTML = d.percorsi.map(function (pc) {
+        return '<li style="border-top:1px solid var(--linea);padding:9px 0"><a href="percorsi.html#' + esc(pc.id) + '" style="display:flex;gap:12px;align-items:baseline;text-decoration:none;color:inherit">' +
+          '<b style="font-family:var(--titoli);font-size:22px;min-width:44px">#' + esc(pc.numero) + "</b><span><b>" + esc(pc.titolo) + '</b><br><span class="piccolo">' +
+          pc.tappe.map(function (t) { return esc((luoghi[t.luogo] || { nome: t.luogo }).nome.split(" (")[0].split(" – ")[0]); }).join(" · ") + "</span></span></a></li>";
+      }).join("");
+    }).catch(function () {});
     var prima = [];
     feats.forEach(function (p) { (p.immagini || []).forEach(function (im) { if (im.quando === "prima") prima.push([p, im]); }); });
     document.getElementById("striscia").innerHTML = prima.slice(0, 8).map(function (x) {

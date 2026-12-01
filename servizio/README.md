@@ -63,6 +63,7 @@ Nella scheda **Sessioni** del Foglio:
 | `filtro` | `agenti` / `categorie` | valore scelto |
 | `tempo` | anno scelto sul cursore della linea del tempo | `play` se è partito lo scorrimento automatico |
 | `tempo-evento` | ID luogo | data e testo dell'evento cliccato |
+| `percorso` | ID del percorso (es. `sud`) | `azione`: apri, tappa, scheda, anno, fine, esci, apri-da-pagina; `tappa` (numero), `luogo`, `anno` |
 | `vista` | — | zoom e centro della mappa (dopo 1,5 s di fermo) |
 | `apri-chat` | personaggio | — |
 | `bloccato` | `chat` / `mappa` | — (ha provato ad aprire un'attività non del suo gruppo) |

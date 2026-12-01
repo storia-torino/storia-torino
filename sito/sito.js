@@ -169,6 +169,7 @@
     ["partecipa.html", "Partecipa", "partecipa"],
     ["chat.html", "Personaggi", "chat"],
     ["mappa/", "Mappa", "mappa"],
+    ["percorsi.html", "Percorsi", "percorsi"],
     ["report.html", "Report", "report"],
     ["fonti.html", "Fonti", "fonti"]
   ];
@@ -187,7 +188,7 @@
         '</span><a href="index.html#incontri">Vedi gli incontri →</a></div></div>';
     }
     var nav = VOCI.filter(function (v) {
-      return !(v[2] === "chat" && !S.permesso("avatar")) && !(v[2] === "mappa" && !S.permesso("mappa"));
+      return !(v[2] === "chat" && !S.permesso("avatar")) && !((v[2] === "mappa" || v[2] === "percorsi") && !S.permesso("mappa"));
     }).map(function (v) {
       return '<li><a href="' + v[0] + '"' + (v[2] === pagina ? ' aria-current="page"' : "") + ">" + v[1] + "</a></li>";
     }).join("");

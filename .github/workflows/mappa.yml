@@ -49,7 +49,7 @@ jobs:
           cp -r sito/. _site/
           rm -f _site/numeri.py _site/README.md
           cp mappa/index.html _site/mappa/index.html
-          cp luoghi/luoghi.kml luoghi/luoghi.geojson _site/
+          cp luoghi/luoghi.kml luoghi/luoghi.geojson luoghi/percorsi.json _site/
           python sito/numeri.py _site/numeri.json
           pip install --quiet markdown==3.7
           python report/build_report.py _site/report.html
