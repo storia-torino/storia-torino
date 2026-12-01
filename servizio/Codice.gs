@@ -84,7 +84,7 @@ function doGet(e) {
       case 'sessione': return infoSessione(p.sessione);
       case 'verifica': return verifica(p.codice);
       case 'modulo': {
-        verifica(p.codice);
+        partecipante(p.codice);
         if (!MODULI[p.id]) throw errore('Modulo sconosciuto');
         return struttura(p.id);
       }
@@ -165,13 +165,27 @@ function nuovoCodice(idSessione, consenso) {
   } finally { lock.releaseLock(); }
 }
 
+/** Cerca il codice tra i partecipanti (legge solo le prime tre colonne, per essere veloce). */
+function partecipante(codice) {
+  codice = String(codice || '').trim().toUpperCase();
+  const sh = foglio('Partecipanti'), n = sh.getLastRow();
+  const v = n > 1 ? sh.getRange(2, 1, n - 1, 3).getValues() : [];
+  for (let i = 0; i < v.length; i++) {
+    if (v[i][0] === codice) return { codice: codice, sessione: v[i][1], condizione: String(v[i][2]).split('+').filter(String) };
+  }
+  throw errore('Codice non trovato');
+}
+/** Moduli già inviati da un codice (legge solo le colonne codice e modulo, non le risposte). */
+function moduliFatti(codice) {
+  const sh = foglio('Questionari'), n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 2, n - 1, 3).getValues().filter(function (r) { return r[0] === codice; }).map(function (r) { return r[2]; });
+}
 /** Controlla un codice e dice a che punto è (serve anche per riprendere da un altro telefono). */
 function verifica(codice) {
-  codice = String(codice || '').trim().toUpperCase();
-  const p = righe('Partecipanti').filter(function (r) { return r.codice === codice; })[0];
-  if (!p) throw errore('Codice non trovato');
-  const fatti = righe('Questionari').filter(function (r) { return r.codice === codice; }).map(function (r) { return r.modulo; });
-  return { codice: codice, sessione: p.sessione, condizione: String(p.condizione).split('+').filter(String), fatti: fatti };
+  const p = partecipante(codice);
+  p.fatti = moduliFatti(p.codice);
+  return p;
 }
 
 /* ---------------- Moduli: lettura ---------------- */
@@ -290,7 +304,7 @@ function salvaRisposte(d) {
 /* ---------------- registro delle azioni ---------------- */
 
 function salvaEventi(d) {
-  const v = verifica(d.codice);
+  const v = partecipante(d.codice);
   const ev = (d.eventi || []).slice(0, 300);
   const ora = new Date();
   aggiungi('Eventi', ev.map(function (x) {
