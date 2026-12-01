@@ -70,6 +70,7 @@ def scrivi_mappa(fc, tempo):
     t = (LUOGHI / "build" / "template.html").read_text(encoding="utf-8")
     t = (t.replace("/*LUOGHI*/", json.dumps(fc, ensure_ascii=False))
           .replace("/*TEMPO*/", json.dumps(tempo, ensure_ascii=False))
+          .replace("/*PERCORSI*/", json.dumps(json.loads((LUOGHI / "percorsi.json").read_text(encoding="utf-8"))["percorsi"], ensure_ascii=False))
           .replace("/*VERSIONE*/", VERSIONE))
     out = ROOT / "mappa" / "index.html"
     out.write_text(t, encoding="utf-8")

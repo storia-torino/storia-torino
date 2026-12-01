@@ -129,7 +129,7 @@
     ],
     "immagini": [
      {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ingresso_Mirafiori_1946.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ingresso_Mirafiori_1946.jpg/500px-Ingresso_Mirafiori_1946.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Ingresso_Mirafiori_1946.jpg",
       "didascalia": "Ingresso di Mirafiori, 1946",
       "autore": "Federico Patellani",
@@ -153,7 +153,7 @@
       "id_drive": "IMG021"
      },
      {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Fiat_-_Mirafiori_building_%28Italy%2C_2020%29.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Fiat_-_Mirafiori_building_%28Italy%2C_2020%29.png/500px-Fiat_-_Mirafiori_building_%28Italy%2C_2020%29.png",
       "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_-_Mirafiori_building_(Italy,_2020).png",
       "didascalia": "La palazzina di corso Agnelli oggi",
       "autore": "Bruce The Deus",
@@ -1008,7 +1008,7 @@
     ],
     "immagini": [
      {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Palazzo_Lancia_e_il_complesso_industriale_del_Borgo_San_Paolo.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Palazzo_Lancia_e_il_complesso_industriale_del_Borgo_San_Paolo.jpg/500px-Palazzo_Lancia_e_il_complesso_industriale_del_Borgo_San_Paolo.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Palazzo_Lancia_e_il_complesso_industriale_del_Borgo_San_Paolo.jpg",
       "didascalia": "Il grattacielo Lancia e il complesso industriale di Borgo San Paolo",
       "autore": "not-known",
@@ -1784,7 +1784,7 @@
       "id_drive": null
      },
      {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ex_fabbr.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Ex_fabbr.png/500px-Ex_fabbr.png",
       "pagina": "https://commons.wikimedia.org/wiki/File:Ex_fabbr.png",
       "didascalia": "La facciata dell'ex Fabbrica del Chinino di sera",
       "autore": "Classe 2A, scuola Pertini di Torino",

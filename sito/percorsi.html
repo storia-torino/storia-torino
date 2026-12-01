@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percorsi — Stor-IA di Torino</title>
+<meta name="description" content="Cinque percorsi guidati nella Torino della fabbrica e del dopo-fabbrica: per ogni tappa una foto, cosa guardare e una domanda.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="config.js"></script>
+<script src="sito.js"></script>
+<style>
+  .pc-indice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:30px}
+  .voci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .voce{display:block;text-decoration:none;color:inherit;background:var(--bianco);border:var(--tratto);border-radius:14px;box-shadow:var(--ombra);overflow:hidden}
+  .voce:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--notte)}
+  .voce img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dde2df}
+  .voce div{padding:10px 12px 12px}
+  .voce .num{font:800 26px/1 var(--titoli)}
+  .voce h3{font-size:17px;margin:4px 0}
+  .voce p{margin:0;font-size:13px;color:var(--ardesia)}
+  .schema{background:var(--bianco);border:var(--tratto);border-radius:16px;box-shadow:var(--ombra);padding:10px}
+  .schema svg{width:100%;height:auto;display:block}
+  .schema text{font-family:var(--titoli);font-weight:800}
+  .leg-schema{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 4px 2px}
+  .leg-schema span{display:inline-flex;align-items:center;gap:6px}
+  .leg-schema i{width:22px;height:4px;border-radius:2px;display:inline-block}
+  .pc-art{scroll-margin-top:80px;border-top:2px solid var(--notte);padding-top:36px;margin-top:56px}
+  .pc-art .testa{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
+  .pc-art .num{font:800 clamp(52px,8vw,84px)/.9 var(--titoli)}
+  .pc-art h2{font-size:clamp(28px,4vw,40px)}
+  .pc-art .intro{font-size:18px;max-width:760px;margin:14px 0 6px}
+  .tappa-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:34px}
+  .tappa-b:nth-child(even) figure{order:2}
+  .tappa-b figure{margin:0}
+  .tappa-b img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:var(--tratto);display:block;background:#dde2df}
+  .tappa-b figcaption{font-size:12px;color:var(--ardesia);margin-top:6px;line-height:1.4}
+  .tappa-b .senza{aspect-ratio:4/3;border-radius:12px;border:2px dashed var(--notte);display:grid;place-items:center;text-align:center;padding:20px;background:var(--bianco)}
+  .tappa-b .senza b{font:800 64px/1 var(--titoli);display:block}
+  .tappa-b .etichetta{margin:0}
+  .tappa-b h3{font-size:24px;margin:4px 0 10px}
+  .tappa-b .dom{background:#fff6d6;border:var(--tratto);border-radius:12px;padding:10px 14px;margin:12px 0}
+  @media (max-width:760px){.pc-indice,.tappa-b{grid-template-columns:1fr}.tappa-b:nth-child(even) figure{order:0}.voci{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-pagina="percorsi">
+<main id="contenuto">
+<section style="padding-top:48px">
+  <div class="wrap">
+    <p class="etichetta">Percorsi guidati</p>
+    <h1 style="font-size:clamp(34px,5vw,56px)">Cinque passeggiate nella città della fabbrica</h1>
+    <p style="font-size:18px;margin-top:14px;max-width:780px">Non sai da dove partire sulla mappa? Scegli un percorso: è una sequenza di luoghi vicini o legati da una storia. Per ogni tappa trovi una foto, che cosa guardare e una domanda da portarti dietro. Puoi leggerlo qui o seguirlo sulla mappa, tappa per tappa.</p>
+
+    <div class="pc-indice">
+      <div class="voci" id="voci"><p>Carico i percorsi…</p></div>
+      <div class="schema"><div id="schema"></div><div class="leg-schema" id="leg-schema"></div></div>
+    </div>
+
+    <div id="percorsi"></div>
+
+    <p class="piccolo" style="margin-top:56px;max-width:780px">I testi dei percorsi vengono dalle schede dei luoghi: le fonti di ogni informazione sono nella scheda, sulla mappa. Le foto sono di Wikimedia Commons (autore e licenza sotto ogni foto) oppure del walking tour dei Global Shapers del 26 settembre 2026, pubblicate con liberatoria. Dove non c'è una foto con licenza libera, la tappa resta senza immagine.</p>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var S = window.StorIA, esc = S.esc;
+  var COLORI = ["#b23a2e", "#c7781d", "#0B7A6B", "#3b5b92", "#7a5c99"];
+
+  function foto(p, i) { return i === null || i === undefined ? null : (p.immagini || [])[i] || null; }
+  function credito(im) {
+    return esc(im.didascalia) + " · " + esc(im.autore) + (im.anno ? ", " + esc(im.anno) : "") +
+      ' · <a href="' + esc(im.pagina || im.url) + '">' + esc(im.licenza) + "</a>";
+  }
+
+  function schema(P, L) {
+    // mappa schematica: i luoghi proiettati da longitudine e latitudine, senza fondo
+    var pts = [];
+    P.forEach(function (pc) { pc.tappe.forEach(function (t) { pts.push(L[t.luogo].xy); }); });
+    var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; }));
+    var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
+    var k = Math.cos(45.06 * Math.PI / 180), W = 600, M = 34;
+    var sx = (W - 2 * M) / ((x1 - x0) * k), H = Math.round((y1 - y0) * sx + 2 * M);
+    function xy(p) { return [M + (p[0] - x0) * k * sx, M + (y1 - p[1]) * sx]; }
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Schema dei cinque percorsi sulla città">';
+    P.forEach(function (pc, n) {
+      var c = COLORI[n % COLORI.length], q = pc.tappe.map(function (t) { return xy(L[t.luogo].xy); });
+      svg += '<a href="#' + esc(pc.id) + '"><polyline points="' + q.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="' + c + '" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>';
+      q.forEach(function (p, i) { svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i ? 5 : 8) + '" fill="' + c + '" stroke="#fff" stroke-width="2"><title>' + esc(L[pc.tappe[i].luogo].nome) + "</title></circle>"; });
+      var p0 = q[0];
+      svg += '<text x="' + (p0[0] + 10).toFixed(1) + '" y="' + (p0[1] - 8).toFixed(1) + '" font-size="18" fill="' + c + '" stroke="#fff" stroke-width="4" paint-order="stroke">#' + esc(pc.numero) + "</text></a>";
+    });
+    return svg + "</svg>";
+  }
+
+  Promise.all([fetch("luoghi.geojson").then(function (r) { return r.json(); }), fetch("percorsi.json").then(function (r) { return r.json(); })]).then(function (d) {
+    var L = {};
+    d[0].features.forEach(function (f) { var p = f.properties; p.xy = f.geometry.coordinates; L[p.id] = p; });
+    var P = d[1].percorsi;
+
+    document.getElementById("voci").innerHTML = P.map(function (pc) {
+      var im = foto(L[pc.copertina.luogo], pc.copertina.foto);
+      return '<a class="voce" href="#' + esc(pc.id) + '">' + (im ? '<img loading="lazy" src="' + esc(im.url) + '" alt="' + esc(im.didascalia) + '">' : "") +
+        '<div><span class="num">#' + esc(pc.numero) + "</span><h3>" + esc(pc.titolo) + "</h3><p>" + esc(pc.zona) + " · " + pc.tappe.length + " tappe</p></div></a>";
+    }).join("");
+    document.getElementById("schema").innerHTML = schema(P, L);
+    document.getElementById("leg-schema").innerHTML = P.map(function (pc, n) {
+      return '<span><i style="background:' + COLORI[n % COLORI.length] + '"></i>#' + esc(pc.numero) + " " + esc(pc.titolo) + "</span>";
+    }).join("");
+
+    document.getElementById("percorsi").innerHTML = P.map(function (pc, n) {
+      var mappa = "mappa/?percorso=" + encodeURIComponent(pc.id);
+      return '<article class="pc-art" id="' + esc(pc.id) + '"><div class="testa"><div><span class="num" style="color:' + COLORI[n % COLORI.length] + '">#' + esc(pc.numero) + "</span>" +
+        "<h2>" + esc(pc.titolo) + '</h2><p class="etichetta" style="margin-top:8px">' + esc(pc.zona) + " · " + pc.tappe.length + " tappe</p></div>" +
+        '<a class="btn giallo" data-apri="' + esc(pc.id) + '" href="' + mappa + '">Segui sulla mappa →</a></div>' +
+        '<p class="intro">' + esc(pc.intro) + "</p>" +
+        pc.tappe.map(function (t, i) {
+          var p = L[t.luogo], im = foto(p, t.foto);
+          return '<div class="tappa-b">' +
+            (im ? '<figure><img loading="lazy" src="' + esc(im.url) + '" alt="' + esc(im.didascalia) + '"><figcaption>' + credito(im) + "</figcaption></figure>"
+                : '<figure><div class="senza"><div><b>' + (i + 1) + "</b>" + esc(p.nome) + "</div></div></figure>") +
+            '<div><p class="etichetta">Tappa ' + (i + 1) + " di " + pc.tappe.length + "</p><h3>" + esc(p.nome) + "</h3>" +
+            "<p><b>Da guardare.</b> " + esc(t.guarda) + "</p>" +
+            '<p class="dom"><b>Una domanda da portarti dietro.</b> ' + esc(t.domanda) + "</p>" +
+            '<a href="' + mappa + "&tappa=" + (i + 1) + '" data-apri="' + esc(pc.id) + '" data-tappa="' + (i + 1) + '">Apri la tappa sulla mappa →</a></div></div>';
+        }).join("") + "</article>";
+    }).join("");
+
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }).catch(function () {
+    document.getElementById("voci").innerHTML = '<div class="avviso">Non riesco a caricare i percorsi: ricarica la pagina.</div>';
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-apri]");
+    if (a) S.registra("percorso", a.dataset.apri, { azione: "apri-da-pagina", tappa: a.dataset.tappa ? +a.dataset.tappa : 0 });
+  });
+})();
+</script>
+</body>
+</html>

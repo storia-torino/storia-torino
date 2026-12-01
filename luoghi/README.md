@@ -5,6 +5,7 @@
 | `luoghi.geojson` | I luoghi (L01…), schema in [`docs/schema-dati.md`](../docs/schema-dati.md) |
 | `dossier/` | Un file per dossier: materiali ordinati per tipo e per punto di vista |
 | `luoghi.kml` | Generato: da importare in Google Earth web |
+| `percorsi.json` | Percorsi guidati della mappa e della pagina `percorsi.html` (sotto) |
 | `fasi.csv` | Linea del tempo della mappa: che cosa era ogni luogo, anno per anno (sotto) |
 | `inventario_siti.csv` | 25 siti industriali e riconvertiti (uso, chiusura, nuovo uso, stato 2026, fonti), dal dossier del 27/11/2026: candidati per i prossimi luoghi L13… |
 | `build/build.py` | Genera `mappa/index.html` e `luoghi.kml` |
@@ -48,3 +49,15 @@ Sulla mappa, «Linea del tempo» apre un cursore dal 1880 a oggi: i punti prendo
 Regola: un anno entra solo se una fonte della scheda lo sostiene. Dove le fonti non dicono nulla non si inventa una fase: il punto resta grigio («nessuna fase documentata»).
 
 Gli eventi vengono da `kb/testi/linea_del_tempo_1899-2027.csv` (colonna `Luoghi` per collegarli ai punti). Le righe che citano solo Wikipedia restano fuori dalla mappa: `valida.py` le elenca come avvisi.
+
+## Percorsi guidati (1/12/2026)
+
+`percorsi.json` contiene i percorsi mostrati in `percorsi.html`, nella home e sulla mappa (`mappa/?percorso=sud`, `&tappa=3` per una tappa).
+Per ogni percorso: `id`, `numero`, `titolo`, `zona`, `intro`, `copertina` (luogo + numero della foto) e `tappe`.
+Per ogni tappa:
+- `luogo` (ID);
+- `foto`: posizione nell'elenco `immagini` del luogo, da 0; `null` = nessuna foto;
+- `anno`: l'anno su cui il pulsante 🕰 apre la linea del tempo;
+- `guarda` e `domanda`.
+
+Regola: i testi riprendono quello che dicono le schede, così le fonti restano quelle della scheda. Nei percorsi non parlano i personaggi. `valida.py` controlla luoghi, foto e campi obbligatori.

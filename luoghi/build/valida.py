@@ -136,9 +136,34 @@ for n, r in enumerate(csv.DictReader(LINEA.open(encoding="utf-8")), 2):
     if not link or all("wikipedia.org" in x for x in link):
         avvisi.append(f"linea del tempo riga {n} ({r['Data']}): solo Wikipedia, resta fuori dalla mappa")
 
+# --- percorsi guidati ---
+PERC = json.loads((ROOT / "luoghi" / "percorsi.json").read_text(encoding="utf-8"))
+IMM = {f["properties"]["id"]: f["properties"].get("immagini", []) for f in fc["features"]}
+ids, numeri = set(), set()
+for pc in PERC["percorsi"]:
+    dove = f"percorsi.json «{pc.get('id')}»"
+    for k in ("id", "numero", "titolo", "zona", "intro", "tappe"):
+        if not pc.get(k):
+            errori.append(f"{dove}: manca {k}")
+    if pc.get("id") in ids or pc.get("numero") in numeri:
+        errori.append(f"{dove}: id o numero ripetuto")
+    ids.add(pc.get("id")); numeri.add(pc.get("numero"))
+    if len(pc.get("tappe", [])) < 3:
+        errori.append(f"{dove}: servono almeno 3 tappe")
+    for n, t in enumerate(pc.get("tappe", []) + [dict(pc.get("copertina") or {}, guarda="-", domanda="-", copertina=True)], 1):
+        cosa = "copertina" if t.get("copertina") else f"tappa {n}"
+        if t.get("luogo") not in IMM:
+            errori.append(f"{dove}, {cosa}: luogo {t.get('luogo')} non presente in luoghi.geojson"); continue
+        if t.get("foto") is not None and not (isinstance(t["foto"], int) and 0 <= t["foto"] < len(IMM[t["luogo"]])):
+            errori.append(f"{dove}, {cosa}: foto {t['foto']} non esiste per {t['luogo']} (ne ha {len(IMM[t['luogo']])})")
+        if not t.get("guarda") or not t.get("domanda"):
+            errori.append(f"{dove}, {cosa}: mancano «guarda» o «domanda»")
+        if t.get("anno") is not None and not (1700 <= int(t["anno"]) <= 2100):
+            errori.append(f"{dove}, {cosa}: anno strano")
+
 for a in avvisi:
     print("AVVISO " + a)
 if errori:
     print("\n".join("ERRORE " + e for e in errori))
     sys.exit(1)
-print(f"OK: {len(visti)} luoghi, {sum(map(len, fasi.values()))} fasi, cataloghi senza ID duplicati")
+print(f"OK: {len(visti)} luoghi, {sum(map(len, fasi.values()))} fasi, {len(PERC["percorsi"])} percorsi, cataloghi senza ID duplicati")
