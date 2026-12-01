@@ -61,6 +61,12 @@
     return u.toString();
   }
   document.addEventListener("DOMContentLoaded", function () {
+    if (!S.permesso("avatar")) {
+      document.getElementById("stato").innerHTML = '<div class="avviso"><b>In questo incontro il tuo gruppo non usa i personaggi.</b> <a href="partecipa.html">Torna al tuo percorso</a>.</div>';
+      document.getElementById("schede").innerHTML = "";
+      S.registra("bloccato", "chat");
+      return;
+    }
     document.getElementById("stato").innerHTML = C.appChat
       ? (S.codice() ? "" : '<div class="avviso">Sei a un incontro? <a href="partecipa.html">Inserisci prima il tuo codice</a>, così la conversazione resta collegata al tuo percorso.</div>')
       : '<div class="avviso"><b>Le conversazioni si aprono agli incontri.</b> I personaggi sono in fase di preparazione: qui trovi chi sono e come parlarci.</div>';
@@ -70,7 +76,7 @@
         "<h3>" + p.nome + '</h3><span class="ruolo">' + esc(p.ruolo) + "</span><p style=\"margin:0\">" + esc(p.testo) + "</p>" +
         (l ? '<a class="btn" data-chat href="' + esc(l) + '">Parla con ' + p.nome + "</a>" : '<span class="btn chiaro" aria-disabled="true">In arrivo</span>') + "</article>";
     }).join("");
-    [].forEach.call(document.querySelectorAll("[data-chat]"), function (a) { a.addEventListener("click", function () { S.segnaFatto("chat"); }); });
+    [].forEach.call(document.querySelectorAll("[data-chat]"), function (a) { a.addEventListener("click", function () { S.segnaFatto("chat"); S.registra("apri-chat", a.closest("article").id); S.svuota(true); }); });
   });
 })();
 </script>

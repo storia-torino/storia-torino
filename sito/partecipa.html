@@ -22,50 +22,155 @@
 
     <ol class="percorso" id="percorso"></ol>
 
-    <p class="piccolo" style="margin-top:28px">Il codice serve a collegare le tue risposte senza sapere chi sei: non ti chiederemo nome, email o numero di telefono. Il codice resta solo in questa scheda del browser e si cancella quando la chiudi. <a href="privacy.html">Come trattiamo i dati</a>.</p>
+    <p class="piccolo" style="margin-top:28px" id="nota-privacy">Il codice serve a collegare le tue risposte e quello che fai sul sito senza sapere chi sei: non ti chiederemo nome, email o numero di telefono. Il codice resta salvato in questo browser finché non premi «Esci». <a href="privacy.html">Come trattiamo i dati</a>.</p>
   </div>
 </section>
 </main>
 <script>
 (function () {
   var S = window.StorIA, C = window.STORIA, esc = S.esc;
-  var PASSI = [
-    { id: "iniziale", titolo: "Da dove parti", testo: "Chi sei, perché sei qui e che cosa sai già di Torino e della sua industria. Non è un esame: rispondi d'istinto.", link: "questionario.html?tipo=iniziale", min: "10 min" },
-    { id: "preferenze", titolo: "Come vivi la cultura", testo: "Musei, podcast, social, eventi: come scopri le cose che ti interessano.", link: "questionario.html?tipo=preferenze", min: "4 min" },
-    { id: "chat", titolo: "La parte individuale", testo: "Parli con Riccardo, Giovanni e Fatima, oppure leggi i materiali degli archivi: te lo diciamo noi all'ingresso.", link: "chat.html", min: "20 min" },
-    { id: "intermedio", titolo: "Com'è andata", testo: "Subito dopo la parte individuale, prima di quella tutti insieme.", link: "questionario.html?tipo=intermedio", min: "15 min" },
-    { id: "mappa", titolo: "Esplora la mappa", testo: "I luoghi della fabbrica e della città che cambia, con foto di prima e di oggi. Mentre aspetti gli altri, o quando vuoi.", link: "mappa/", min: "libero" },
-    { id: "finale", titolo: "La tua voce", testo: "Alla fine dell'incontro, dopo la parte con la Guida: che cosa ti porti a casa.", link: "questionario.html?tipo=finale", min: "6 min" }
-  ];
-  function disegnaCodice() {
-    var c = S.codice(), box = document.getElementById("box-codice");
-    if (c) {
-      box.innerHTML = '<p class="etichetta">Il tuo codice</p><p style="font-family:var(--mono);font-size:30px;margin:4px 0 8px">' + esc(c) +
-        '</p><button class="btn chiaro" id="cambia" type="button">Non è il mio codice</button>';
-      document.getElementById("cambia").onclick = function () { try { sessionStorage.removeItem("storia-codice"); } catch (e) {} S._codice = null; disegnaCodice(); };
+  var CONSENSO = "informativa-2026-12";   // versione dell'informativa accettata, salvata col codice
+  var ATT = {
+    avatar: { titolo: "Parla con i personaggi", link: "chat.html", testo: "Riccardo, Giovanni e Fatima ti raccontano la fabbrica e la città che cambia." },
+    mappa: { titolo: "Esplora la mappa", link: "mappa/", testo: "I luoghi della fabbrica e della città che cambia, con foto di prima e di oggi." },
+    materiali: { titolo: "Leggi i materiali degli archivi", link: null, testo: "I materiali degli enti e degli archivi: te li indichiamo in sala." }
+  };
+  function passi() {
+    var cond = S.condizione();
+    var ind;
+    if (!cond) {
+      ind = { id: "individuale", titolo: "La parte individuale", testo: "Parli con Riccardo, Giovanni e Fatima, oppure esplori la mappa e i materiali degli archivi: te lo diciamo noi all'ingresso.", azioni: [["chat.html", "Personaggi"], ["mappa/", "Mappa"]], min: "20 min" };
     } else {
-      box.innerHTML = '<form class="codice-box" id="f"><div><label for="cod">Il tuo codice</label><input id="cod" autocomplete="off" placeholder="S1-07" required></div>' +
-        '<button class="btn" type="submit">Inizia</button></form><p class="piccolo" id="err" role="alert" style="margin:8px 0 0">Lo trovi sul biglietto che ti abbiamo dato all\'ingresso, sotto il QR code.</p>';
-      document.getElementById("f").onsubmit = function (e) {
-        e.preventDefault();
-        if (S.salvaCodice(document.getElementById("cod").value)) disegnaCodice();
-        else document.getElementById("err").textContent = "Il codice ha lettere, numeri e trattino, ad esempio S1-07. Controlla il biglietto.";
-      };
+      ind = { id: "individuale", titolo: cond.map(function (a) { return ATT[a].titolo; }).join(" e "), min: "20 min",
+              testo: cond.map(function (a) { return ATT[a].testo; }).join(" "),
+              azioni: cond.filter(function (a) { return ATT[a].link; }).map(function (a) { return [ATT[a].link, cond.length > 1 ? (a === "avatar" ? "Personaggi" : "Mappa") : "Vai"]; }) };
+      if (!ind.azioni.length) ind.azioni = [["#fatto-individuale", "Ho finito"]];
     }
+    return [
+      { id: "iniziale", titolo: "Da dove parti", testo: "Chi sei, perché sei qui e che cosa sai già di Torino e della sua industria. Non è un esame: rispondi d'istinto.", azioni: [["questionario.html?tipo=iniziale", "Vai"]], min: "10 min" },
+      { id: "preferenze", titolo: "Come vivi la cultura", testo: "Musei, podcast, social, eventi: come scopri le cose che ti interessano.", azioni: [["questionario.html?tipo=preferenze", "Vai"]], min: "4 min" },
+      ind,
+      { id: "intermedio", titolo: "Com'è andata", testo: "Subito dopo la parte individuale, prima di quella tutti insieme.", azioni: [["questionario.html?tipo=intermedio", "Vai"]], min: "15 min" },
+      { id: "sala", titolo: "Tutti insieme", testo: "La parte con la Guida e con la sala. Qui non devi fare nulla sul telefono: ascolta e partecipa.", azioni: [], min: "20 min" },
+      { id: "finale", titolo: "La tua voce", testo: "Alla fine dell'incontro: che cosa ti porti a casa.", azioni: [["questionario.html?tipo=finale", "Vai"]], min: "6 min" }
+    ];
+  }
+  var box = document.getElementById("box-codice");
+  var sessioneQR = (new URLSearchParams(location.search).get("sessione") || "").trim().toUpperCase();
+
+  function messaggio(testo, tipo) { return '<div class="avviso' + (tipo ? " " + tipo : "") + '" role="alert">' + testo + "</div>"; }
+
+  /* ---- 1. arrivo dal QR dell'incontro: informativa e codice nuovo ---- */
+  function ingresso() {
+    box.innerHTML = "<p>Un momento…</p>";
+    S.chiedi({ azione: "sessione", sessione: sessioneQR }).then(function (r) {
+      if (!r.ok) { box.innerHTML = messaggio(esc(r.errore)) + accedi(); collegaAccedi(); return; }
+      if (!r.aperta) { box.innerHTML = messaggio("<b>L'incontro non è ancora aperto.</b> Lo staff lo apre all'inizio: riprova tra qualche minuto ricaricando la pagina.") + accedi(); collegaAccedi(); return; }
+      var quando = r.data ? S.dataLunga({ data: r.data }) + (r.luogo ? " · " + r.luogo : "") : r.luogo;
+      box.innerHTML = '<p class="etichetta">Benvenuta, benvenuto' + (quando ? " · " + esc(quando) : "") + "</p>" +
+        '<h2 style="font-size:26px;margin:4px 0 10px">Prima di iniziare</h2>' +
+        "<p>Stai per partecipare a uno studio del Centro Einaudi sulla storia di Torino. Ti daremo un <b>codice</b> al posto del nome: " +
+        "con quello salviamo le risposte ai questionari e come usi il sito durante l'incontro (le pagine che apri, i luoghi della mappa, le conversazioni con i personaggi). " +
+        'Non ti chiediamo nome, email o telefono. Puoi smettere quando vuoi. <a href="privacy.html" target="_blank" rel="noopener">Leggi come trattiamo i dati</a>' +
+        (C.informativa ? ' e <a href="' + esc(C.informativa) + '" target="_blank" rel="noopener">l\'informativa completa</a>' : "") + ".</p>" +
+        '<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><input type="checkbox" id="ok" style="width:22px;height:22px;margin-top:2px"> <span>Ho almeno 18 anni, ho letto l\'informativa e accetto di partecipare.</span></label>' +
+        '<button class="btn giallo" id="via" type="button" disabled>Ricevi il tuo codice</button><p class="piccolo" id="err" role="alert"></p>';
+      var ok = document.getElementById("ok"), via = document.getElementById("via");
+      ok.onchange = function () { via.disabled = !ok.checked; };
+      via.onclick = function () {
+        via.disabled = true; via.textContent = "Un momento…";
+        S.manda({ azione: "nuovoCodice", sessione: sessioneQR, consenso: CONSENSO }).then(function (r) {
+          if (!r.ok) throw new Error(r.errore);
+          S.salvaCodice(r.codice, r);
+          S.registra("ingresso", sessioneQR, { consenso: CONSENSO });
+          togliSessioneDalLink();
+          mostra(true);
+        }).catch(function (e) {
+          via.disabled = false; via.textContent = "Riprova";
+          document.getElementById("err").textContent = (e && e.message) || "Connessione assente: riprova tra poco.";
+        });
+      };
+    }).catch(function () { box.innerHTML = messaggio("Non riesco a collegarmi. Controlla la connessione e ricarica la pagina."); });
+  }
+  function togliSessioneDalLink() {
+    var u = new URL(location.href); u.searchParams.delete("sessione");
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }
+
+  /* ---- 2. chi ha già un codice (altro telefono, pagina chiusa) ---- */
+  function accedi() {
+    return '<form class="codice-box" id="f" style="margin-top:16px"><div><label for="cod">Hai già un codice?</label><input id="cod" autocomplete="off" placeholder="S03-K7QX" required></div>' +
+      '<button class="btn" type="submit">Riprendi</button></form><p class="piccolo" id="err2" role="alert" style="margin:8px 0 0">' +
+      (S.servizio() ? "Se sei a un incontro e non hai un codice, inquadra il QR code dell'incontro." : "Lo trovi sul biglietto che ti abbiamo dato all'ingresso, sotto il QR code.") + "</p>";
+  }
+  function collegaAccedi() {
+    document.getElementById("f").onsubmit = function (e) {
+      e.preventDefault();
+      var c = S.pulisciCodice(document.getElementById("cod").value), err = document.getElementById("err2");
+      if (!c) { err.textContent = "Il codice ha lettere, numeri e trattino, ad esempio S03-K7QX."; return; }
+      if (!S.servizio()) { S.salvaCodice(c); mostra(false); return; }
+      err.textContent = "Controllo…";
+      S.chiedi({ azione: "verifica", codice: c }).then(function (r) {
+        if (!r.ok) { err.textContent = r.errore === "Codice non trovato" ? "Questo codice non esiste: controlla di averlo copiato bene." : r.errore; return; }
+        S.salvaCodice(r.codice, r); S.registra("ripresa", r.codice); mostra(false);
+      }).catch(function () { err.textContent = "Connessione assente: riprova tra poco."; });
+    };
+  }
+
+  /* ---- 3. codice presente: lo mostriamo e disegniamo i passi ---- */
+  function mostra(nuovo) {
+    var c = S.codice();
+    // il menu in alto segue il gruppo appena assegnato
+    [["chat.html", "avatar"], ["mappa/", "mappa"]].forEach(function (x) {
+      var a = document.querySelector('header nav a[href="' + x[0] + '"]');
+      if (a && !S.permesso(x[1])) a.parentNode.remove();
+    });
+    if (!c) { box.innerHTML = accedi(); collegaAccedi(); disegnaPercorso(); return; }
+    box.innerHTML = (nuovo ? '<div class="avviso verde" style="margin-bottom:14px"><b>Ecco il tuo codice.</b> Salvalo: fai uno screenshot o copialo. Ti serve se chiudi la pagina o cambi telefono.</div>' : "") +
+      '<p class="etichetta">Il tuo codice</p><p style="font-family:var(--mono);font-size:' + (nuovo ? 44 : 30) + 'px;letter-spacing:.04em;margin:4px 0 12px" id="cod-vis">' + esc(c) + "</p>" +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn chiaro" id="copia" type="button">Copia il codice</button>' +
+      '<button class="btn chiaro" id="cambia" type="button">Esci / non è il mio codice</button></div>';
+    document.getElementById("copia").onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = "Copiato ✓"; },
+        function () { var r = document.createRange(); r.selectNode(document.getElementById("cod-vis")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selezionato: copialo"; });
+    };
+    document.getElementById("cambia").onclick = function () {
+      if (confirmaUscita()) { S.esci(); mostra(false); }
+    };
     disegnaPercorso();
   }
-  function disegnaPercorso() {
-    var c = S.codice();
-    document.getElementById("percorso").innerHTML = PASSI.map(function (p, i) {
-      var ok = S.fatto(p.id);
-      return '<li class="' + (ok ? "fatto" : "") + '"><span class="n">' + (ok ? "✓" : i + 1) + "</span><div><h3 style=\"font-size:20px\">" + esc(p.titolo) +
-        ' <span class="pill">' + p.min + "</span></h3><p style=\"margin:4px 0 0\">" + esc(p.testo) + "</p></div>" +
-        '<a class="btn' + (ok ? " chiaro" : "") + '" href="' + p.link + '"' + (c ? "" : ' aria-disabled="true"') + ">" + (ok ? "Rivedi" : "Vai") + "</a></li>";
-    }).join("");
-    var m = document.querySelector('#percorso a[href="mappa/"]');
-    if (m) m.addEventListener("click", function () { S.segnaFatto("mappa"); });
+  function confirmaUscita() {
+    // niente window.confirm: chiediamo con un secondo clic
+    var b = document.getElementById("cambia");
+    if (b.dataset.sicuro) return true;
+    b.dataset.sicuro = "1"; b.textContent = "Sicuro? Premi di nuovo per uscire";
+    return false;
   }
-  document.addEventListener("DOMContentLoaded", disegnaCodice);
+  function disegnaPercorso() {
+    var c = S.codice(), P = passi(), primoDaFare = null;
+    P.forEach(function (p) { if (!primoDaFare && p.azioni.length && !S.fatto(p.id)) primoDaFare = p.id; });
+    document.getElementById("percorso").innerHTML = P.map(function (p, i) {
+      var ok = S.fatto(p.id);
+      var bottoni = p.azioni.map(function (a) {
+        return '<a class="btn' + (ok || p.id !== primoDaFare ? " chiaro" : "") + '" data-passo="' + p.id + '" href="' + a[0] + '"' + (c ? "" : ' aria-disabled="true"') + ">" + (ok && a[1] === "Vai" ? "Rivedi" : esc(a[1])) + "</a>";
+      }).join(" ");
+      return '<li class="' + (ok ? "fatto" : "") + '"><span class="n">' + (ok ? "✓" : i + 1) + "</span><div><h3 style=\"font-size:20px\">" + esc(p.titolo) +
+        ' <span class="pill' + (p.id === primoDaFare ? " prossimo" : "") + '">' + p.min + "</span></h3><p style=\"margin:4px 0 0\">" + esc(p.testo) + "</p></div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + bottoni + "</div></li>";
+    }).join("");
+    [].forEach.call(document.querySelectorAll('#percorso a[data-passo="individuale"]'), function (a) {
+      a.addEventListener("click", function (e) {
+        S.segnaFatto("individuale"); S.registra("passo", "individuale", a.getAttribute("href"));
+        if (a.getAttribute("href") === "#fatto-individuale") { e.preventDefault(); disegnaPercorso(); }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (sessioneQR && S.servizio() && (!S.codice() || (S.sessione() && S.sessione() !== sessioneQR))) ingresso();
+    else { if (sessioneQR) togliSessioneDalLink(); mostra(false); }
+  });
 })();
 </script>
 </body>

@@ -5,39 +5,115 @@
   var C = window.STORIA || {};
   var S = (window.StorIA = {});
 
-  /* ---------- codice partecipante (pseudonimo, es. S1-07) ----------
-     Arriva dal QR (…?codice=S1-07) o lo scrive la persona.
-     Resta solo in questa scheda del browser (sessionStorage). Nessun nome, nessuna email. */
+  /* ---------- codice partecipante (pseudonimo, es. S03-K7QX) ----------
+     Lo assegna il servizio all'ingresso (partecipa.html?sessione=S03) oppure lo scrive la persona.
+     Resta in questo browser (localStorage) finché la persona non preme «Esci»: così può chiudere
+     la pagina e riprendere. Nessun nome, nessuna email. */
   var FORMATO = /^[A-Z0-9][A-Z0-9-]{1,11}$/;
+  function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return (S._mem || {})[k] || null; } }
+  function scrivi(k, v) {
+    try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }
+    catch (e) { S._mem = S._mem || {}; S._mem[k] = v; }
+  }
   S.pulisciCodice = function (v) {
     v = String(v || "").trim().toUpperCase().replace(/\s+/g, "");
     return FORMATO.test(v) ? v : null;
   };
-  S.codice = function () {
-    try { return sessionStorage.getItem("storia-codice"); } catch (e) { return S._codice || null; }
-  };
-  S.salvaCodice = function (v) {
+  S.codice = function () { return leggi("storia-codice"); };
+  S.salvaCodice = function (v, info) {
     var c = S.pulisciCodice(v);
     if (!c) return null;
-    S._codice = c;
-    try { sessionStorage.setItem("storia-codice", c); } catch (e) {}
+    if (S.codice() && c !== S.codice()) S.esci();
+    scrivi("storia-codice", c);
+    if (info) {
+      scrivi("storia-sessione", info.sessione || null);
+      scrivi("storia-condizione", (info.condizione || []).join("+") || null);
+      (info.fatti || []).forEach(function (m) { S.segnaFatto(m); });
+    }
     return c;
   };
-  S.segnaFatto = function (passo) {
-    try { sessionStorage.setItem("storia-fatto-" + passo, "1"); } catch (e) {}
+  S.sessione = function () { return leggi("storia-sessione"); };
+  S.condizione = function () { var c = leggi("storia-condizione"); return c ? c.split("+") : null; };
+  /* Chi è in una sessione vede solo le attività del suo gruppo; chi visita il sito senza codice vede tutto. */
+  S.permesso = function (attivita) { var c = S.condizione(); return !c || c.indexOf(attivita) >= 0; };
+  S.esci = function (silenzioso) {
+    if (!silenzioso) S.svuota(true);
+    ["storia-codice", "storia-sessione", "storia-condizione", "storia-coda"].forEach(function (k) { scrivi(k, null); });
+    ["iniziale", "preferenze", "individuale", "chat", "intermedio", "mappa", "finale"].forEach(function (m) { scrivi("storia-fatto-" + m, null); });
   };
-  S.fatto = function (passo) {
-    try { return sessionStorage.getItem("storia-fatto-" + passo) === "1"; } catch (e) { return false; }
-  };
+  S.segnaFatto = function (passo) { scrivi("storia-fatto-" + passo, "1"); };
+  S.fatto = function (passo) { return leggi("storia-fatto-" + passo) === "1"; };
   (function () {
+    // vecchi link col codice nel QR (…?codice=S1-07): ancora accettati
     var p = new URLSearchParams(location.search).get("codice");
     if (p) {
       S.salvaCodice(p);
-      // toglie il codice dalla barra degli indirizzi, così non finisce in cronologia o screenshot
       var u = new URL(location.href); u.searchParams.delete("codice");
       history.replaceState(null, "", u.pathname + u.search + u.hash);
     }
   })();
+
+  /* ---------- servizio UniTo (Apps Script) ---------- */
+  S.servizio = function () { return C.servizio || null; };
+  S.chiedi = function (param) {
+    var u = new URL(C.servizio);
+    Object.keys(param).forEach(function (k) { u.searchParams.set(k, param[k]); });
+    return fetch(u.toString()).then(function (r) { return r.json(); });
+  };
+  S.manda = function (dati) {
+    // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce
+    return fetch(C.servizio, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dati) })
+      .then(function (r) { return r.json(); });
+  };
+
+  /* ---------- registro delle azioni (solo per chi ha un codice) ----------
+     tipo: pagina, esci-pagina, luogo, foto, filtro, dossier, chat…  oggetto: es. L03  dettaglio: testo o oggetto */
+  var PAGINA = location.pathname.replace(/^.*\/storia-torino/, "") || "/";
+  function coda() { try { return JSON.parse(leggi("storia-coda") || "[]"); } catch (e) { return []; } }
+  S.registra = function (tipo, oggetto, dettaglio) {
+    if (!S.codice() || !C.servizio) return;
+    var q = coda();
+    q.push({ t: Date.now(), p: PAGINA, tipo: tipo, o: oggetto || "", d: dettaglio === undefined ? "" : dettaglio });
+    scrivi("storia-coda", JSON.stringify(q.slice(-500)));
+    if (q.length >= 20) S.svuota();
+  };
+  var inVolo = false;
+  S.svuota = function (fineSessione) {
+    var q = coda(), c = S.codice();
+    if (!q.length || !c || !C.servizio || inVolo) return;
+    var corpo = JSON.stringify({ azione: "eventi", codice: c, eventi: q });
+    if (fineSessione && navigator.sendBeacon) {
+      // alla chiusura della pagina: il browser lo spedisce anche se la pagina se ne va
+      if (navigator.sendBeacon(C.servizio, new Blob([corpo], { type: "text/plain;charset=utf-8" }))) scrivi("storia-coda", "[]");
+      return;
+    }
+    inVolo = true;
+    fetch(C.servizio, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: corpo, keepalive: corpo.length < 60000 })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.ok) scrivi("storia-coda", JSON.stringify(coda().slice(q.length))); })
+      .catch(function () {})   // resta in coda, riprova al prossimo giro
+      .then(function () { inVolo = false; });
+  };
+  var aperta = Date.now(), visibile = 0, daQuando = document.visibilityState === "visible" ? Date.now() : 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") daQuando = Date.now();
+    else { if (daQuando) visibile += Date.now() - daQuando; daQuando = 0; S.svuota(true); }
+  });
+  window.addEventListener("pagehide", function () {
+    if (daQuando) visibile += Date.now() - daQuando;
+    S.registra("esci-pagina", "", { secondi_aperta: Math.round((Date.now() - aperta) / 1000), secondi_visibile: Math.round(visibile / 1000) });
+    S.svuota(true);
+  });
+  setInterval(function () { S.svuota(); }, 15000);
+  document.addEventListener("DOMContentLoaded", function () { S.registra("pagina", document.title); });
+  /* L'app della chat (in un iframe) può mandare i suoi eventi con
+     parent.postMessage({ storia: "evento", tipo: "chat", oggetto: "riccardo", dettaglio: {...} }, "*") */
+  window.addEventListener("message", function (e) {
+    var m = e.data;
+    if (!m || m.storia !== "evento" || typeof m.tipo !== "string") return;
+    if (C.appChat && e.origin !== new URL(C.appChat).origin) return;
+    S.registra(m.tipo.slice(0, 60), String(m.oggetto || "").slice(0, 200), m.dettaglio);
+  });
 
   /* ---------- date ---------- */
   var TZ = "Europe/Rome";
@@ -110,7 +186,9 @@
         (p.ora ? " · ore " + esc(p.ora) : "") + " · " + esc(p.luogo) + " · " + quando +
         '</span><a href="index.html#incontri">Vedi gli incontri →</a></div></div>';
     }
-    var nav = VOCI.map(function (v) {
+    var nav = VOCI.filter(function (v) {
+      return !(v[2] === "chat" && !S.permesso("avatar")) && !(v[2] === "mappa" && !S.permesso("mappa"));
+    }).map(function (v) {
       return '<li><a href="' + v[0] + '"' + (v[2] === pagina ? ' aria-current="page"' : "") + ">" + v[1] + "</a></li>";
     }).join("");
     var h = '<a class="salta" href="#contenuto">Vai al contenuto</a>' + barra +
@@ -138,5 +216,8 @@
     document.body.insertAdjacentHTML("beforeend", h);
   }
 
-  document.addEventListener("DOMContentLoaded", function () { testata(); piede(); });
+  document.addEventListener("DOMContentLoaded", function () {
+    // la mappa ha una sua impaginazione: testata e piede solo nelle pagine del sito
+    if (document.body.hasAttribute("data-pagina")) { testata(); piede(); }
+  });
 })();
