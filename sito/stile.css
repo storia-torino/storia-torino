@@ -215,3 +215,8 @@ footer.piede ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wr
 .barra-avanz{height:8px;border-radius:99px;background:var(--carta);border:1px solid var(--linea);overflow:hidden;margin-bottom:18px}
 .barra-avanz span{display:block;height:100%;background:var(--verde)}
 .nav-q{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* barra di chi partecipa a un incontro */
+.barra-partecipante{background:var(--giallo);border-bottom:2px solid var(--notte);font-size:14px}
+.barra-partecipante .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.barra-partecipante a{color:var(--notte);font-weight:700}

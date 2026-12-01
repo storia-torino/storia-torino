@@ -15,6 +15,11 @@
   aside{border-right:1px solid var(--line);overflow:auto;padding:18px 18px 24px;background:#fbfaf7}
   h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:21px;margin:0 0 4px}
   .sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.45}
+  .guida{background:#fff6d6;border:2px solid #101618;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.45}
+  .guida b{display:block;font-size:15px;margin-bottom:4px}.guida ol{margin:6px 0 10px;padding-left:18px}.guida li{margin:2px 0}
+  .guida .fine{display:inline-block;background:#101618;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;text-decoration:none}
+  .guida details{margin:6px 0 10px}.guida summary{cursor:pointer;font-weight:600}
+  .guida .cod{font-family:ui-monospace,monospace;font-size:12px;color:#555;margin-top:8px}
   .torna{display:inline-block;margin:0 0 12px;font-size:13px;color:var(--archivio);text-decoration:none;font-weight:600}
   .torna:hover{text-decoration:underline}
   .grp{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -84,6 +89,7 @@
 <div class="app">
   <aside>
     <a class="torna" href="../">← Torna al sito Stor-IA di Torino</a>
+    <div id="guida"></div>
     <h1>Stor-IA di Torino</h1>
     <p class="sub">Mappa dei luoghi (strato D della knowledge base), versione v0.1.0. <span id="nluoghi"></span> luoghi collegati agli agenti e alle fonti del catalogo.</p>
 
@@ -281,6 +287,18 @@ chips("agenti", Object.entries(AG).map(([k, v]) => [k, v, null]), () => fAg, v =
 chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, COL[k]]), () => fCat, v => fCat = v);
 render();
 document.getElementById("nluoghi").textContent = LUOGHI.features.length;
+// chi partecipa a un incontro: istruzioni e ritorno al percorso
+if (ST.codice && ST.codice()) {
+  const t = document.querySelector("a.torna"); t.href = "../partecipa.html"; t.textContent = "← Torna al tuo percorso";
+  document.getElementById("guida").innerHTML = `<div class="guida"><b>Esplora la mappa · circa 20 minuti</b>
+    Tocca un punto sulla mappa o un nome nell'elenco: si apre la scheda del luogo con la storia, le foto di <i>prima</i> e di <i>oggi</i> e le fonti.
+    <details><summary>Altri consigli</summary><ol><li>Scorri le foto e apri le fonti che ti incuriosiscono.</li>
+    <li>Con «Agente» vedi i luoghi di cui parla Riccardo, Giovanni o Fatima; con «Categoria» scegli fabbriche, luoghi riconvertiti, eventi o archivi.</li>
+    <li>Non c'è un ordine giusto: guarda i luoghi che ti interessano di più.</li></ol></details>
+    <a class="fine" href="../partecipa.html" id="fine-mappa">Ho finito: torna al percorso →</a>
+    <div class="cod">Il tuo codice: ${esc(ST.codice())}</div></div>`;
+  document.getElementById("fine-mappa").addEventListener("click", () => { ST.segnaFatto("individuale"); R("fine-attivita", "mappa"); ST.svuota(true); });
+}
 // chi è in un gruppo senza mappa (es. «solo avatar») non la vede durante l'incontro
 if (!ST.permesso("mappa")) {
   R("bloccato", "mappa");
