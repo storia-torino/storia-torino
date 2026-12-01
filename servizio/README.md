@@ -28,7 +28,7 @@ Se il punto 5 non offre «Chiunque», l'amministrazione Google di UniTo blocca l
 
 **Quando cambi un Modulo** non serve fare nulla: entro 5 minuti il sito mostra la versione aggiornata (per averla subito, esegui `svuotaCache`). I Moduli devono restare **aperti alle risposte** e **senza obbligo di accesso**: il servizio li legge e li compila come farebbe il browser di un partecipante (pagina pubblicata del Modulo), perché il servizio ufficiale di Google per i Moduli impiega quasi un minuto per modulo.
 
-**Installato il 1/12/2026** sull'account maria.caligaris@unito.it (progetto «Stor-IA servizio del sito», deployment «Servizio del sito v1»). Prova fatta con la sessione PROVA, codice `PROVA-U2CM`: le sue righe nei fogli risposte dei Moduli 2 e 3 e nel registro vanno cancellate prima dell'analisi.
+**Installato il 1/12/2026** sull'account UniTo di Maria (progetto «Stor-IA servizio del sito», deployment «Servizio del sito v1»). Prova fatta con la sessione PROVA, codice `PROVA-U2CM`: le sue righe nei fogli risposte dei Moduli 2 e 3 e nel registro vanno cancellate prima dell'analisi.
 
 ## Il giorno dell'incontro
 
