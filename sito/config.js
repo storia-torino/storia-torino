@@ -20,9 +20,11 @@ window.STORIA = {
   postiPerIncontro: 25,
 
   /* Evento finale: metti null se non c'è o non è ancora confermato.
-     ora: "18:30" quando è decisa; nota: una frase che compare in home. */
-  eventoFinale: { data: "2026-12-15", ora: null, luogo: "Ramo d'Oro, Galleria Umberto I, Torino",
-                  nota: "Aperto a tutti i partecipanti agli incontri: restituzione dei risultati." },
+     ora: "20:00" quando è decisa; nota: una frase che compare in home.
+     premio: il messaggio che chi completa il percorso vede alla fine (è una cena: l'evento finale). */
+  eventoFinale: { data: "2026-12-13", ora: null, luogo: "Ramo d'Oro, Galleria Umberto I, Torino",
+                  nota: "Una cena per tutti i partecipanti agli incontri, con la restituzione dei risultati.",
+                  premio: "cena" },
 
   /* ---- Questionari (Moduli Google creati con l'account UniTo) ----
      Incolla il link "Invia > <>" (incorpora) oppure il link normale del

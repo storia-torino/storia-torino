@@ -18,6 +18,7 @@
     <h1 style="font-size:clamp(34px,5vw,52px)">Sei passi, tutti da qui.</h1>
     <p style="font-size:18px;margin-top:14px">Segui i passi in ordine. Ci vogliono circa 80 minuti in tutto, compresa la parte insieme alla sala.</p>
 
+    <div id="premio"></div>
     <div class="scheda" id="box-codice" style="margin:28px 0"></div>
 
     <ol class="percorso" id="percorso"></ol>
@@ -147,7 +148,38 @@
     b.dataset.sicuro = "1"; b.textContent = "Sicuro? Premi di nuovo per uscire";
     return false;
   }
+  /* ---- 4. percorso finito: hai vinto la cena dell'incontro finale ---- */
+  function premio() {
+    var el = document.getElementById("premio"), ev = C.eventoFinale;
+    if (!S.codice() || !S.fatto("finale") || !ev || !ev.data) { el.innerHTML = ""; return; }
+    var quando = S.dataLunga(ev) + (ev.ora ? ", ore " + ev.ora : "");
+    var scelta = "";
+    try { scelta = localStorage.getItem("storia-cena") || ""; } catch (e) {}
+    el.innerHTML = '<div class="premio">' +
+      '<p class="etichetta">Percorso completato</p>' +
+      '<h2>Hai vinto una cena!</h2>' +
+      "<p>Grazie: hai fatto tutto il percorso. Sei invitata, sei invitato alla <b>cena dell'incontro finale</b>, dove ti raccontiamo che cosa abbiamo scoperto grazie alle tue risposte, insieme agli altri partecipanti.</p>" +
+      '<p class="quando"><b>' + esc(quando) + "</b><br>" + esc(ev.luogo) + "</p>" +
+      "<p>La cena è offerta dal progetto. <b>Il tuo codice è il tuo invito</b>: mostralo all'ingresso.</p>" +
+      '<p class="codice-invito">' + esc(S.codice()) + "</p>" +
+      '<p style="margin:14px 0 6px"><b>Ci sarai?</b> Ci aiuta a prenotare i posti.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn giallo" type="button" data-cena="si">Ci sarò</button>' +
+      '<button class="btn chiaro" type="button" data-cena="no">Non riesco</button></div>' +
+      '<p class="piccolo" id="cena-ok" role="status" style="margin:10px 0 0">' +
+      (scelta === "si" ? "Segnato: ti aspettiamo! Se cambi idea, premi «Non riesco»." : scelta === "no" ? "Segnato: peccato! Se cambi idea, premi «Ci sarò»." : "") + "</p></div>";
+    [].forEach.call(el.querySelectorAll("[data-cena]"), function (b) {
+      b.onclick = function () {
+        var v = b.dataset.cena;
+        S.registra("cena", v); S.svuota(true);
+        try { localStorage.setItem("storia-cena", v); } catch (e) {}
+        premio();
+      };
+    });
+    if (location.hash === "#premio") el.scrollIntoView({ behavior: "smooth" });
+  }
+
   function disegnaPercorso() {
+    premio();
     var c = S.codice(), P = passi(), primoDaFare = null;
     P.forEach(function (p) { if (!primoDaFare && p.azioni.length && !S.fatto(p.id)) primoDaFare = p.id; });
     document.getElementById("percorso").innerHTML = P.map(function (p, i) {

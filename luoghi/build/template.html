@@ -79,7 +79,43 @@
   .item .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
   .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:#f1ece2}
   .pill.p-aziendale{background:#e3ebf6}.pill.p-sindacale{background:#f8e1dc}.pill.p-storiografica{background:#e2efe9}.pill.p-politica{background:#efe6f5}
-  @media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{max-height:none}}
+  /* linea del tempo */
+  .mapbox{position:relative;height:100%;min-height:0}
+  #tempo{position:absolute;left:12px;right:12px;bottom:22px;z-index:900;background:#fffdf9;border:2px solid #101618;border-radius:14px;box-shadow:0 6px 0 #101618;padding:10px 14px 10px;max-width:760px;margin:0 auto}
+  #tempo .apri{border:0;background:none;font:700 15px "Inter",system-ui,sans-serif;cursor:pointer;padding:2px 0;color:var(--ink);width:100%;text-align:left}
+  #tempo .apri small{font-weight:400;color:var(--muted)}
+  #tempo .riga{display:flex;align-items:center;gap:10px}
+  #tempo .play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid #101618;background:#ffd84d;font-size:15px;cursor:pointer}
+  #tempo .anno{font:800 30px/1 "Bricolage Grotesque",system-ui,sans-serif;min-width:78px;text-align:center}
+  #tempo input[type=range]{flex:1;accent-color:#101618;min-width:0}
+  #tempo .chiudi{border:0;background:#eee;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:14px}
+  #tempo .assi{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:0 48px 0 136px}
+  .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:6px;color:#3b4148}
+  .legd summary{cursor:pointer;font-size:12px;color:var(--archivio);margin-top:4px}
+  .leg .dot.inc{background:none!important;border:2px dashed #555}
+  #t-eventi{margin-top:8px;max-height:24vh;overflow:auto;border-top:1px solid var(--line);padding-top:6px;font-size:13px;line-height:1.4}
+  #t-eventi .ev{padding:5px 0;border-bottom:1px solid #f0ebe1}
+  #t-eventi .ev .d{font-weight:700;margin-right:4px}
+  #t-eventi .ev .fo{display:block;font-size:11.5px;color:var(--muted)}
+  #t-eventi .ev .fo a{color:var(--archivio)}
+  #t-eventi .ev .dv{font-size:10.5px;background:#fbe9e2;color:#8a2b1f;border-radius:4px;padding:0 5px;margin-left:4px}
+  #t-eventi .lu{border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;font-size:12px;cursor:pointer;margin:3px 4px 0 0;font-family:inherit}
+  #t-eventi .lu:hover{background:#fff6d6}
+  #t-eventi .vuoto{color:var(--muted)}
+  #t-eventi .salta{border:0;background:none;color:var(--archivio);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+  .pp .nt{margin-top:8px}
+  .pp .nt .bar{position:relative;height:12px;border-radius:3px;background:#ece7dd;overflow:hidden}
+  .pp .nt .bar span{position:absolute;top:0;bottom:0}
+  .pp .nt .bar span.inc{opacity:.45;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 3px,transparent 3px 6px)}
+  .pp .nt .bar i{position:absolute;top:-2px;bottom:-2px;width:2px;background:#101618}
+  .pp .nt .scala{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+  .pp .nt summary{cursor:pointer;font-size:12px;margin-top:4px;color:var(--archivio)}
+  .pp .nt ul{margin:4px 0 0;padding-left:0;list-style:none;font-size:12px}
+  .pp .nt li{margin:3px 0}
+  .pp .nt li .n{color:var(--muted)}
+  .pp .nt li a{color:var(--archivio)}
+  @media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{max-height:none}
+    #tempo{left:6px;right:6px;bottom:14px;padding:8px 10px}#tempo .anno{font-size:24px;min-width:62px}#tempo .assi{margin:0 40px 0 112px}#t-eventi{max-height:20vh}}
 </style>
 <!-- funzioni comuni del sito: codice partecipante e registro delle azioni (solo per chi partecipa a un incontro) -->
 <script src="../config.js"></script>
@@ -104,7 +140,22 @@
 
     <p class="note">Mappa © OpenStreetMap contributors. Coordinate da OSM Nominatim (ODbL). Dati e codice: <a href="https://github.com/storia-torino/storia-torino">repository del progetto</a>. Le foto sono collegate da Wikimedia Commons con autore e licenza aperta (CC BY, CC BY-SA, pubblico dominio); le altre entrano solo con la liberatoria (strato G).</p>
   </aside>
-  <div id="map"></div>
+  <div class="mapbox"><div id="map"></div>
+    <section id="tempo" aria-label="Linea del tempo">
+      <button class="apri" type="button" id="t-apri">🕰 Linea del tempo <small>· guarda come cambiano i luoghi, anno per anno</small></button>
+      <div id="t-corpo" hidden>
+        <div class="riga">
+          <button class="play" type="button" id="t-play" aria-label="Fai scorrere gli anni">▶</button>
+          <output class="anno" id="t-anno" for="t-range"></output>
+          <input type="range" id="t-range" aria-label="Anno">
+          <button class="chiudi" type="button" id="t-chiudi" aria-label="Chiudi la linea del tempo">✕</button>
+        </div>
+        <div class="assi"><span id="t-min"></span><span>1950</span><span id="t-max"></span></div>
+        <details class="legd" id="t-legd" open><summary>Legenda dei colori</summary><div class="leg" id="t-leg"></div></details>
+        <div id="t-eventi" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
 </div>
 <section id="dossier" aria-label="Dossier del luogo">
   <button class="close" type="button" aria-label="Chiudi" onclick="closeDossier()">×</button>
@@ -114,6 +165,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const LUOGHI = /*LUOGHI*/;
+const TEMPO = /*TEMPO*/;   // fasi dei luoghi (luoghi/fasi.csv) ed eventi (kb/testi/linea_del_tempo_1899-2027.csv)
 
 const COL = {fabbrica:"#b23a2e", riconvertita:"#2f7d6d", evento:"#c7781d", archivio:"#3b5b92"};
 const CAT_LBL = {fabbrica:"Fabbrica", riconvertita:"Riconvertita", evento:"Evento", archivio:"Archivio"};
@@ -185,12 +237,63 @@ function popup(p){
     <h3>${esc(p.nome)}</h3>
     <div>${esc(p.testo_breve)}</div>
     <div class="tag" style="margin-top:8px">Ne parla: ${p.agenti.map(a => AG[a]).join(", ")}</div>
+    ${nelTempo(p)}
     ${galleria(p)}
     ${video(p)}
     <div class="src"><b>Fonti</b><br>${src}</div>
     <div class="ver ${ok ? "" : "no"}">Verifica: ${esc(p.verificato)}</div>
     ${p.dossier ? `<button class="btn" type="button" onclick="openDossier('${p.id}')">Apri il dossier · ${p.dossier.materiali.length} materiali</button>` : ""}
   </div>`;
+}
+
+/* ---------- Linea del tempo ---------- */
+const STATI = {
+  attivo:         ["in attività", "#b23a2e"],
+  dismesso:       ["dismesso, vuoto", "#6f655a"],
+  trasformazione: ["in trasformazione", "#e0a512"],
+  riconvertito:   ["riconvertito", "#2f7d6d"],
+  quartiere:      ["quartiere abitato", "#7a5c99"],
+  archivio:       ["archivio o museo", "#3b5b92"]
+};
+const NESSUNO = "#bdb6aa";
+const T_MIN = 1880, T_MAX = Math.max(2026, ...TEMPO.eventi.map(e => e.a));
+let tAcceso = false, tAnno = 2026;
+
+// la fase di un luogo in un anno: quella che lo contiene; se l'ultima fase ha fine «incerta» e nessun anno di fine,
+// vale fino alla fase successiva (disegnata tratteggiata)
+function fase(id, anno){
+  const ff = TEMPO.fasi[id] || [];
+  for (let i = 0; i < ff.length; i++) {
+    const f = ff[i], fine = f.al !== null ? f.al : (ff[i + 1] ? ff[i + 1].dal - 1 : 9999);
+    if (anno >= f.dal && anno <= fine) {
+      // anno di passaggio: vince la fase che comincia (es. 1982 chiusura → 1983 trasformazione)
+      if (f.al !== null && anno === f.al && ff[i + 1] && ff[i + 1].dal === anno) continue;
+      return f;
+    }
+  }
+  return null;
+}
+const eventiDi = (id) => TEMPO.eventi.filter(e => e.luoghi.includes(id));
+const inAnno = (e, a) => a >= e.a && a <= e.b;
+
+function nelTempo(p){
+  const ff = TEMPO.fasi[p.id] || [], ev = eventiDi(p.id);
+  if (!ff.length && !ev.length) return "";
+  const x = a => ((Math.min(Math.max(a, T_MIN), T_MAX) - T_MIN) / (T_MAX - T_MIN) * 100).toFixed(1);
+  const seg = ff.map((f, i) => {
+    const fine = f.al !== null ? f.al : (ff[i + 1] ? ff[i + 1].dal : T_MAX);
+    return `<span class="${f.incerto ? "inc" : ""}" style="left:${x(f.dal)}%;width:${Math.max(.8, x(fine) - x(f.dal))}%;background-color:${STATI[f.stato][1]}" title="${f.dal}–${f.al || "oggi"} · ${STATI[f.stato][0]}"></span>`;
+  }).join("") + ev.map(e => `<i style="left:${x(e.a)}%" title="${esc(e.data)}: ${esc(e.testo)}"></i>`).join("");
+  const righe = ff.map((f, i) => {
+    const fine = f.al !== null ? f.al : (ff[i + 1] ? "?" : "oggi");
+    const fo = f.fonti.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.titolo)}">${esc(s.id)}</a>` : esc(s.id)).join(", ");
+    return `<li><span class="dot" style="background:${STATI[f.stato][1]}"></span><b>${f.dal}–${fine}</b> ${STATI[f.stato][0]}${f.incerto ? " <i>(anni indicativi)</i>" : ""}
+      <span class="n">${f.nota ? " — " + esc(f.nota) : ""} · fonti: ${fo}</span></li>`;
+  }).join("");
+  return `<div class="nt"><div class="tag">Nel tempo</div><div class="bar">${seg}</div>
+    <div class="scala"><span>${T_MIN}</span><span>1950</span><span>${T_MAX}</span></div>
+    ${righe ? `<details><summary>Le fasi del luogo e le loro fonti</summary><ul>${righe}</ul>
+      ${ev.length ? `<div class="n" style="font-size:11.5px;color:var(--muted)">Le tacche nere sono gli eventi della linea del tempo (${ev.length}).</div>` : ""}</details>` : ""}</div>`;
 }
 
 const PERSP = {"aziendale/quadri":"p-aziendale","sindacale/operaia":"p-sindacale","storiografica":"p-storiografica","politica":"p-politica"};
@@ -256,20 +359,98 @@ map.on("moveend", () => { clearTimeout(tZoom); tZoom = setTimeout(() => { const 
 
 function visible(p){return (!fAg || p.agenti.includes(fAg)) && (!fCat || p.categoria === fCat)}
 
+function stile(p){
+  if (!tAcceso) return {radius:9, color:"#fff", weight:2, dashArray:null, fillColor:COL[p.categoria], fillOpacity:.95};
+  const f = fase(p.id, tAnno), ev = eventiDi(p.id).some(e => inAnno(e, tAnno));
+  const base = f ? {radius:9, color:f.incerto ? "#3b4148" : "#fff", weight:2, dashArray:f.incerto ? "3 3" : null,
+                    fillColor:STATI[f.stato][1], fillOpacity:f.incerto ? .55 : .95}
+                 : {radius:5, color:"#fff", weight:1, dashArray:null, fillColor:NESSUNO, fillOpacity:.8};
+  if (ev) Object.assign(base, {radius:13, color:"#101618", weight:4, dashArray:null});
+  return base;
+}
+
 function render(){
   const ul = document.getElementById("lista"); ul.innerHTML = "";
   let n = 0;
   markers.forEach(({m, p}) => {
     if (visible(p)) {
+      m.setStyle(stile(p)); m.setRadius(stile(p).radius);
+      if (ev0(p)) m.bringToFront();
       m.addTo(map); n++;
       const li = document.createElement("li");
-      li.innerHTML = `<span class="dot" style="background:${COL[p.categoria]}"></span>${esc(p.nome)}<span class="meta">${CAT_LBL[p.categoria]} · ${p.agenti.map(a => AG[a]).join(", ")}</span>`;
+      const f = tAcceso ? fase(p.id, tAnno) : null;
+      const col = tAcceso ? (f ? STATI[f.stato][1] : NESSUNO) : COL[p.categoria];
+      const meta = tAcceso ? `nel ${tAnno}: ${f ? STATI[f.stato][0] + (f.incerto ? " (anni indicativi)" : "") : "nessuna fase documentata"}${ev0(p) ? " · ★ evento" : ""}`
+                           : `${CAT_LBL[p.categoria]} · ${p.agenti.map(a => AG[a]).join(", ")}`;
+      li.innerHTML = `<span class="dot" style="background:${col}"></span>${esc(p.nome)}<span class="meta">${meta}</span>`;
       li.onclick = () => { R("lista", p.id); map.closePopup(); map.once("moveend", () => m.openPopup()); map.flyTo(m.getLatLng(), 16, {duration:.8}); };
       ul.appendChild(li);
     } else map.removeLayer(m);
   });
   document.getElementById("count").textContent = `(${n})`;
+  if (tAcceso) disegnaEventi();
 }
+const ev0 = p => tAcceso && eventiDi(p.id).some(e => inAnno(e, tAnno));
+
+// pannello della linea del tempo
+const tR = document.getElementById("t-range"), tC = document.getElementById("t-corpo");
+if (window.innerWidth < 760) document.getElementById("t-legd").open = false;
+tR.min = T_MIN; tR.max = T_MAX; tR.value = tAnno;
+document.getElementById("t-min").textContent = T_MIN; document.getElementById("t-max").textContent = T_MAX;
+document.getElementById("t-leg").innerHTML = Object.values(STATI).map(([l, c]) => `<span><span class="dot" style="background:${c}"></span>${l}</span>`).join("") +
+  `<span><span class="dot" style="background:${NESSUNO}"></span>nessuna fase documentata</span>
+   <span><span class="dot inc"></span>tratteggiato: anni indicativi</span>
+   <span><span class="dot" style="background:#fff;border:3px solid #101618"></span>evento in quest'anno</span>`;
+function sito(u){ try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "link"; } }
+function evVisibili(){ return TEMPO.eventi.filter(e => !fAg || e.agenti.includes(fAg)); }
+function disegnaEventi(){
+  const box = document.getElementById("t-eventi"), tutti = evVisibili();
+  const qui = tutti.filter(e => inAnno(e, tAnno)).sort((a, b) => (a.a === tAnno ? 0 : 1) - (b.a === tAnno ? 0 : 1));
+  const nome = id => (LUOGHI.features.find(f => f.properties.id === id) || {properties:{nome:id}}).properties.nome;
+  if (!qui.length) {
+    const prima = tutti.filter(e => e.b < tAnno).sort((a, b) => b.b - a.b)[0], dopo = tutti.filter(e => e.a > tAnno).sort((a, b) => a.a - b.a)[0];
+    box.innerHTML = `<span class="vuoto">Nessun evento della linea del tempo nel ${tAnno}${fAg ? " per " + AG[fAg] : ""}.</span>
+      ${prima ? ` <button class="salta" type="button" data-anno="${prima.b}">← ${prima.b}</button>` : ""}
+      ${dopo ? ` <button class="salta" type="button" data-anno="${dopo.a}">${dopo.a} →</button>` : ""}`;
+    return;
+  }
+  box.innerHTML = qui.map(e => `<div class="ev"><span class="d">${esc(e.data)}</span>${esc(e.testo)}${/^DV/.test(e.stato) ? `<span class="dv">da verificare</span>` : ""}
+      ${e.luoghi.length ? "<br>" + e.luoghi.map(id => `<button class="lu" type="button" data-luogo="${id}" data-data="${esc(e.data)}">📍 ${esc(nome(id))}</button>`).join("") : ""}
+      <span class="fo">Fonte: ${esc(e.fonte)} · ${e.link.map((u, i) => `<a class="efonte" href="${esc(u)}" target="_blank" rel="noopener">${esc(sito(u))}</a>`).join(" · ")}</span></div>`).join("");
+}
+document.getElementById("t-eventi").addEventListener("click", e => {
+  const s = e.target.closest(".salta");
+  if (s) { ferma(); vaiA(+s.dataset.anno); R("tempo", s.dataset.anno, {modo: "salta"}); return; }
+  const b = e.target.closest(".lu");
+  if (b) {
+    const x = markers.find(k => k.p.id === b.dataset.luogo); if (!x) return;
+    R("tempo-evento", b.dataset.luogo, {data: b.dataset.data, anno: tAnno});
+    if (!map.hasLayer(x.m)) { fAg = null; fCat = null; document.querySelectorAll("#agenti .chip, #categorie .chip").forEach((c, i) => c.setAttribute("aria-pressed", String(c.textContent === "Tutti"))); render(); }
+    map.closePopup(); map.once("moveend", () => x.m.openPopup()); map.flyTo(x.m.getLatLng(), 16, {duration:.8});
+  }
+  const a = e.target.closest("a.efonte");
+  if (a) R("fonte", "tempo", {titolo: a.closest(".ev").querySelector(".d").textContent, url: a.href});
+});
+function vaiA(anno){ tAnno = Math.min(T_MAX, Math.max(T_MIN, anno)); tR.value = tAnno; document.getElementById("t-anno").textContent = tAnno; render(); }
+let tLog = null;
+tR.addEventListener("input", () => { ferma(); vaiA(+tR.value); clearTimeout(tLog); tLog = setTimeout(() => R("tempo", String(tAnno), {modo: "cursore"}), 1200); });
+let tPlay = null;
+function ferma(){ if (tPlay) { clearInterval(tPlay); tPlay = null; document.getElementById("t-play").textContent = "▶"; } }
+document.getElementById("t-play").onclick = () => {
+  if (tPlay) return ferma();
+  if (tAnno >= T_MAX) vaiA(T_MIN);
+  R("tempo", String(tAnno), {modo: "play"});
+  document.getElementById("t-play").textContent = "❚❚";
+  tPlay = setInterval(() => { if (tAnno >= T_MAX) return ferma(); vaiA(tAnno + 1); }, 350);
+};
+function accendi(si, anno){
+  tAcceso = si; tC.hidden = !si; document.getElementById("t-apri").hidden = si;
+  if (!si) ferma();
+  if (si && anno) vaiA(anno); else { document.getElementById("t-anno").textContent = tAnno; render(); }
+  // le schede aperte restano coerenti con i colori
+}
+document.getElementById("t-apri").onclick = () => { accendi(true); R("tempo", String(tAnno), {modo: "apri"}); };
+document.getElementById("t-chiudi").onclick = () => { accendi(false); R("tempo", "", {modo: "chiudi"}); };
 
 function chips(el, items, get, set){
   const box = document.getElementById(el);
@@ -287,6 +468,12 @@ chips("agenti", Object.entries(AG).map(([k, v]) => [k, v, null]), () => fAg, v =
 chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, COL[k]]), () => fCat, v => fCat = v);
 render();
 document.getElementById("nluoghi").textContent = LUOGHI.features.length;
+{
+  const q = new URLSearchParams(location.search), a = parseInt(q.get("anno"), 10);
+  if (a) accendi(true, a);
+  const h = location.hash.slice(1), x = markers.find(k => k.p.id === h);
+  if (x) { map.setView(x.m.getLatLng(), 15); x.m.openPopup(); }
+}
 // chi partecipa a un incontro: istruzioni e ritorno al percorso
 if (ST.codice && ST.codice()) {
   const t = document.querySelector("a.torna"); t.href = "../partecipa.html"; t.textContent = "← Torna al tuo percorso";
@@ -294,6 +481,7 @@ if (ST.codice && ST.codice()) {
     Tocca un punto sulla mappa o un nome nell'elenco: si apre la scheda del luogo con la storia, le foto di <i>prima</i> e di <i>oggi</i> e le fonti.
     <details><summary>Altri consigli</summary><ol><li>Scorri le foto e apri le fonti che ti incuriosiscono.</li>
     <li>Con «Agente» vedi i luoghi di cui parla Riccardo, Giovanni o Fatima; con «Categoria» scegli fabbriche, luoghi riconvertiti, eventi o archivi.</li>
+    <li>Apri la <b>linea del tempo</b> in basso: sposta il cursore (o premi ▶) e guarda i luoghi cambiare colore, da fabbrica a capannone vuoto a luogo riconvertito. Sotto compaiono gli eventi di quell'anno.</li>
     <li>Non c'è un ordine giusto: guarda i luoghi che ti interessano di più.</li></ol></details>
     <a class="fine" href="../partecipa.html" id="fine-mappa">Ho finito: torna al percorso →</a>
     <div class="cod">Il tuo codice: ${esc(ST.codice())}</div></div>`;
