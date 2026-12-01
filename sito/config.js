@@ -41,7 +41,7 @@ window.STORIA = {
      Indirizzo dell'«app web» che salva codici, risposte e registro nel Drive riservato
      (istruzioni in servizio/README.md). Finisce con /exec.
      Finché è null il sito funziona come prima: codice scritto a mano e Moduli Google incorporati. */
-  servizio: null,
+  servizio: "https://script.google.com/macros/s/AKfycbwBRDBS5CKHXdeKB488fkTguFaLWrVTVNVTdF4T10PqTvnzxNFZrkEYN9oJjhCxmI4fVw/exec",
 
   /* ---- Chat con i personaggi ----
      Indirizzo dell'app di Andriy quando sarà online, es. "https://...".

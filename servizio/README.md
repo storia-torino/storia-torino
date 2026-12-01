@@ -5,7 +5,7 @@ Il sito è statico e non può salvare dati. `Codice.gs` è un piccolo servizio G
 | Cosa | Dove finisce |
 |---|---|
 | Codici assegnati alle persone, con sessione e condizione | Foglio «06.1 Stor-IA – Registro del sito», scheda **Partecipanti** |
-| Risposte ai questionari | Nei quattro **Moduli Google** (quindi nei fogli risposte di sempre) + copia di sicurezza nella scheda **Questionari** |
+| Risposte ai questionari | Nei quattro **Moduli Google** (quindi nei fogli risposte di sempre) + copia di sicurezza nella scheda **Questionari** (se il Modulo rifiuta un invio, la riga dice «NON ENTRATO NEL MODULO» e le risposte restano lì) |
 | Azioni sul sito (pagine, mappa, foto, fonti, chat…) | Scheda **Eventi** |
 | Sessioni e loro condizione | Scheda **Sessioni**: la compila lo staff |
 
@@ -26,7 +26,9 @@ Se il punto 5 non offre «Chiunque», l'amministrazione Google di UniTo blocca l
 
 **Quando cambi il codice** (`Codice.gs`): «Gestisci deployment» → matita → Versione «Nuova versione» → «Esegui il deployment». L'indirizzo `/exec` resta lo stesso.
 
-**Quando cambi un Modulo** non serve fare nulla: il sito legge la versione aggiornata (se proprio non si aggiorna, esegui `svuotaCache`).
+**Quando cambi un Modulo** non serve fare nulla: entro 5 minuti il sito mostra la versione aggiornata (per averla subito, esegui `svuotaCache`). I Moduli devono restare **aperti alle risposte** e **senza obbligo di accesso**: il servizio li legge e li compila come farebbe il browser di un partecipante (pagina pubblicata del Modulo), perché il servizio ufficiale di Google per i Moduli impiega quasi un minuto per modulo.
+
+**Installato il 1/12/2026** sull'account maria.caligaris@unito.it (progetto «Stor-IA servizio del sito», deployment «Servizio del sito v1»). Prova fatta con la sessione PROVA, codice `PROVA-U2CM`: le sue righe nei fogli risposte dei Moduli 2 e 3 e nel registro vanno cancellate prima dell'analisi.
 
 ## Il giorno dell'incontro
 

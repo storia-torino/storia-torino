@@ -216,7 +216,7 @@
     // solo le risposte delle pagine viste davvero (con i salti, alcune pagine non si vedono)
     var viste = {}; stato.pila.forEach(function (k) { M.pagine[k].elementi.forEach(function (el) { viste[el.id] = 1; }); });
     var risposte = {}; Object.keys(stato.risposte).forEach(function (k) { if (viste[k]) risposte[k] = stato.risposte[k]; });
-    S.manda({ azione: "risposte", codice: S.codice(), modulo: tipo, risposte: risposte, durata: Math.round((Date.now() - inizio) / 1000) })
+    S.manda({ azione: "risposte", codice: S.codice(), modulo: tipo, risposte: risposte, pagine: stato.pila, durata: Math.round((Date.now() - inizio) / 1000) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.errore);
         S.segnaFatto(tipo); S.registra("questionario-inviato", tipo);

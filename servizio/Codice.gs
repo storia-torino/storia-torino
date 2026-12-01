@@ -15,13 +15,17 @@
 
 /* ---------------- impostazioni ---------------- */
 
-// I quattro Moduli v2 (cartella 01.3). Si modificano in Moduli Google come sempre: il sito si aggiorna da solo.
+// I quattro Moduli v2 (cartella 01.3): qui c'è l'indirizzo PUBBLICO (quello che inizia con 1FAIpQL…, lo stesso di sito/config.js).
+// Si modificano in Moduli Google come sempre: il sito legge la versione pubblicata, aggiornata entro 5 minuti.
+// Il servizio non usa FormApp (troppo lento: quasi un minuto per modulo) ma legge e compila il modulo
+// pubblicato, come fa il browser di chi lo compila: un secondo per leggere, un secondo per inviare.
 const MODULI = {
-  iniziale:   '1Yb70kndQgVa7lv-5oEdab9NQGyXOPftbd8lU3QYuojw',
-  preferenze: '1TRsRiO5rIMGdxQjBOCVv4Wj_1ZxVp0kUl7q4TbYk7JI',
-  intermedio: '1UpeHFiATya0p14jcQpYMuAfC-HOjVr9MGg3nv_syESc',
-  finale:     '1e533mF3HgBSx1jXczjI-BOg2i97n7eOEQx4otv51EbY'
+  iniziale:   '1FAIpQLSdpFD7Lb6u8N1epPAi2Fit46b_KBe8kFwX61D0TudUFTnWMTw',
+  preferenze: '1FAIpQLSc8fnE-ruGLTP0JtM-xcfudn9DhpvZYd2mWZbYT3jShgVimLQ',
+  intermedio: '1FAIpQLSf1S1_r6b7QO77tinrMbgVyXZOV7KKcZQJzyF9eGNGl__AuiQ',
+  finale:     '1FAIpQLScsutob7SeV9Ak5CRVYjpRCd0q9PWTFKYLSvmZ44oSlhES7Mg'
 };
+const URL_MODULO = function (k, pagina) { return 'https://docs.google.com/forms/d/e/' + MODULI[k] + '/' + pagina; };
 // Cartella 06.1 «Dati pseudonimizzati (accesso ristretto)», dove nasce il Foglio del registro.
 const CARTELLA_DATI = '1YPiuIxTX0no_1hUuQvobJY8lMeqMifg-';
 // Condizioni ammesse nella scheda Sessioni (si possono combinare con +, es. «mappa+avatar»).
@@ -42,7 +46,7 @@ function prepara() {
   const schede = {
     Sessioni: ['sessione', 'data', 'luogo', 'condizione', 'aperta', 'note'],
     Partecipanti: ['codice', 'sessione', 'condizione', 'creato', 'consenso_versione'],
-    Questionari: ['ricevuto', 'codice', 'sessione', 'modulo', 'id_risposta_modulo', 'durata_secondi', 'risposte_json'],
+    Questionari: ['ricevuto', 'codice', 'sessione', 'modulo', 'pagine_viste', 'durata_secondi', 'risposte_json'],
     Eventi: ['ricevuto', 'codice', 'sessione', 'quando', 'pagina', 'tipo', 'oggetto', 'dettaglio']
   };
   Object.keys(schede).forEach(function (nome, i) {
@@ -190,114 +194,110 @@ function verifica(codice) {
 
 /* ---------------- Moduli: lettura ---------------- */
 
-const T = FormApp.ItemType;
-function navigazione(tipo, pagina) {
-  if (tipo === FormApp.PageNavigationType.GO_TO_PAGE && pagina) return pagina.getId();
-  if (tipo === FormApp.PageNavigationType.SUBMIT) return 'fine';
-  if (tipo === FormApp.PageNavigationType.RESTART) return 'inizio';
-  return null; // continua
-}
-function scelte(lista) {
-  return lista.map(function (c) {
-    const o = { v: c.getValue() };
-    try { const n = navigazione(c.getPageNavigationType(), c.getGotoPage()); if (n) o.vai = n; } catch (e) {}
-    return o;
-  });
-}
-
-/** Legge un Modulo e lo trasforma in pagine e domande per il sito (con cache: si aggiorna quando il Modulo cambia). */
+/** Legge il Modulo pubblicato e lo trasforma in pagine e domande per il sito (cache di 5 minuti). */
 function struttura(chiave) {
-  const id = MODULI[chiave];
-  const versione = DriveApp.getFileById(id).getLastUpdated().getTime();
   const cache = CacheService.getScriptCache(), k = 'modulo-' + chiave;
   const c = cache.get(k);
-  if (c) { const o = JSON.parse(c); if (o.versione === versione) return o; }
+  if (c) return JSON.parse(c);
+  const r = UrlFetchApp.fetch(URL_MODULO(chiave, 'viewform'), { muteHttpExceptions: true, followRedirects: true });
+  const m = r.getContentText().match(/FB_PUBLIC_LOAD_DATA_ = ([\s\S]*?);<\/script>/);
+  if (r.getResponseCode() !== 200 || !m) throw errore('Il questionario non è raggiungibile: controlla che il Modulo accetti risposte');
+  const out = analizzaModulo(JSON.parse(m[1]), chiave);
+  try { cache.put(k, JSON.stringify(out), 300); } catch (e) {}
+  return out;
+}
 
-  const f = FormApp.openById(id);
-  const out = { modulo: chiave, versione: versione, titolo: f.getTitle(), descrizione: f.getDescription(), pagine: [] };
+/* Trasforma FB_PUBLIC_LOAD_DATA_ di un Modulo Google pubblicato in pagine e domande per il sito.
+   Codici dei tipi: 0 breve, 1 lungo, 2 scelta singola, 3 elenco, 4 caselle, 5 scala, 6 titolo e descrizione,
+   7 griglia, 8 sezione (salto pagina), 9 data, 10 ora, 11 immagine, 12 video. */
+function analizzaModulo(d, chiave) {
+  const f = d[1] || [], items = f[1] || [];
+  const out = { modulo: chiave, titolo: f[8] || d[3] || '', descrizione: f[0] || '', pagine: [] };
+  const vai = function (x) { if (x === -3) return 'fine'; if (x === -1) return 'inizio'; return x > 0 ? String(x) : null; };
   let pag = { id: 'p0', titolo: '', descrizione: '', dopo: null, elementi: [] };
   out.pagine.push(pag);
-  f.getItems().forEach(function (it) {
-    const t = it.getType(), base = { id: it.getId(), titolo: it.getTitle(), aiuto: it.getHelpText() };
-    let el = null;
-    switch (t) {
-      case T.PAGE_BREAK: {
-        const pb = it.asPageBreakItem();
-        // la navigazione scritta su un salto pagina vale alla fine della pagina PRECEDENTE
-        pag.dopo = navigazione(pb.getPageNavigationType(), pb.getGoToPage());
-        pag = { id: it.getId(), titolo: it.getTitle(), descrizione: it.getHelpText(), dopo: null, elementi: [] };
+  items.forEach(function (it) {
+    const id = String(it[0]), tipo = it[3], en = it[4] || [], e = en[0] || [];
+    const base = { id: id, titolo: it[1] || '', aiuto: it[2] || '' };
+    const scelte = function () {
+      return (e[1] || []).filter(function (c) { return !c[4]; }).map(function (c) { const o = { v: String(c[0]) }; const n = vai(c[2]); if (n) o.vai = n; return o; });
+    };
+    const altro = (e[1] || []).some(function (c) { return c[4]; });
+    let el;
+    switch (tipo) {
+      case 8:
+        pag.dopo = vai(it[5]);
+        pag = { id: id, titolo: it[1] || '', descrizione: it[2] || '', dopo: null, elementi: [] };
         out.pagine.push(pag);
         return;
-      }
-      case T.SECTION_HEADER: el = { tipo: 'testo' }; break;
-      case T.IMAGE: el = { tipo: 'testo' }; break;
-      case T.TEXT: {
-        el = { tipo: 'breve', obbligatoria: it.asTextItem().isRequired() };
-        if (/codice/i.test(it.getTitle())) el.codice = true;      // lo compila il sito
+      case 6: case 11: el = { tipo: 'testo' }; break;
+      case 0: el = { tipo: 'breve', obbligatoria: !!e[2], entry: e[0] }; if (/codice/i.test(base.titolo)) el.codice = true; break;
+      case 1: el = { tipo: 'lungo', obbligatoria: !!e[2], entry: e[0] }; break;
+      case 2: el = { tipo: 'singola', obbligatoria: !!e[2], entry: e[0], scelte: scelte(), altro: altro }; break;
+      case 3: el = { tipo: 'elenco', obbligatoria: !!e[2], entry: e[0], scelte: scelte() }; break;
+      case 4: el = { tipo: 'multipla', obbligatoria: !!e[2], entry: e[0], scelte: scelte(), altro: altro }; break;
+      case 5: {
+        const v = (e[1] || []).map(function (c) { return Number(c[0]); });
+        el = { tipo: 'scala', obbligatoria: !!e[2], entry: e[0], min: Math.min.apply(null, v), max: Math.max.apply(null, v),
+               etMin: (e[3] || [])[0] || '', etMax: (e[3] || [])[1] || '' };
         break;
       }
-      case T.PARAGRAPH_TEXT: el = { tipo: 'lungo', obbligatoria: it.asParagraphTextItem().isRequired() }; break;
-      case T.MULTIPLE_CHOICE: { const x = it.asMultipleChoiceItem();
-        el = { tipo: 'singola', obbligatoria: x.isRequired(), scelte: scelte(x.getChoices()), altro: x.hasOtherOption() }; break; }
-      case T.CHECKBOX: { const x = it.asCheckboxItem();
-        el = { tipo: 'multipla', obbligatoria: x.isRequired(), scelte: scelte(x.getChoices()), altro: x.hasOtherOption() }; break; }
-      case T.LIST: { const x = it.asListItem();
-        el = { tipo: 'elenco', obbligatoria: x.isRequired(), scelte: scelte(x.getChoices()) }; break; }
-      case T.SCALE: { const x = it.asScaleItem();
-        el = { tipo: 'scala', obbligatoria: x.isRequired(), min: x.getLowerBound(), max: x.getUpperBound(),
-               etMin: x.getLeftLabel(), etMax: x.getRightLabel() }; break; }
-      case T.GRID: { const x = it.asGridItem();
-        el = { tipo: 'griglia', obbligatoria: x.isRequired(), righe: x.getRows(), colonne: x.getColumns() }; break; }
-      case T.CHECKBOX_GRID: { const x = it.asCheckboxGridItem();
-        el = { tipo: 'griglia-multipla', obbligatoria: x.isRequired(), righe: x.getRows(), colonne: x.getColumns() }; break; }
-      default:
-        el = { tipo: 'non-supportato', nota: String(t) };
+      case 7: {
+        const multi = !!(e[11] && e[11][0]);
+        el = { tipo: multi ? 'griglia-multipla' : 'griglia', obbligatoria: en.some(function (r) { return !!r[2]; }),
+               righe: en.map(function (r) { return (r[3] || [])[0] || ''; }), colonne: (e[1] || []).map(function (c) { return String(c[0]); }),
+               entries: en.map(function (r) { return r[0]; }) };
+        break;
+      }
+      default: el = { tipo: 'non-supportato', nota: 'tipo ' + tipo };
     }
     pag.elementi.push(Object.assign(base, el));
   });
-  try { cache.put(k, JSON.stringify(out), 21600); } catch (e) {}   // 6 ore; oltre 100 KB non entra in cache, pazienza
   return out;
 }
 
 /* ---------------- Moduli: invio delle risposte ---------------- */
 
+/** Spedisce le risposte al Modulo pubblicato, tutte insieme (pageHistory = pagine viste, nell'ordine). */
 function salvaRisposte(d) {
   const v = verifica(d.codice);
   if (!MODULI[d.modulo]) throw errore('Modulo sconosciuto');
   if (v.fatti.indexOf(d.modulo) >= 0) return { gia: true };      // doppio invio (doppio clic, rete lenta): non duplicare
 
-  const f = FormApp.openById(MODULI[d.modulo]);
-  const r = d.risposte || {};
-  let resp = f.createResponse();
-  f.getItems().forEach(function (it) {
-    const t = it.getType(), id = String(it.getId());
-    let val = r[id];
-    if (t === T.TEXT && /codice/i.test(it.getTitle())) val = v.codice;
-    if (val === undefined || val === null || val === '' || (Array.isArray(val) && !val.length)) return;
-    try {
-      switch (t) {
-        case T.TEXT: resp = resp.withItemResponse(it.asTextItem().createResponse(String(val))); break;
-        case T.PARAGRAPH_TEXT: resp = resp.withItemResponse(it.asParagraphTextItem().createResponse(String(val))); break;
-        case T.MULTIPLE_CHOICE: resp = resp.withItemResponse(it.asMultipleChoiceItem().createResponse(String(val))); break;
-        case T.CHECKBOX: resp = resp.withItemResponse(it.asCheckboxItem().createResponse([].concat(val).map(String))); break;
-        case T.LIST: resp = resp.withItemResponse(it.asListItem().createResponse(String(val))); break;
-        case T.SCALE: resp = resp.withItemResponse(it.asScaleItem().createResponse(Number(val))); break;
-        case T.GRID: {
-          const x = it.asGridItem();
-          resp = resp.withItemResponse(x.createResponse(x.getRows().map(function (_, i) { return val[i] == null ? null : String(val[i]); })));
+  const M = struttura(d.modulo), r = d.risposte || {};
+  const viste = (Array.isArray(d.pagine) && d.pagine.length ? d.pagine : [0])
+    .map(Number).filter(function (i) { return i >= 0 && i < M.pagine.length; });
+  const parti = [], metti = function (k, val) { parti.push(encodeURIComponent(k) + '=' + encodeURIComponent(val)); };
+  viste.forEach(function (i) {
+    M.pagine[i].elementi.forEach(function (el) {
+      const val = el.codice ? v.codice : r[el.id];
+      if (val === undefined || val === null || val === '' || (Array.isArray(val) && !val.length)) return;
+      const nota = {}; (el.scelte || []).forEach(function (c) { nota[c.v] = 1; });
+      const scelta = function (x) {   // valore fuori elenco = «Altro»
+        x = String(x);
+        if (el.altro && !nota[x]) { metti('entry.' + el.entry, '__other_option__'); metti('entry.' + el.entry + '.other_option_response', x); }
+        else metti('entry.' + el.entry, x);
+      };
+      switch (el.tipo) {
+        case 'breve': case 'lungo': case 'elenco': case 'scala': metti('entry.' + el.entry, String(val)); break;
+        case 'singola': scelta(val); break;
+        case 'multipla': [].concat(val).forEach(scelta); break;
+        case 'griglia': case 'griglia-multipla':
+          el.entries.forEach(function (en, j) { if (val[j] != null) [].concat(val[j]).forEach(function (x) { metti('entry.' + en, String(x)); }); });
           break;
-        }
-        case T.CHECKBOX_GRID: {
-          const x = it.asCheckboxGridItem();
-          resp = resp.withItemResponse(x.createResponse(x.getRows().map(function (_, i) { return val[i] ? [].concat(val[i]).map(String) : null; })));
-          break;
-        }
       }
-    } catch (err) { console.warn('Risposta non valida per ' + it.getTitle() + ': ' + err); }
+    });
   });
-  const inviata = resp.submit();
-  // copia di sicurezza: se una risposta non entra nel Modulo, resta qui
-  aggiungi('Questionari', [[new Date(), v.codice, v.sessione, d.modulo, inviata.getId(), Number(d.durata) || '', JSON.stringify(r).slice(0, 45000)]]);
+  metti('pageHistory', viste.join(','));
+  metti('fvv', '1');
+  const resp = UrlFetchApp.fetch(URL_MODULO(d.modulo, 'formResponse'), {
+    method: 'post', contentType: 'application/x-www-form-urlencoded', payload: parti.join('&'), muteHttpExceptions: true, followRedirects: true
+  });
+  const ok = resp.getResponseCode() === 200;
+  // copia di sicurezza: le risposte restano qui anche se il Modulo le rifiuta
+  aggiungi('Questionari', [[new Date(), v.codice, v.sessione, ok ? d.modulo : d.modulo + ' (NON ENTRATO NEL MODULO: ' + resp.getResponseCode() + ')',
+                            viste.join(','), Number(d.durata) || '', JSON.stringify(r).slice(0, 45000)]]);
+  if (!ok) throw errore('Il Modulo non ha accettato le risposte (errore ' + resp.getResponseCode() + '): sono salvate nel registro, avvisa lo staff');
   return { gia: false };
 }
 
