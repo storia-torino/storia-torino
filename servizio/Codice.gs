@@ -30,6 +30,8 @@ const URL_MODULO = function (k, pagina) { return 'https://docs.google.com/forms/
 const CARTELLA_DATI = '1YPiuIxTX0no_1hUuQvobJY8lMeqMifg-';
 // Condizioni ammesse nella scheda Sessioni (si possono combinare con +, es. «mappa+avatar»).
 const ATTIVITA = ['mappa', 'avatar', 'materiali'];
+// Google Doc del rapporto di ricerca (cartella 08.1): il sito ne pubblica il testo nella pagina report.html.
+const RAPPORTO = '1ieCr96AqifvyyvTfuAebcjY5cdC4fg_ok0ygHbnGRZQ';
 // Lettere per i codici: niente 0/O, 1/I/L, per non confondersi quando si ricopiano.
 const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -92,7 +94,8 @@ function doGet(e) {
         if (!MODULI[p.id]) throw errore('Modulo sconosciuto');
         return struttura(p.id);
       }
-      default: return { ok: true, servizio: 'Stor-IA', versione: 1 };
+      case 'rapporto': return rapporto();
+      default: return { ok: true, servizio: 'Stor-IA', versione: 2 };
     }
   });
 }
@@ -116,6 +119,16 @@ function rispondi(f) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 function errore(msg) { const e = new Error(msg); e.pubblico = true; return e; }
+
+/* ---------------- Rapporto ---------------- */
+
+/** Testo del Google Doc del rapporto, esportato in Markdown (lo legge GitHub quando ricostruisce il sito). */
+function rapporto() {
+  const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + RAPPORTO + '/export?mimeType=text%2Fmarkdown',
+    { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw errore('Il rapporto non si legge (' + r.getResponseCode() + ')');
+  return { testo: r.getContentText('UTF-8'), modificato: DriveApp.getFileById(RAPPORTO).getLastUpdated().toISOString() };
+}
 
 /* ---------------- Foglio ---------------- */
 

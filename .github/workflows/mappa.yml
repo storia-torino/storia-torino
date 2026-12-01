@@ -5,9 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"   # ogni mezz'ora: riprende il testo del rapporto dal Google Doc
 
 permissions:
-  contents: read
+  contents: write   # per salvare nel repository il testo del rapporto preso dal Google Doc
   pages: write
   id-token: write
 
@@ -27,6 +29,20 @@ jobs:
         run: python luoghi/build/valida.py
       - name: Genera mappa e KML
         run: python luoghi/build/build.py
+      - name: Testo del rapporto dal Google Doc (se non si legge, resta quello del repository)
+        if: github.event_name != 'pull_request'
+        run: |
+          URL=$(grep -o 'https://script.google.com/macros/s/[^"]*' sito/config.js)
+          if curl -sfL -m 90 "$URL?azione=rapporto" -o /tmp/rapporto.json && python report/da_drive.py /tmp/rapporto.json report/rapporto.md; then
+            if ! git diff --quiet -- report/rapporto.md; then
+              git config user.name "Stor-IA (rapporto dal Google Doc)"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Rapporto: testo aggiornato dal Google Doc" -- report/rapporto.md
+              git push || echo "push non riuscito: il sito usa comunque il testo nuovo"
+            fi
+          else
+            echo "::warning::Rapporto non letto dal Google Doc: pubblico il testo del repository"
+          fi
       - name: Prepara il sito
         run: |
           mkdir -p _site/mappa
