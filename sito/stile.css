@@ -36,6 +36,8 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;m
 .marchio img{display:block;width:34px;height:34px}
 .marchio span{color:var(--ruggine)}
 .marchio .nome{color:inherit}
+.marchio .testo{display:flex;flex-direction:column;line-height:1.05;color:inherit}
+.marchio .motto{font-family:var(--testo);font-weight:500;font-size:12px;letter-spacing:.02em;color:var(--ardesia);margin-top:3px}
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
 nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--notte);font-weight:600;font-size:15px}
 nav a:hover{background:var(--carta)}
