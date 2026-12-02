@@ -14,8 +14,10 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  # le prove delle pull request hanno un gruppo loro: non devono mai fermare la pubblicazione di main.
+  # Su main una pubblicazione nuova sostituisce quella in coda, ma non interrompe quella già partita.
+  group: ${{ github.event_name == 'pull_request' && format('prova-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
