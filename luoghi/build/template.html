@@ -47,7 +47,11 @@
   .pp .gal .cr{color:var(--muted);font-size:10.5px}
   .pp .gal .q{font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:1px 5px;border-radius:3px;background:#e2efe9}
   .pp .gal .q.pr{background:#f8e1dc}
-  .pp .vid{margin-top:8px;font-size:12.5px;line-height:1.4;background:#f3efe6;border-radius:6px;padding:7px 9px}
+  .pp .vid{margin-top:8px;font-size:12.5px;line-height:1.4}
+  .pp .vbtn{display:inline-flex;align-items:center;gap:6px;border:none;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .pp .vbtn[aria-expanded="true"]{background:var(--archivio)}
+  .pp .vlista{margin-top:6px;background:#f3efe6;border-radius:6px;padding:7px 9px}
+  .pp .vlista a + .cr{margin-bottom:5px}
   .pp .vid a{color:var(--archivio);font-weight:500}
   .pp .vid .cr{display:block;color:var(--muted);font-size:10.5px}
   .pp .vid a{display:block;margin-top:2px}
@@ -262,14 +266,18 @@ const VIDEO = [];
 function video(p){
   const v = p.video || [];
   if (!v.length) return "";
-  return `<div class="vid">${v.map((x, i) => {
+  const voci = v.map((x, i) => {
     const emb = x.incorpora && x.id_liberatoria ? embedUrl(x.url) : null;
+    const yt = /youtube\.com|youtu\.be/.test(x.url);
     let azione;
     if (emb) { VIDEO.push({src: emb, titolo: x.titolo, fonte: x.fonte});
       azione = `<a href="#" onclick="apriVideo(${VIDEO.length - 1});return false;">▶ ${esc(x.titolo)}</a>`; }
     else azione = `<a href="${esc(x.url)}" target="_blank" rel="noopener">▶ ${esc(x.titolo)}</a>`;
-    return `${azione}<span class="cr">${esc(x.fonte)}${x.data ? " · " + esc(x.data) : ""}${emb ? " · pubblicato con autorizzazione" : ""}</span>`;
-  }).join("")}</div>`;
+    const dove = emb ? "pubblicato con autorizzazione" : (yt ? "si apre su YouTube" : "si apre in una nuova scheda");
+    return `${azione}<span class="cr">${esc(x.fonte)}${x.data ? " · " + esc(x.data) : ""} · ${dove}</span>`;
+  }).join("");
+  return `<div class="vid"><button class="vbtn" type="button" aria-expanded="false"
+    onclick="const l=this.nextElementSibling;l.hidden=!l.hidden;this.setAttribute('aria-expanded',!l.hidden);if(!l.hidden)R('video-apri',aperto||'',{n:${v.length}})">▶ Video${v.length > 1 ? " (" + v.length + ")" : ""}</button><div class="vlista" hidden>${voci}</div></div>`;
 }
 function apriVideo(i){
   const v = VIDEO[i], box = document.getElementById("vbox");
@@ -295,8 +303,8 @@ function popup(p){
     <h3>${esc(p.nome)}</h3>
     <div>${esc(p.testo_breve)}</div>
     ${nelTempo(p)}
-    ${galleria(p)}
     ${video(p)}
+    ${galleria(p)}
     <div class="src"><b>Fonti</b><br>${src}</div>
     <div class="ver ${ok ? "" : "no"}">Verifica: ${esc(p.verificato)}</div>
     ${p.dossier ? `<button class="btn" type="button" onclick="openDossier('${p.id}')">Apri il dossier · ${p.dossier.materiali.length} materiali</button>` : ""}

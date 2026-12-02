@@ -20,6 +20,16 @@
     ],
     "anno_chiave": 1982,
     "testo_breve": "Storico stabilimento Fiat di via Nizza. Chiuso nel 1982; dopo il concorso del 1983-84 è riconvertito in centro polifunzionale su progetto di Renzo Piano.",
+    "video": [
+     {
+      "titolo": "La fabbrica Fiat del Lingotto, una scheda visiva (1983)",
+      "url": "https://www.youtube.com/watch?v=9DgO2LHMTf0",
+      "fonte": "Centro Storico Fiat (YouTube)",
+      "data": "18/6/2014",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "S17",
@@ -28,6 +38,30 @@
      }
     ],
     "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Gabinio.Torino-Stabilimento_Fiat_Lingotto%2C_Via_Nizza%2C_Vista_Generale_Da_Ovest_016P1.jpg/500px-Gabinio.Torino-Stabilimento_Fiat_Lingotto%2C_Via_Nizza%2C_Vista_Generale_Da_Ovest_016P1.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Stabilimento_Fiat_Lingotto,_Via_Nizza,_Vista_Generale_Da_Ovest_016P1.jpg",
+      "didascalia": "Lo stabilimento del Lingotto in via Nizza visto da ovest, intorno al 1930",
+      "autore": "Mario Gabinio",
+      "anno": "1930 circa",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stabilimento_Fiat_Lingotto%2C_Torino_1923_-_san_dl_SAN_IMG-00001308.jpg/500px-Stabilimento_Fiat_Lingotto%2C_Torino_1923_-_san_dl_SAN_IMG-00001308.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Stabilimento_Fiat_Lingotto,_Torino_1923_-_san_dl_SAN_IMG-00001308.jpg",
+      "didascalia": "Impiegate alle macchine calcolatrici nell'ufficio contabilità del Lingotto, 1923",
+      "autore": "Autore non indicato (Archivio e Centro Storico Fiat, via Sistema Archivistico Nazionale)",
+      "anno": "1923",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
      {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Gabinio.Torino-Lingotto%2C_Paesaggio_Con_Cielo_Nuvoloso_Ed_Il_Colle_Della_Maddalena_Sullo_Sfondo_126B63.jpg/500px-Gabinio.Torino-Lingotto%2C_Paesaggio_Con_Cielo_Nuvoloso_Ed_Il_Colle_Della_Maddalena_Sullo_Sfondo_126B63.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Lingotto,_Paesaggio_Con_Cielo_Nuvoloso_Ed_Il_Colle_Della_Maddalena_Sullo_Sfondo_126B63.jpg",
@@ -39,6 +73,42 @@
       "id_liberatoria": null,
       "quando": "prima",
       "id_drive": "IMG026"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/L%27autodrome_du_toit_des_usines_Fiat_%C3%A0_Turin_%281928%29.jpg/500px-L%27autodrome_du_toit_des_usines_Fiat_%C3%A0_Turin_%281928%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:L%27autodrome_du_toit_des_usines_Fiat_%C3%A0_Turin_(1928).jpg",
+      "didascalia": "La pista di collaudo sul tetto, 1928",
+      "autore": "Le Miroir des sports",
+      "anno": "1928",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Stabilimento_Fiat_Lingotto%2C_Vittorio_Emanuele_III_si_congratula_con_i_corridori_Fiat%2C_Torino_1923_-_san_dl_SAN_IMG-00001320.jpg/500px-Stabilimento_Fiat_Lingotto%2C_Vittorio_Emanuele_III_si_congratula_con_i_corridori_Fiat%2C_Torino_1923_-_san_dl_SAN_IMG-00001320.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Stabilimento_Fiat_Lingotto,_Vittorio_Emanuele_III_si_congratula_con_i_corridori_Fiat,_Torino_1923_-_san_dl_SAN_IMG-00001320.jpg",
+      "didascalia": "Il re Vittorio Emanuele III al Lingotto con i piloti Fiat, 1923",
+      "autore": "Autore non indicato (Archivio e Centro Storico Fiat, via Sistema Archivistico Nazionale)",
+      "anno": "1923",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Stabilimento_Fiat_Lingotto%2C_reparto_grandi_presse_per_stampaggio%2C_pressa_sbavatrice%2C_Torino_1934_-_san_dl_SAN_IMG-00001307.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Stabilimento_Fiat_Lingotto,_reparto_grandi_presse_per_stampaggio,_pressa_sbavatrice,_Torino_1934_-_san_dl_SAN_IMG-00001307.jpg",
+      "didascalia": "Il reparto grandi presse, 1934",
+      "autore": "Autore non indicato (Archivio e Centro Storico Fiat, via Sistema Archivistico Nazionale)",
+      "anno": "1934",
+      "licenza": "Public domain",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
      },
      {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Lingotto_Torino_17.jpg/500px-Lingotto_Torino_17.jpg",
@@ -75,6 +145,30 @@
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": "IMG027"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Vista_dalla_passerella.JPG/500px-Vista_dalla_passerella.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Vista_dalla_passerella.JPG",
+      "didascalia": "La Pinacoteca vista dalla passerella, 2014",
+      "autore": "St. Miriam",
+      "anno": "2014",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lingotto_Torino_25.jpg/500px-Lingotto_Torino_25.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Lingotto_Torino_25.jpg",
+      "didascalia": "Il giardino della Pista 500, 2023",
+      "autore": "FrDr",
+      "anno": "2023",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
      }
     ],
     "verificato": "sì",
@@ -100,6 +194,24 @@
     ],
     "anno_chiave": 1939,
     "testo_breve": "La fabbrica-simbolo della Fiat, inaugurata il 15 maggio 1939 alla presenza di Mussolini e di Giovanni Agnelli e progettata per 22.000 operai su due turni. Qui i 35 giorni di sciopero (11 settembre–16 ottobre 1980) e, nel gennaio 2011, il referendum sull'accordo: sì al 54%, tra gli operai con 9 voti di scarto. Dal 2017 il progetto «Mirafiori dopo il Mito» della Fondazione della Comunità di Mirafiori racconta il quartiere dopo la fabbrica, con un laboratorio, mostre e opere d'arte negli spazi del quartiere (vedi Spazio MRF e via Artom).",
+    "video": [
+     {
+      "titolo": "I nuovi stabilimenti Fiat: Fiat Mirafiori (1940)",
+      "url": "https://www.youtube.com/watch?v=iSwUtgdWtgU",
+      "fonte": "Centro Storico Fiat (YouTube)",
+      "data": "29/4/2014",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     },
+     {
+      "titolo": "Cosa resta della Fiat di Mirafiori, servizio di Giovanna Botteri",
+      "url": "https://www.youtube.com/watch?v=4shTad6VWHo",
+      "fonte": "La7 Attualità (YouTube)",
+      "data": "21/11/2024",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL14",
@@ -272,6 +384,16 @@
     ],
     "anno_chiave": 1885,
     "testo_breve": "Le officine dove si riparavano locomotive e carrozze delle ferrovie: progettate nel 1881 dall'ingegnere Callisto Candellero, costruite tra il 1885 e il 1895 su circa 190.000 m² e illuminate con la luce elettrica già dal 1887. Ci lavorano 2.023 persone nel 1889 e 2.400 nel 1909; intorno cresce Borgo San Paolo, che tra il 1901 e il 1911 passa da 4.000 a 20.000 abitanti. Bombardate tre volte tra il 1942 e il 1944, riparano locomotive a vapore fino al 1948 e poi mezzi elettrici; negli anni Settanta gli addetti sono circa mille. Chiudono nel 1992 e il piano regolatore del 1995 ne prevede la demolizione. Si salvano: nel 2011 ospitano la mostra Esperienza Italia 150, nel 2013 la Fondazione CRT le acquista da RFI Sistemi Urbani e il 30 settembre 2017 riaprono come centro di cultura e innovazione.",
+    "video": [
+     {
+      "titolo": "Com'era, com'è: l'area storica delle OGR",
+      "url": "https://www.youtube.com/watch?v=XvwsG2Xjmc4",
+      "fonte": "OGR Torino (YouTube)",
+      "data": "6/7/2020",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL04",
@@ -438,6 +560,24 @@
     ],
     "anno_chiave": 1980,
     "testo_breve": "14 ottobre 1980: i capi e quadri Fiat, convocati qui dal loro coordinamento, partono in corteo: è la «marcia dei quarantamila» che chiude i 35 giorni.",
+    "video": [
+     {
+      "titolo": "Operai anni Settanta (con la marcia dei quarantamila)",
+      "url": "https://www.raicultura.it/storia/articoli/2019/01/Operai-anni-Settanta-c954602d-57c1-4dbf-8610-3c57733f1b48.html",
+      "fonte": "Rai Cultura, Rai Storia",
+      "data": "",
+      "nota": "Pagina ufficiale Rai al posto di una copia caricata da terzi su YouTube.",
+      "incorpora": false
+     },
+     {
+      "titolo": "Marcia dei quarantamila, girato del 1980 (muto)",
+      "url": "https://www.youtube.com/watch?v=LgTrKRdlmSI",
+      "fonte": "Centro Storico Fiat (YouTube)",
+      "data": "17/2/2014",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "C10",
@@ -548,6 +688,16 @@
     ],
     "anno_chiave": 2011,
     "testo_breve": "Il parco nasce sulla Spina 3, dove sorgevano le Ferriere Fiat e la Michelin. È diviso in cinque lotti: Vitali, Ingest e Valdocco prendono il nome dalle Ferriere, poi Michelin e Mortara. I primi tre aprono nella primavera 2011, Mortara nel 2012. Restano la tettoia del capannone di strippaggio, oggi piazza coperta e skatepark, i pilastri dell'Ingest e la torre evaporativa Michelin, visibile da tutto il parco.",
+    "video": [
+     {
+      "titolo": "Grandi Motori, area Parco Dora e Borgo Dora (G. D'Eramo, 1964)",
+      "url": "https://www.youtube.com/watch?v=SAGwn3F5m9g",
+      "fonte": "Archivio Nazionale Cinema Impresa (YouTube)",
+      "data": "13/11/2017",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL70",
@@ -571,6 +721,18 @@
      }
     ],
     "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Gabinio.Torino-Ponte_Ferroviario_In_Ferro_Sulla_Dora_Riparia_Nell%27area_Delle_Ferriere%3F_092B175.jpg/500px-Gabinio.Torino-Ponte_Ferroviario_In_Ferro_Sulla_Dora_Riparia_Nell%27area_Delle_Ferriere%3F_092B175.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Ponte_Ferroviario_In_Ferro_Sulla_Dora_Riparia_Nell%27area_Delle_Ferriere%3F_092B175.jpg",
+      "didascalia": "Ponte ferroviario in ferro sulla Dora, probabilmente nell'area delle Ferriere (il luogo è incerto già nell'archivio), intorno al 1925",
+      "autore": "Mario Gabinio",
+      "anno": "1925 circa",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
      {
       "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
       "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
@@ -705,6 +867,30 @@
     ],
     "immagini": [
      {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gabinio.Quartieri_S.Celso._Torino-Quartieri_Militari%2C_Corso_Valdocco%2C_Veduta_Generale_Da_Sud_Ovest_20A43.jpg/500px-Gabinio.Quartieri_S.Celso._Torino-Quartieri_Militari%2C_Corso_Valdocco%2C_Veduta_Generale_Da_Sud_Ovest_20A43.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Quartieri_S.Celso._Torino-Quartieri_Militari,_Corso_Valdocco,_Veduta_Generale_Da_Sud_Ovest_20A43.jpg",
+      "didascalia": "I Quartieri militari di San Celso su corso Valdocco quando erano caserme, 1902",
+      "autore": "Mario Gabinio",
+      "anno": "1902",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Gabinio.Torino-Quartieri_Juvarra-Quartieri_Militari%2C_Via_Del_Carmine_Angolo_Via_Dei_Quartieri%2C_Vista_Da_Sud_028P8.jpg/500px-Gabinio.Torino-Quartieri_Juvarra-Quartieri_Militari%2C_Via_Del_Carmine_Angolo_Via_Dei_Quartieri%2C_Vista_Da_Sud_028P8.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Quartieri_Juvarra-Quartieri_Militari,_Via_Del_Carmine_Angolo_Via_Dei_Quartieri,_Vista_Da_Sud_028P8.jpg",
+      "didascalia": "I Quartieri militari juvarriani all'angolo tra via del Carmine e via dei Quartieri, 28 settembre 1926",
+      "autore": "Mario Gabinio",
+      "anno": "1926",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Palazzi_Juvarriani.jpg/500px-Palazzi_Juvarriani.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Palazzi_Juvarriani.jpg",
       "didascalia": "I Quartieri militari juvarriani di via del Carmine, sede del Polo del '900",
@@ -781,6 +967,30 @@
       "id_liberatoria": null,
       "quando": "prima",
       "id_drive": null
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Centro_Storico_Fiat_2.jpg/500px-Centro_Storico_Fiat_2.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Centro_Storico_Fiat_2.jpg",
+      "didascalia": "L'edificio del Centro Storico Fiat in via Chiabrera, 2021",
+      "autore": "Mastrocom",
+      "anno": "2021",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Centro_Storico_Fiat_exhibition_hall_2015-09-06.jpg/500px-Centro_Storico_Fiat_exhibition_hall_2015-09-06.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Centro_Storico_Fiat_exhibition_hall_2015-09-06.jpg",
+      "didascalia": "La sala espositiva del Centro Storico Fiat, 2015",
+      "autore": "Bergfalke2",
+      "anno": "2015",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
      }
     ],
     "verificato": "sì (scheda 1/12/2026)",
@@ -794,6 +1004,14 @@
       "nota": "Incorporato con l'autorizzazione della Circoscrizione 8 del 27/11/2026 (LIB-001): mappa pubblica ed evento del 14/12/2026.",
       "id_liberatoria": "LIB-001",
       "incorpora": true
+     },
+     {
+      "titolo": "Canale YouTube del Centro Storico Fiat (filmati d'archivio)",
+      "url": "https://www.youtube.com/@CentroStoricoFiat",
+      "fonte": "Centro Storico Fiat",
+      "data": "",
+      "nota": "Solo link.",
+      "incorpora": false
      }
     ],
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -818,6 +1036,16 @@
     ],
     "anno_chiave": 1888,
     "testo_breve": "Un isolato intero di Barriera di Milano, tra corso Vercelli, piazza Crispi e via Cigna. Qui dal 1888 la ditta dei fratelli Tedeschi produce cavi elettrici: diventerà l'INCET, Industria Nazionale Cavi Elettrici Torino. Nei primi anni Quaranta ha più di 2.000 addetti su 65.200 m², viene colpita dai bombardamenti e i suoi operai partecipano agli scioperi del marzo 1944. Nel 1968 la Pirelli la assorbe e sposta la produzione a Livorno Ferraris; i capannoni restano vuoti fino al 2009 (gli edifici del 1955, passati alla SICME, fino al 2004). Il recupero, con i programmi PISL, PISU e Urban Barriera, si chiude nel 2017: oggi ci sono il Museo Ettore Fico (2014), EDIT, abitazioni, una scuola dell'infanzia e, dalla fine del 2015, Open Incet, centro di innovazione sociale nato da un partenariato pubblico-privato (via Cigna 96/17).",
+    "video": [
+     {
+      "titolo": "Area ex Incet: 1000 m² per servizi all'impresa giovane",
+      "url": "https://www.youtube.com/watch?v=bv7z8IfgPjU",
+      "fonte": "TSinnovationTV (YouTube)",
+      "data": "2/7/2013",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL01",
@@ -900,6 +1128,24 @@
     ],
     "anno_chiave": null,
     "testo_breve": "I magazzini generali costruiti accanto alla ferrovia e alla cinta daziaria nel 1912, dove arrivavano le merci della città industriale: oggi ci si va per concerti, studi d'artista, graffiti e ristoranti.",
+    "video": [
+     {
+      "titolo": "Docks Dora, nei nostri luoghi",
+      "url": "https://www.youtube.com/watch?v=3BXQjBlUHog",
+      "fonte": "Subsonica (YouTube)",
+      "data": "16/6/2026",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     },
+     {
+      "titolo": "Docks Dora, «Writers», novembre 1997",
+      "url": "https://www.youtube.com/watch?v=kvsYPRj9qY8",
+      "fonte": "62calypso (YouTube)",
+      "data": "27/1/2014",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL86",
@@ -984,6 +1230,16 @@
     ],
     "anno_chiave": 1954,
     "testo_breve": "In Borgo San Paolo la Lancia costruiva automobili: della fabbrica restano un grattacielo a ponte sulla strada, oggi uffici e spazio per l'arte, e la vecchia centrale termica diventata la Fondazione Merz.",
+    "video": [
+     {
+      "titolo": "Grattacielo Lancia, studi per il riuso",
+      "url": "https://www.youtube.com/watch?v=lV1rh4ALfsM",
+      "fonte": "Alessio Gotta (YouTube)",
+      "data": "19/5/2020",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM10",
@@ -1164,6 +1420,16 @@
     ],
     "anno_chiave": 1971,
     "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi un cantiere che va avanti piano.",
+    "video": [
+     {
+      "titolo": "OGM, «Officine Grandi Motori, gli anni della Liberazione»",
+      "url": "https://www.youtube.com/watch?v=ifXSz0sg3S8",
+      "fonte": "Progetto Atelier (YouTube)",
+      "data": "12/5/2012",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM14",
@@ -1306,6 +1572,18 @@
     ],
     "immagini": [
      {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Gabinio.Costruzione_Di_Un_Gasometro_-Societa%27_Italiana._Torino-Cantiere_Di_Costruzione_Di_Un_Nuovo_Gasometro_Della_Societ%C3%A0_Italiana_Gas_17A12.jpg/500px-Gabinio.Costruzione_Di_Un_Gasometro_-Societa%27_Italiana._Torino-Cantiere_Di_Costruzione_Di_Un_Nuovo_Gasometro_Della_Societ%C3%A0_Italiana_Gas_17A12.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Costruzione_Di_Un_Gasometro_-Societa%27_Italiana._Torino-Cantiere_Di_Costruzione_Di_Un_Nuovo_Gasometro_Della_Societ%C3%A0_Italiana_Gas_17A12.jpg",
+      "didascalia": "Cantiere di un nuovo gasometro della Società Italiana Gas, intorno al 1900 (l'archivio non dice in quale officina torinese)",
+      "autore": "Mario Gabinio",
+      "anno": "1900 circa",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Campus_Einaudi.jpg/500px-Campus_Einaudi.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Campus_Einaudi.jpg",
       "didascalia": "Il Campus Luigi Einaudi, 2013",
@@ -1436,6 +1714,24 @@
     ],
     "anno_chiave": 2026,
     "testo_breve": "La fabbrica di Stato dei tabacchi, voluta dal re nel Settecento, dove per due secoli lavorarono soprattutto donne: chiusa nel 1996, oggi diventa un polo per gli archivi, la cultura e l'università.",
+    "video": [
+     {
+      "titolo": "Musica e spazi: Manifattura Tabacchi, dalla fabbrica del fumo alla fabbrica dei suoni",
+      "url": "https://www.youtube.com/watch?v=I6ONYGffzn8",
+      "fonte": "Carlo Italo Zanotti (YouTube)",
+      "data": "18/5/2012",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     },
+     {
+      "titolo": "Ex Manifattura Tabacchi, un polo di innovazione e di cultura",
+      "url": "https://www.youtube.com/watch?v=fjtDq29bwxs",
+      "fonte": "Agenzia del Demanio (YouTube)",
+      "data": "10/10/2024",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM21",
@@ -1567,6 +1863,16 @@
     ],
     "anno_chiave": 2006,
     "testo_breve": "I Mercati Generali ortofrutticoli all'ingrosso (MOI) di via Giordano Bruno, progettati da Umberto Cuzzi e aperti nel 1933: padiglioni con grandi arcate in cemento e una torre all'ingresso, oggi edificio tutelato. Il mercato resta qui fino al 2001, poi si trasferisce fuori città. Per le Olimpiadi invernali del 2006 accanto alle arcate nasce il villaggio degli atleti: 39 palazzine colorate su progetto di Otto Steidle, coordinato da Benedetto Camerana, unite al Lingotto dalla passerella olimpica. Dopo i Giochi molte restano vuote. Dal marzo 2013 quattro palazzine vengono occupate da rifugiati e richiedenti asilo, fino a oltre 1.200 persone, soprattutto dall'Africa: una delle occupazioni più grandi d'Europa. Il progetto «MOI – Migranti un'Opportunità di Inclusione» (Comune, Regione, Prefettura, Diocesi e Compagnia di San Paolo) trasferisce 806 persone tra il 2017 e il 2019; le ultime due palazzine vengono liberate il 30 luglio 2019. Il 10 maggio 2023 sette palazzine riaprono come residenze a prezzi convenzionati per studenti e giovani lavoratori, con circa 400 posti letto. Per le arcate, vuote da anni, nel 2025 è stato annunciato un grande centro sportivo.",
+    "video": [
+     {
+      "titolo": "Area ex MOI, città della ricerca e dell'innovazione",
+      "url": "https://www.youtube.com/watch?v=0F_OyX8ENGU",
+      "fonte": "canale YouTube di Stefano Lo Russo",
+      "data": "12/12/2015",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NL16",
@@ -1712,6 +2018,16 @@
     ],
     "anno_chiave": 2026,
     "testo_breve": "Una delle prime fabbriche di automobili di Torino, poi uffici del Comune, che il Politecnico vuole trasformare in uno spazio per i giovani del quartiere.",
+    "video": [
+     {
+      "titolo": "Ex Diatto, demolizione della storica cisterna (sgombero del 5/6/2013)",
+      "url": "https://www.youtube.com/watch?v=XD26HVEdpuk",
+      "fonte": "Luigi D'Alife (YouTube)",
+      "data": "6/6/2013",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM28",
@@ -1831,6 +2147,16 @@
     ],
     "anno_chiave": 2018,
     "testo_breve": "Il quartiere operaio cresciuto accanto alla fabbrica, sul Sangone. Dal 2018 al 2023 è stato il laboratorio torinese del progetto europeo proGIreg (Horizon 2020), che sperimenta il verde come strumento di rigenerazione delle aree post-industriali: orti urbani, nuovo suolo, tetti e pareti verdi, corridoi ecologici, costruiti insieme agli abitanti e alle scuole. Qui è passato anche il walking tour dei Global Shapers del 26 settembre 2026: giardini curati dai residenti, negozi chiusi, le Panda di tre generazioni parcheggiate in fila.",
+    "video": [
+     {
+      "titolo": "proGIreg Turin Living Lab, presentazione",
+      "url": "https://www.youtube.com/watch?v=zQFJJpfD0Sc",
+      "fonte": "ICLEI Europe (YouTube)",
+      "data": "22/6/2021",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM47",
@@ -2073,6 +2399,151 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     7.6648315,
+     45.0895429
+    ]
+   },
+   "properties": {
+    "id": "L27",
+    "nome": "Michelin (Spina 3)",
+    "categoria": "riconvertita",
+    "agenti": [
+     "R",
+     "F"
+    ],
+    "anno_chiave": 1906,
+    "testo_breve": "Nel 1906 la Michelin apre qui, sulla Dora, la sua prima fabbrica fuori dalla Francia: copertoni e camere d'aria per auto e biciclette. La produzione finisce negli anni Novanta; sull'area nascono il Villaggio Media delle Olimpiadi 2006 e il lotto Michelin del Parco Dora, dove resta la grande torre di raffreddamento.",
+    "fonti": [
+     {
+      "id": "NL73",
+      "titolo": "«Soc. an. prodotti Michelin», scheda d'impresa con veduta dello stabilimento di via Livorno 57-65, MuseoTorino, libro 528",
+      "url": "https://museotorino.it/resources/pdf/books/528/files/assets/common/downloads/page0624.pdf"
+     },
+     {
+      "id": "NL75",
+      "titolo": "«Michelin Italia, 120 anni…», Quotidiano Motori (2026)",
+      "url": "https://motori.quotidiano.net/pneumatici/michelin-italia-cuneo-120-anni.htm"
+     },
+     {
+      "id": "NL74",
+      "titolo": "Città di Torino, catalogo dei beni culturali architettonici: «Dopolavoro Michelin, corso Umbria 59», MuseoTorino, libro 151",
+      "url": "https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0408.pdf"
+     },
+     {
+      "id": "NL76",
+      "titolo": "«1943-1944. Gli scioperi a Torino», mirafiori-accordielotte.org",
+      "url": "https://www.mirafiori-accordielotte.org/wp-content/uploads/2012/11/1943-1944-Gli-scioperi-a-Torino.pdf"
+     },
+     {
+      "id": "NL68",
+      "titolo": "«Parco Dora», Turismo Torino e Provincia",
+      "url": "https://turismotorino.org/it/decouvrir/a-voir-a-faire/outdoor/parco-dora"
+     },
+     {
+      "id": "NL78",
+      "titolo": "«Michelin to expand one plant, close another in Italy», European Rubber Journal, 28/10/2008",
+      "url": "https://www.european-rubber-journal.com/2008/10/28/michelin-to-expand-one-plant-close-another-in-italy"
+     },
+     {
+      "id": "NL77",
+      "titolo": "Regione Piemonte, Bollettino ufficiale 2003 n. 44: progetti definitivi del Villaggio Media «Michelin Nord» nella Spina 3",
+      "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2003/44/siste/00000242.htm"
+     },
+     {
+      "id": "XD2",
+      "titolo": "D. Robotti, «Torino, Parco Dora: la valle dell'acciaio» (colloquio AAA 2015)",
+      "url": "https://www.vd.ch/fileadmin/user_upload/organisation/chancellerie/ACV/fichiers_pdf/colloque-AAA-2015/col-2015-7e-AAA-Present-Diego-Robotti.pdf"
+     },
+     {
+      "id": "NL67",
+      "titolo": "«Parco Dora», Italia.it (portale turistico ufficiale)",
+      "url": "https://www.italia.it/it/piemonte/torino/parco-dora"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Gabinio.Torino-Dora_Riparia_Tra_Via_Livorno_E_Corso_Umbria%2C_Vista_Da_Nord_Del_Torrente_Durante_I_Lavori_Di_Arginatura_081B14.jpg/500px-Gabinio.Torino-Dora_Riparia_Tra_Via_Livorno_E_Corso_Umbria%2C_Vista_Da_Nord_Del_Torrente_Durante_I_Lavori_Di_Arginatura_081B14.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gabinio.Torino-Dora_Riparia_Tra_Via_Livorno_E_Corso_Umbria,_Vista_Da_Nord_Del_Torrente_Durante_I_Lavori_Di_Arginatura_081B14.jpg",
+      "didascalia": "La Dora tra via Livorno e corso Umbria durante i lavori agli argini, 1930-1933: sulla riva, gli edifici industriali della zona",
+      "autore": "Mario Gabinio",
+      "anno": "1930-1933",
+      "licenza": "CC BY 3.0 it",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Torre_Parco_Dora.JPG/500px-Torre_Parco_Dora.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torre_Parco_Dora.JPG",
+      "didascalia": "La torre di raffreddamento Michelin nel Parco Dora, 2015",
+      "autore": "Pmk58",
+      "anno": "2015",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/ParcoDora_Michelin.JPG/500px-ParcoDora_Michelin.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:ParcoDora_Michelin.JPG",
+      "didascalia": "Il lotto Michelin del Parco Dora, 2012",
+      "autore": "UnoFrattoZero",
+      "anno": "2012",
+      "licenza": "CC BY 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-torre-michelin.jpg",
+      "didascalia": "La torre evaporativa Michelin, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1SCdNfdxbskRrbA5LwsYtWkaACLa67udw/view"
+     },
+     {
+      "url": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-fiume-torre.jpg",
+      "pagina": "https://storia-torino.github.io/storia-torino/img/walking-tour/parco-dora-fiume-torre.jpg",
+      "didascalia": "La Dora e, sullo sfondo, la torre Michelin, walking tour 26/9/2026",
+      "autore": "Global Shapers Turin Hub (nome da indicare)",
+      "anno": "2026",
+      "licenza": "Uso autorizzato al progetto",
+      "fonte": "Walking tour «Deindustrializzazione», Global Shapers Turin Hub",
+      "id_liberatoria": "LIB-002",
+      "quando": "dopo",
+      "id_drive": "https://drive.google.com/file/d/1eTGF5ROGXNEycxMDJY3kC3nPH0_kNqyi/view"
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Parco_Dora_Lotto_Michelin_-_panoramio.jpg/500px-Parco_Dora_Lotto_Michelin_-_panoramio.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Parco_Dora_Lotto_Michelin_-_panoramio.jpg",
+      "didascalia": "Parco Dora, lotto Michelin",
+      "autore": "Uccio “Uccio2” D'Ago…",
+      "anno": "",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": "IMG054"
+     }
+    ],
+    "verificato": "sì (scheda 1/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, torre evaporativa ex Michelin, 2/12/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      7.667681,
      45.019083
     ]
@@ -2087,6 +2558,16 @@
     ],
     "anno_chiave": 1961,
     "testo_breve": "Nel 1961 Torino celebra i cent'anni dell'Unità con un'esposizione sul lavoro: nascono il Palazzo del Lavoro di Nervi, costruito in dieci mesi, il Palazzo a Vela e una monorotaia. Il Palavela è rinato per le Olimpiadi del 2006; il Palazzo del Lavoro è vuoto dagli anni Ottanta e aspetta un progetto.",
+    "video": [
+     {
+      "titolo": "Palazzo del Lavoro (Italia '61): ieri e oggi",
+      "url": "https://www.youtube.com/watch?v=b_kyZnmIOec",
+      "fonte": "Urbex Story (YouTube)",
+      "data": "24/12/2022",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM51",
@@ -2284,6 +2765,24 @@
     ],
     "anno_chiave": 1900,
     "testo_breve": "Qui la Fiat comincia a fare automobili: la fabbrica di corso Dante apre il 19 marzo 1900 con poche decine di operai e durante la Prima guerra mondiale arriva a quasi diecimila. Nel 1920 gli operai la occupano per un mese; poi la produzione passa al Lingotto. Oggi l'edificio è diviso in loft, accanto al Centro Storico Fiat.",
+    "video": [
+     {
+      "titolo": "Fiat 1911, stabilimento di corso Dante",
+      "url": "https://www.youtube.com/watch?v=C7Vmi_WlSKY",
+      "fonte": "silvan500 (YouTube), filmato da «Archivi d'impresa»",
+      "data": "11/1/2012",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     },
+     {
+      "titolo": "Stabilimento Fiat di corso Dante, trasformazione del quartiere 1899-1915",
+      "url": "https://www.youtube.com/watch?v=S3AzGnc7igg",
+      "fonte": "Simone Rando (YouTube)",
+      "data": "10/6/2016",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM77",
@@ -2529,6 +3028,16 @@
     ],
     "anno_chiave": 2025,
     "testo_breve": "Accanto alla stazione Rebaudengo c'erano i magazzini della Gondrand, una ditta di trasporti, della Carlini e della Metallurgica Piemontese. Rimasti vuoti mentre nasceva la Spina 4, sono stati abbattuti; nel 2025 il Comune esamina un progetto di negozi e uffici che richiede un permesso in deroga al Piano regolatore.",
+    "video": [
+     {
+      "titolo": "Demolizione ex Gondrand, quale futuro?",
+      "url": "https://www.youtube.com/watch?v=5qdZu0f375E",
+      "fonte": "TorinoCronaca (YouTube)",
+      "data": "4/4/2024",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM82",
@@ -2607,6 +3116,16 @@
     ],
     "anno_chiave": 1878,
     "testo_breve": "La Nebiolo, nata nel 1878, fondeva caratteri da stampa usati in tutto il mondo e costruiva macchine tipografiche. La fonderia chiude nel 1978 e l'edificio resta abbandonato per decenni. Nel 2026 il Comune autorizza un progetto con studentato, biblioteca, spazi culturali e una moschea.",
+    "video": [
+     {
+      "titolo": "Area ex Nebiolo, città della ricerca e dell'innovazione (servizio TGR Piemonte, 7/12/2015)",
+      "url": "https://www.youtube.com/watch?v=xGL1WRGmz_w",
+      "fonte": "canale YouTube di Stefano Lo Russo",
+      "data": "12/12/2015",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM87",
@@ -2677,6 +3196,16 @@
     ],
     "anno_chiave": 1901,
     "testo_breve": "Sulla strada per Pianezza la famiglia Paracchi produceva tappeti e moquette. Bombardata nel 1942-43 e ricostruita, la fabbrica chiude negli anni Ottanta e resta vuota fino al 2002; poi una parte diventa uffici, case e negozi. Nel 2024 il Politecnico la studia ancora per il restauro.",
+    "video": [
+     {
+      "titolo": "Manifattura Paracchi, video di tesi magistrale",
+      "url": "https://www.youtube.com/watch?v=VVnzOA9Mn_k",
+      "fonte": "A. Zagoner e F. Romerio (YouTube)",
+      "data": "26/9/2013",
+      "nota": "Solo link: video di terzi senza liberatoria.",
+      "incorpora": false
+     }
+    ],
     "fonti": [
      {
       "id": "NM89",
