@@ -2264,6 +2264,161 @@
     "coord_fonte": "OpenStreetMap Nominatim, 2/12/2026 (via alle Fabbriche 183)",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.68038,
+     45.0459095
+    ]
+   },
+   "properties": {
+    "id": "L30",
+    "nome": "Primo stabilimento Fiat (corso Dante)",
+    "categoria": "riconvertita",
+    "agenti": [
+     "G",
+     "R"
+    ],
+    "anno_chiave": 1900,
+    "testo_breve": "Qui la Fiat comincia a fare automobili: la fabbrica di corso Dante apre il 19 marzo 1900 con poche decine di operai e durante la Prima guerra mondiale arriva a quasi diecimila. Nel 1920 gli operai la occupano per un mese; poi la produzione passa al Lingotto. Oggi l'edificio è diviso in loft, accanto al Centro Storico Fiat.",
+    "fonti": [
+     {
+      "id": "NM77",
+      "titolo": "Fiat (oggi Stellantis), comunicato «Una storia lunga cent'anni», 12/6/1999",
+      "url": "https://www.media.stellantis.com/it-it/fiat/press/una-storia-lunga-cent-anni"
+     },
+     {
+      "id": "NM76",
+      "titolo": "MuseoTorino, scheda «Edificio adibito a loft, già primo stabilimento FIAT», corso Dante 102",
+      "url": "https://www.museotorino.it/view/s/c34a429342b24a69b62e1151bb4b74bc"
+     },
+     {
+      "id": "NM75",
+      "titolo": "MuseoTorino (ISMEL), scheda «Ex Fiat di corso Dante»",
+      "url": "https://www.museotorino.it/view/s/d1f382eadfcb4ed2875165474526b47a"
+     },
+     {
+      "id": "NM78",
+      "titolo": "«Storia Fiat: tutto iniziò con 800mila lire e un'idea che cambiò Torino», Mole24, 20/10/2011",
+      "url": "https://mole24.it/2011/10/20/storia-fiat-nascita-fabbrica-italiana-automobili-torino/"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Fiat_Plant_Corso_Dante.jpg/330px-Fiat_Plant_Corso_Dante.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Plant_Corso_Dante.jpg",
+      "didascalia": "Lo stabilimento Fiat di corso Dante nel 1916",
+      "autore": "Anonimo",
+      "anno": "1916",
+      "licenza": "Pubblico dominio",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Stabilimento_Fiat_di_corso_Dante%2C_ingresso_dell%27officina_ricambi%2C_Torino_1916_-_san_dl_SAN_IMG-00001293.jpg/500px-Stabilimento_Fiat_di_corso_Dante%2C_ingresso_dell%27officina_ricambi%2C_Torino_1916_-_san_dl_SAN_IMG-00001293.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Stabilimento_Fiat_di_corso_Dante,_ingresso_dell%27officina_ricambi,_Torino_1916_-_san_dl_SAN_IMG-00001293.jpg",
+      "didascalia": "Operai alla timbratura all'ingresso dell'officina ricambi, 1916 (Archivio Storico Fiat)",
+      "autore": "Anonimo",
+      "anno": "1916",
+      "licenza": "Pubblico dominio",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/FiatCorsoDante1.jpg/500px-FiatCorsoDante1.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:FiatCorsoDante1.jpg",
+      "didascalia": "L'ex stabilimento di corso Dante nel 2011",
+      "autore": "SurfAst",
+      "anno": "2011",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
+    "verificato": "sì (scheda 2/12/2026; numeri contesi)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/12/2026 (corso Dante 102); a circa 60 m dal Centro Storico Fiat (L09)",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.6695787,
+     45.0501401
+    ]
+   },
+   "properties": {
+    "id": "L31",
+    "nome": "Ex OSI-Ghia",
+    "categoria": "fabbrica",
+    "agenti": [
+     "G",
+     "R",
+     "F"
+    ],
+    "anno_chiave": 1960,
+    "testo_breve": "Vicino al cavalcavia di corso Dante c'erano due carrozzerie: la Ghia (dal 1916) e la OSI (dal 1960), che vestivano auto di Fiat, Ford e Alfa Romeo. Chiuse nel 2001, lasciano un'area di circa 50.000 m². I piani di trasformazione approvati nel 2009-2011 non sono mai partiti: oggi l'area è abbandonata e vi vivono persone senza dimora.",
+    "fonti": [
+     {
+      "id": "NM70",
+      "titolo": "L. Magrone, G. Tomassetti, «Torino post-industriale: il caso OSI-Ghia», Cafébabel, 17/10/2016",
+      "url": "https://cafebabel.com/it/article/torino-post-industriale-il-caso-osi-ghia-5ae00b38f723b35a145e743f/"
+     },
+     {
+      "id": "NM69",
+      "titolo": "F. Avossa, «La breve storia della carrozzeria O.S.I.», ItaliaOnRoad, 24/8/2020",
+      "url": "https://www.italiaonroad.it/2020/08/24/la-breve-storia-della-carrozzeria-o-s-i/"
+     },
+     {
+      "id": "NM71",
+      "titolo": "Città di Torino, Consiglio comunale, interpellanza INT 181/2025 «OSI-Ghia, riqualificazione o definitivo declino?» (20/2/2025)",
+      "url": "https://servizi.comune.torino.it/consiglio/prg/intranet/display_testi.php?doc=T-I202500181"
+     },
+     {
+      "id": "NM73",
+      "titolo": "«Ex Osi Ghia, la terra di nessuno: qui il rilancio è fermo a 10 anni fa», Torino Cronaca, 28/9/2023",
+      "url": "https://www.torinocronaca.it/news/torino/305923/abbandono-osi-ghia-progetti-corso-dante-torino.html"
+     },
+     {
+      "id": "NM72",
+      "titolo": "«Incendi, morti e occupazioni: ma per l'ex Osi-Ghia non ci sono progetti di rilancio», Torino Oggi, 12/1/2026",
+      "url": "https://www.torinoggi.it/2026/01/12/mobile/leggi-notizia/argomenti/attualita-31/articolo/incendi-morti-e-occupazioni-ma-per-lex-osi-ghia-non-ci-sono-progetti-di-rilancio.html"
+     },
+     {
+      "id": "NM74",
+      "titolo": "«OSI (Officine Stampaggi Industriali): Ghia's Forgotten Daughter», Carrozzieri Italiani",
+      "url": "https://www.carrozzieri-italiani.com/osi-officine-stampaggi-industriali-ghias-forgotten-daughter/"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/OSI_20M_TS_2%2C3_%281967%29_%2852873957315%29.jpg/500px-OSI_20M_TS_2%2C3_%281967%29_%2852873957315%29.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OSI_20M_TS_2,3_(1967)_(52873957315).jpg",
+      "didascalia": "Una Ford OSI 20M TS (1967), carrozzata dalla OSI, a una mostra di auto d'epoca. Non esiste ancora una foto libera dell'area",
+      "autore": "Charles (Flickr)",
+      "anno": "2023",
+      "licenza": "CC BY 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     }
+    ],
+    "verificato": "sì (scheda 2/12/2026; luogo sensibile, vedi scheda)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/12/2026 (via Agostino da Montefeltro 8)",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
+   }
   }
  ],
  "metadata": {
