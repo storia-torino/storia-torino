@@ -2368,7 +2368,7 @@
      "F"
     ],
     "anno_chiave": 1960,
-    "testo_breve": "Vicino al cavalcavia di corso Dante c'erano due carrozzerie: la Ghia (dal 1916) e la OSI (dal 1960), che vestivano auto di Fiat, Ford e Alfa Romeo. Chiuse nel 2001, lasciano un'area di circa 50.000 m². I piani di trasformazione approvati nel 2009-2011 non sono mai partiti: oggi l'area è abbandonata e vi vivono persone senza dimora.",
+    "testo_breve": "Vicino al cavalcavia di corso Dante c'erano due carrozzerie: la Ghia (dal 1916) e la OSI (dal 1960), che vestivano auto di Fiat, Ford e Alfa Romeo. Chiuse nel 2001, lasciano un'area di circa 50.000 m². Un solo edificio è rinato: dal 2010 ospita Toolbox, uno spazio di coworking. Il resto è abbandonato: i piani del 2009-2011 non sono mai partiti e vi vivono persone senza dimora.",
     "fonti": [
      {
       "id": "NM70",
@@ -2399,9 +2399,43 @@
       "id": "NM74",
       "titolo": "«OSI (Officine Stampaggi Industriali): Ghia's Forgotten Daughter», Carrozzieri Italiani",
       "url": "https://www.carrozzieri-italiani.com/osi-officine-stampaggi-industriali-ghias-forgotten-daughter/"
+     },
+     {
+      "id": "NM102",
+      "titolo": "«Toolbox Office Lab Coworking», scheda di progetto su Architizer",
+      "url": "https://architizer.com/projects/toolbox-office-lab-coworking"
+     },
+     {
+      "id": "NM103",
+      "titolo": "R. Grosso, tesi di laurea magistrale sull'area ex Pastore e il riuso delle ex industrie torinesi, Politecnico di Torino, 20/3/2018 (indice: «Toolbox … ex Fonderia Carlo Garrone»)",
+      "url": "https://webthesis.biblio.polito.it/6823/1/tesi.pdf"
      }
     ],
     "immagini": [
+     {
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlNC5vcGVuc3RyZWV0Y2FtLm9yZy9maWxlcy9waG90by8yMDE5LzEvOC9sdGgvMTMyMzYwMV8wX2E1YzM2XzYuanBn",
+      "pagina": "https://kartaview.org/details/1323601/5/track-info",
+      "didascalia": "Un edificio dismesso dell'ex OSI-Ghia in via Agostino da Montefeltro, gennaio 2019 (foto dall'auto, volti e targhe sfocati)",
+      "autore": "contributore KartaView (utente n. 16835)",
+      "anno": "2019",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "KartaView",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlNC5vcGVuc3RyZWV0Y2FtLm9yZy9maWxlcy9waG90by8yMDE5LzEvOC9sdGgvMTMyMzYwM180XzgyY2Y0XzQ0LmpwZw",
+      "pagina": "https://kartaview.org/details/1323603/213/track-info",
+      "didascalia": "I capannoni con il tetto crollato all'angolo di via Egeo, gennaio 2019 (foto dall'auto)",
+      "autore": "contributore KartaView (utente n. 16835)",
+      "anno": "2019",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "KartaView",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
      {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/OSI_20M_TS_2%2C3_%281967%29_%2852873957315%29.jpg/500px-OSI_20M_TS_2%2C3_%281967%29_%2852873957315%29.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:OSI_20M_TS_2,3_(1967)_(52873957315).jpg",
