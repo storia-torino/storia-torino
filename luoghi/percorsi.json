@@ -108,7 +108,7 @@
       "id": "ovest",
       "numero": "05",
       "titolo": "Le officine dell'ovest",
-      "zona": "Borgo San Paolo, Cenisia, San Donato",
+      "zona": "Borgo San Paolo, Cenisia, San Donato, Crocetta",
       "intro": "Intorno alle officine delle ferrovie cresce un borgo operaio, poi arrivano le fabbriche di automobili. Oggi ci sono cultura, arte, un ecomuseo e progetti per i giovani.",
       "copertina": { "luogo": "L12", "foto": 0 },
       "tappe": [
@@ -123,7 +123,10 @@
           "domanda": "Arte contemporanea dentro una centrale termica: che rapporto c'è tra il nuovo uso e quello vecchio?" },
         { "luogo": "L15", "foto": null, "anno": 1977,
           "guarda": "Una fabbrica di ruote e radiatori per auto che, dopo la chiusura, è diventata la casa della memoria del quartiere: l'Ecomuseo urbano della Circoscrizione 3.",
-          "domanda": "Chi decide che cosa ricordare di un quartiere industriale?" }
+          "domanda": "Chi decide che cosa ricordare di un quartiere industriale?" },
+        { "luogo": "L31", "foto": 0, "anno": 2001,
+          "guarda": "Vicino al cavalcavia di corso Dante ci sono i capannoni dove la Ghia e la OSI costruivano carrozzerie per Fiat, Ford e Alfa Romeo. Chiusi nel 2001, aspettano ancora un progetto. Guarda solo dall'esterno: è un'area privata e abbandonata.",
+          "domanda": "Un'area grande e vuota vicino al centro: chi dovrebbe decidere che cosa farne?" }
       ]
     }
   ]
