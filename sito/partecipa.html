@@ -129,10 +129,11 @@
   /* ---- 3. codice presente: lo mostriamo e disegniamo i passi ---- */
   function mostra(nuovo) {
     var c = S.codice();
-    // il menu in alto segue il gruppo appena assegnato
-    [["chat.html", "avatar"], ["mappa/", "mappa"]].forEach(function (x) {
-      var a = document.querySelector('header nav a[href="' + x[0] + '"]');
-      if (a && !S.permesso(x[1])) a.parentNode.remove();
+    // il menu in alto segue il gruppo appena assegnato, con la stessa regola di sito.js:
+    // «Personaggi» resta sempre (è una pagina di presentazione); Mappa e Percorsi solo a chi ha la mappa
+    ["mappa/", "percorsi.html"].forEach(function (h) {
+      var a = document.querySelector('header nav a[href="' + h + '"]');
+      if (a && !S.permesso("mappa")) a.parentNode.remove();
     });
     if (!c) { box.innerHTML = accedi(); collegaAccedi(); disegnaPercorso(); return; }
     box.innerHTML = (inProva() ? '<div class="avviso" style="margin-bottom:14px"><b>Percorso di prova.</b> Le risposte con questo codice non entrano nell\'analisi. ' +
