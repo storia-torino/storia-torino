@@ -118,7 +118,7 @@
   .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:6px;color:#3b4148}
   .legd summary{cursor:pointer;font-size:12px;color:var(--archivio);margin-top:4px}
   .leg .dot.inc{background:none!important;border:2px dashed #555}
-  #t-eventi{margin-top:8px;max-height:24vh;overflow:auto;border-top:1px solid var(--line);padding-top:6px;font-size:13px;line-height:1.4}
+  #t-eventi{margin-top:8px;height:clamp(96px,22vh,220px);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding-top:6px;font-size:13px;line-height:1.4}
   #t-eventi .ev{padding:5px 0;border-bottom:1px solid #f0ebe1}
   #t-eventi .ev .d{font-weight:700;margin-right:4px}
   #t-eventi .ev .fo{display:block;font-size:11.5px;color:var(--muted)}
@@ -142,7 +142,7 @@
   @media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{max-height:none}
     #tappa{left:6px;right:6px;top:6px;width:auto;max-height:46%;padding:9px 11px;font-size:13px}#tappa figure{display:none}
     #tappa .az{position:sticky;bottom:-9px;background:#fffdf9;padding:6px 0 8px;margin-bottom:-9px}.leaflet-control-zoom{display:none}
-    #tempo{left:6px;right:6px;bottom:14px;padding:8px 10px}#tempo .anno{font-size:24px;min-width:62px}#tempo .assi{margin:0 40px 0 112px}#t-eventi{max-height:20vh}}
+    #tempo{left:6px;right:6px;bottom:14px;padding:8px 10px}#tempo .anno{font-size:24px;min-width:62px}#tempo .assi{margin:0 40px 0 112px}#t-eventi{height:clamp(84px,18vh,170px)}}
 </style>
 <!-- funzioni comuni del sito: codice partecipante e registro delle azioni (solo per chi partecipa a un incontro) -->
 <script src="../config.js"></script>
@@ -526,6 +526,7 @@ function sito(u){ try { return new URL(u).hostname.replace(/^www\./, ""); } catc
 function evVisibili(){ return TEMPO.eventi.filter(e => !fAg || e.agenti.includes(fAg)); }
 function disegnaEventi(){
   const box = document.getElementById("t-eventi"), tutti = evVisibili();
+  box.scrollTop = 0; // il riquadro ha altezza fissa: si riparte sempre dall'inizio della lista
   const qui = tutti.filter(e => inAnno(e, tAnno)).sort((a, b) => (a.a === tAnno ? 0 : 1) - (b.a === tAnno ? 0 : 1));
   const nome = id => (LUOGHI.features.find(f => f.properties.id === id) || {properties:{nome:id}}).properties.nome;
   if (!qui.length) {
