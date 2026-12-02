@@ -52,7 +52,7 @@
       { id: "preferenze", titolo: "Come vivi la cultura", testo: "Musei, podcast, social, eventi: come scopri le cose che ti interessano.", azioni: [["questionario.html?tipo=preferenze", "Vai"]], min: "4 min" },
       ind,
       { id: "intermedio", titolo: "Com'è andata", testo: "Subito dopo la parte individuale, prima di quella tutti insieme.", azioni: [["questionario.html?tipo=intermedio", "Vai"]], min: "15 min" },
-      { id: "sala", titolo: "Tutti insieme", testo: "La parte con la Guida e con la sala. Qui non devi fare nulla sul telefono: ascolta e partecipa.", azioni: [], min: "20 min" },
+      { id: "sala", titolo: "Tutti insieme", testo: "La parte con la Guida e con la sala. Qui non devi fare nulla sul device: ascolta e partecipa.", azioni: [], min: "20 min" },
       { id: "finale", titolo: "La tua voce", testo: "Alla fine dell'incontro: che cosa ti porti a casa.", azioni: [["questionario.html?tipo=finale", "Vai"]], min: "6 min" }
     ];
   }
@@ -98,7 +98,7 @@
     history.replaceState(null, "", u.pathname + u.search + u.hash);
   }
 
-  /* ---- 2. chi ha già un codice (altro telefono, pagina chiusa) ---- */
+  /* ---- 2. chi ha già un codice (altro device, pagina chiusa) ---- */
   function accedi() {
     return '<form class="codice-box" id="f" style="margin-top:16px"><div><label for="cod">Hai già un codice?</label><input id="cod" autocomplete="off" placeholder="S03-K7QX" required></div>' +
       '<button class="btn" type="submit">Riprendi</button></form><p class="piccolo" id="err2" role="alert" style="margin:8px 0 0">' +
@@ -138,7 +138,7 @@
     if (!c) { box.innerHTML = accedi(); collegaAccedi(); disegnaPercorso(); return; }
     box.innerHTML = (inProva() ? '<div class="avviso" style="margin-bottom:14px"><b>Percorso di prova.</b> Le risposte con questo codice non entrano nell\'analisi. ' +
         '<button class="btn chiaro" id="ricomincia" type="button" style="margin-top:8px">Ricomincia la prova con un codice nuovo</button></div>' : "") +
-      (nuovo ? '<div class="avviso verde" style="margin-bottom:14px"><b>Ecco il tuo codice.</b> Salvalo: fai uno screenshot o copialo. Ti serve se chiudi la pagina o cambi telefono.</div>' : "") +
+      (nuovo ? '<div class="avviso verde" style="margin-bottom:14px"><b>Ecco il tuo codice.</b> Salvalo: fai uno screenshot o copialo. Ti serve se chiudi la pagina o cambi device.</div>' : "") +
       '<p class="etichetta">Il tuo codice</p><p style="font-family:var(--mono);font-size:' + (nuovo ? 44 : 30) + 'px;letter-spacing:.04em;margin:4px 0 12px" id="cod-vis">' + esc(c) + "</p>" +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn chiaro" id="copia" type="button">Copia il codice</button>' +
       '<button class="btn chiaro" id="cambia" type="button">Esci / non è il mio codice</button></div>';

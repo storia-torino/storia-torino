@@ -225,7 +225,7 @@
       }).catch(function (e) {
         if (tentativo < 4) { setTimeout(function () { invia(tentativo + 1); }, 1500 * tentativo); return; }
         b.disabled = false; b.textContent = "Riprova a inviare";
-        document.getElementById("err").textContent = "Invio non riuscito (" + ((e && e.message) || "rete") + "). Le risposte restano salvate su questo telefono: riprova tra poco.";
+        document.getElementById("err").textContent = "Invio non riuscito (" + ((e && e.message) || "rete") + "). Le risposte restano salvate su questo device: riprova tra poco.";
       });
   }
 
