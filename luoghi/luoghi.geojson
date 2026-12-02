@@ -2067,6 +2067,203 @@
     "verificato": "sì (date delle torri e dell'abbattimento da l'Unità 27/12/2003; PRU da Regione Piemonte e Quaglio)",
     "coord_fonte": "OpenStreetMap Nominatim, via Emanuele Artom, 1/12/2026"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.667681,
+     45.019083
+    ]
+   },
+   "properties": {
+    "id": "L28",
+    "nome": "Italia '61 – Palazzo del Lavoro",
+    "categoria": "evento",
+    "agenti": [
+     "G",
+     "R"
+    ],
+    "anno_chiave": 1961,
+    "testo_breve": "Nel 1961 Torino celebra i cent'anni dell'Unità con un'esposizione sul lavoro: nascono il Palazzo del Lavoro di Nervi, costruito in dieci mesi, il Palazzo a Vela e una monorotaia. Il Palavela è rinato per le Olimpiadi del 2006; il Palazzo del Lavoro è vuoto dagli anni Ottanta e aspetta un progetto.",
+    "fonti": [
+     {
+      "id": "NM51",
+      "titolo": "MuseoTorino, scheda «Italia '61» (evento, 1961)",
+      "url": "https://www.museotorino.it/view/s/7e20840546fc4405b560e0306e433532"
+     },
+     {
+      "id": "NM54",
+      "titolo": "Laboratorio Nervi, Politecnico di Milano, «The Palace of Labour, Turin, 1959-1961»",
+      "url": "https://www.laboratorionervi.polimi.it/en/?p=1721"
+     },
+     {
+      "id": "NM52",
+      "titolo": "MuseoTorino, scheda «Palazzo a Vela» (Palavela)",
+      "url": "https://www.museotorino.it/view/s/0849fea36c144c1ab4d705884585deff"
+     },
+     {
+      "id": "NM50",
+      "titolo": "Biblioteche civiche torinesi, Ufficio studi locali, «Italia '61»",
+      "url": "https://bct.comune.torino.it/ufficio-studi-locali-e-digitalizzazione-conservativa/italia-61"
+     },
+     {
+      "id": "NM55",
+      "titolo": "Piemonte Go!, scheda «Torino. Palazzo del Lavoro, via Ventimiglia 221» (13/2/2025)",
+      "url": "https://www.piemontego.it/monumenti/torino-palazzo-del-lavoro-via-ventimiglia-221"
+     },
+     {
+      "id": "NM53",
+      "titolo": "MuseoTorino, scheda «Parco Italia '61»",
+      "url": "https://www.museotorino.it/view/s/94f07beb360a40c280d75cbab26d06b4"
+     },
+     {
+      "id": "NM57",
+      "titolo": "K. Rosenfield, «Fire Consumes Pier Luigi Nervi's Palazzo del Lavoro», ArchDaily, 21/8/2015",
+      "url": "https://www.archdaily.com/772291/fire-consumes-pier-luigi-nervis-palazzo-del-lavoro"
+     },
+     {
+      "id": "NM59",
+      "titolo": "A. Deugeni, «Palazzo del Lavoro a Torino e Torri Ligini a Roma: quegli immobili di Cdp dal futuro incerto», MF Milano Finanza, 13/3/2026",
+      "url": "https://www.milanofinanza.it/news/palazzo-del-lavoro-a-torino-e-torri-ligini-a-roma-quegli-immobili-di-cdp-dal-futuro-incerto-202603132248164514"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Paolo_Monti_-_Servizio_fotografico_%28Torino%2C_1961%29_-_BEIC_6337387.jpg/500px-Paolo_Monti_-_Servizio_fotografico_%28Torino%2C_1961%29_-_BEIC_6337387.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Torino,_1961)_-_BEIC_6337387.jpg",
+      "didascalia": "Il Palazzo del Lavoro durante Italia '61, 1961 (fondo BEIC)",
+      "autore": "Paolo Monti",
+      "anno": "1961",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Paolo_Monti_-_Servizio_fotografico_%28Torino%2C_1961%29_-_BEIC_6337366.jpg/500px-Paolo_Monti_-_Servizio_fotografico_%28Torino%2C_1961%29_-_BEIC_6337366.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Torino,_1961)_-_BEIC_6337366.jpg",
+      "didascalia": "Il Palazzo a Vela e la monorotaia durante Italia '61, 1961 (fondo BEIC)",
+      "autore": "Paolo Monti",
+      "anno": "1961",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Palazzo_del_Lavoro_%28Torino%29_-_Vista_dalla_Rotonda_Maroncelli.JPG/500px-Palazzo_del_Lavoro_%28Torino%29_-_Vista_dalla_Rotonda_Maroncelli.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Palazzo_del_Lavoro_(Torino)_-_Vista_dalla_Rotonda_Maroncelli.JPG",
+      "didascalia": "Il Palazzo del Lavoro visto dalla rotonda Maroncelli, 2007",
+      "autore": "Franco Desogus",
+      "anno": "2007",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Resti_Monorotaia.JPG/500px-Resti_Monorotaia.JPG",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Resti_Monorotaia.JPG",
+      "didascalia": "I piloni della monorotaia sul laghetto di Italia '61, 2013",
+      "autore": "Pmk58",
+      "anno": "2013",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Torino_Palavela_2006.jpg/500px-Torino_Palavela_2006.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Torino_Palavela_2006.jpg",
+      "didascalia": "Il Palavela durante i Giochi olimpici invernali, 2006",
+      "autore": "Marco Armellino",
+      "anno": "2006",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
+    "verificato": "sì (scheda 2/12/2026)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/12/2026",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.627498,
+     45.178703
+    ]
+   },
+   "properties": {
+    "id": "L29",
+    "nome": "Ex Lanificio Bona (Caselle Torinese)",
+    "categoria": "riconvertita",
+    "agenti": [
+     "G"
+    ],
+    "anno_chiave": 1889,
+    "testo_breve": "A Caselle, paese di cartiere dal Medioevo, una vecchia cartiera diventa nell'Ottocento un grande lanificio: con Basilio Bona arriva a circa 1.400 dipendenti, con case operaie, convitto e servizi per il paese. Chiude nel dopoguerra (le fonti dicono intorno al 1950 o nel 1963); oggi l'area ospita piccole industrie.",
+    "fonti": [
+     {
+      "id": "NM61",
+      "titolo": "Catalogo generale dei Beni Culturali (Ministero della Cultura), «Lanificio Basilio Bona», Caselle Torinese, scheda 0100053126",
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0100053126"
+     },
+     {
+      "id": "NM62",
+      "titolo": "«Bona», Dizionario Biografico degli Italiani, vol. 11, Istituto dell'Enciclopedia Italiana (Treccani), 1969",
+      "url": "https://www.treccani.it/enciclopedia/bona_(Dizionario-Biografico)/"
+     },
+     {
+      "id": "NM63",
+      "titolo": "G. Colombatto, «La vita e le opere di Gian Paolo Laclaire», Cose Nostre (Caselle), 25/9/2025",
+      "url": "https://www.cosenostre-online.it/2025/09/la-vita-e-le-opere-di-gian-paolo-laclaire/"
+     },
+     {
+      "id": "NM64",
+      "titolo": "C. Santacroce, «Basilio Bona, pioniere dell'industria laniera» (seconda parte), Cose Nostre, 23/3/2018",
+      "url": "https://www.cosenostre-online.it/2018/03/basilio-bona-pioniere-dellindustria-laniera-2/"
+     },
+     {
+      "id": "NM65",
+      "titolo": "G. Rigodanza, «Tra arte e storia: i medaglioni dell'Asilo», Cose Nostre, 26/11/2020",
+      "url": "https://www.cosenostre-online.it/2020/11/tra-arte-e-storia-i-medaglioni-dellasilo/"
+     },
+     {
+      "id": "NM66",
+      "titolo": "«Caselle, capitale della carta e della stampa» (da A. Bertolotti, Passeggiate nel Canavese, 1878), Cose Nostre, giugno 2018",
+      "url": "https://www.cosenostre-online.it/2018/06/caselle-capitale-della-carta-e-della-stampa/"
+     }
+    ],
+    "immagini": [
+     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/EX_Lanificio_Bona.jpg/500px-EX_Lanificio_Bona.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:EX_Lanificio_Bona.jpg",
+      "didascalia": "L'ingresso dell'ex Lanificio Bona a Caselle Torinese, 2016",
+      "autore": "Pmk58",
+      "anno": "2016",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "Wikimedia Commons",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
+    "verificato": "sì (scheda 2/12/2026; fonti scarse)",
+    "coord_fonte": "OpenStreetMap Nominatim, 2/12/2026 (via alle Fabbriche 183)",
+    "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
+   }
   }
  ],
  "metadata": {
