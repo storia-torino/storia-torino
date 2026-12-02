@@ -68,3 +68,15 @@ L30,attivo,1900,1922,date,NM75 NM77,"Inaugurato il 19 marzo 1900; la produzione 
 L30,riconvertito,1923,,inizio,NM75 NM76,"Uffici (descritti così nel 1984), poi loft dal 2012. Anno di inizio indicativo."
 L31,attivo,1960,2001,,NM69 NM70 NM71,"La OSI nasce nel 1960 di fronte alla Ghia (fondata nel 1916); carrozzerie fino al 1968, poi stampaggi. OSI e Ghia chiudono nel 2001."
 L31,dismesso,2001,,,NM71 NM72,"Discoteca e palestra fino al 2008; piani approvati nel 2009 e nel 2011 mai partiti; dal 2010 un coworking in un edificio."
+L32,attivo,1903,1998,inizio,NM79 NM80 NM81,"Primo edificio 1903 (fratelli Albesiano), Martiny dal 1913, poi F.R.I.G.T. e Superga; Pirelli dal 1951. Produzione fino al 1998."
+L32,dismesso,1998,,,NM79 NM80,"Una parte demolita per fare case; gli edifici rimasti sono del Comune, tutelati dal 2012 e in cattivo stato (2022)."
+L34,attivo,1878,1978,inizio,NM87 NM89 NM88,La società nasce nel 1878; il complesso di Aurora è degli anni Venti. La fonderia di caratteri chiude nel 1978.
+L34,dismesso,1979,2025,,NM91 NM92,Edificio abbandonato per decenni.
+L34,trasformazione,2026,,,NM88,"Autorizzato il progetto con studentato, biblioteca, spazi culturali e moschea; lavori previsti dalla fine del 2026."
+L35,attivo,1901,1985,date,NM89 NM93 NM94,Inaugurazione nel 1901 (altre fonti: intorno al 1880); bombardata nel 1942-43 e ricostruita. Dismessa negli anni Ottanta (anno di fine indicativo).
+L35,dismesso,1986,2004,date,NM93 NM95,Abbandonata fino al 2002; riqualificazione dal 2005.
+L35,riconvertito,2005,,,NM93 NM96,"Uffici, case e negozi; una parte è ancora studiata per il restauro (2024)."
+L36,attivo,1900,1995,date,NM98,"Scalo merci ferroviario: anno di inizio indicativo, la data di apertura non è nelle fonti della scheda; in disuso dalla metà degli anni Novanta."
+L36,dismesso,1995,,inizio,NM98 NM97 NM99 NM100 NM101,"Variante 200 (2010-2011); centro commerciale escluso dalla VIA nel 2020, ancora in discussione nel 2026."
+L33,dismesso,2014,2024,inizio,NM82 NM83,"Nel 2014 l'area è ancora fatta di magazzini e capannoni dentro la trasformazione della Spina 4; nel 2024 gli edifici sono inutilizzati e degradati. Le date di apertura e chiusura dei magazzini non sono nelle fonti."
+L33,trasformazione,2025,,,NM83 NM84,Demolizione e progetto di negozi e uffici con permesso in deroga.
