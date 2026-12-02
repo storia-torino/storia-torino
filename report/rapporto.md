@@ -4,7 +4,7 @@ sottotitolo: La deindustrializzazione, il patrimonio e i giovani, tra archivi, c
 versione: 0.2
 data: 30 novembre 2026
 stato: In costruzione. Le parti 1–7 e 9–10 sono scritte; i risultati dell'esperimento (parte 8) saranno aggiunti dopo l'ultimo incontro del 9 dicembre 2026.
-modificato: 2026-12-01T17:25:38.584Z
+modificato: 2026-12-02T16:20:08.228Z
 ---
 
 ## Sintesi
@@ -218,22 +218,23 @@ Nel protocollo di lavoro (versione del 2 novembre 2026\) i partecipanti di ogni 
 
 ### 7.2 Misure
 
-| Dimensione | Strumento | Quando | Ruolo   |
-| :---- | :---- | :---- | :---- |
-| Apprendimento | Quiz a scelta multipla di 10–12 domande sulle fonti verificate, con l'opzione «Non lo so» | Prima e dopo | Esito primario |
-| Soddisfazione | Soddisfazione complessiva (0–10), confronto con le aspettative, raccomandazione | Dopo | Secondario |
-| Effetto wow | 4 item di meraviglia adattati dalla Awe Experience Scale ([Yaden e altri 2019](https://digitalcommons.memphis.edu/facpubs/8695)), più la domanda «c'è stato un momento wow?» e il racconto del momento più sorprendente | Dopo | Esplorativo |
-| Motori dell'esperienza | 8 item: qualità, voce umana, luoghi, rilevanza personale, sorpresa, libertà di chiedere, fiducia nelle fonti, novità del mezzo | Dopo | Esplorativo |
-| Preferenze di esperienza | 4 item adattati dal modello IPOP | Prima | Moderatore esplorativo |
-| Legame con i luoghi | «Quanto senti tuoi i luoghi della Torino industriale?» | Prima e alla fine | Esplorativo |
-| Coinvolgimento | User Engagement Scale, forma breve, 12 item ([O'Brien e altri 2018](https://eprints.whiterose.ac.uk/129012/)) | Dopo | Secondario |
-| Immersione nel racconto | Transportation Scale, forma breve, 6 item ([Appel e altri 2015](http://www.tandfonline.com/doi/full/10.1080/15213269.2014.987400)) | Dopo | Secondario |
-| Credibilità e fiducia | 3 item su accuratezza percepita e chiarezza delle fonti | Dopo, e per ogni personaggio | Secondario |
-| Valutazione dei personaggi | 4 item per personaggio: interesse, empatia, credibilità, voglia di approfondire | Alla fine | Confronto tra personaggi |
-| Identità motivazionale | Scala VIRMS ridotta | Prima | Moderatore esplorativo |
-| Comportamento | Turni, durata, domande di approfondimento, fonti aperte (dai log) | Durante | Esplorativo |
-| Accuratezza degli agenti | Revisione di 150 risposte reali da parte di due esperti, con kappa di Cohen | Dopo l'ultimo incontro | Costi e benefici |
-| Preferenze culturali | Questionario «Come vivi la cultura» | Prima | Descrittivo (parte 6.5) |
+| Dimensione | Strumento | Quando | Research question  | Ruolo   |
+| :---- | :---- | :---- | :---- | :---- |
+| Apprendimento | Quiz a scelta multipla di 10–12 domande sulle fonti verificate, con l'opzione «Non lo so» | Prima e dopo | RQ1 (esito principale), RQ4  | Esito primario |
+| Identità di visita | 15 items adattati dal modello di Falk (2009), 3 per ciascuna delle cinque identità | Prima | Descrittivo  | Descrittivo (parte 1.2) |
+| Preferenze di esperienza | 4 item adattati dal modello IPOP | Prima | RQ2  | Moderatore esplorativo (Parte 1.3) |
+| Aspettative | 2 item (1–7): quanto ti aspetti di imparare e quanto ti aspetti di divertirti  | Prima | RQ2  | Di supporto alla soddisfazione (RQ2): si confrontano con «è andata meglio o peggio di come ti aspettavi»  |
+| Legame con i luoghi | «Quanto senti tuoi i luoghi della Torino industriale?» | Prima e alla fine | RQ6  | Esplorativo |
+| Soddisfazione | Soddisfazione complessiva (0–10), confronto con le aspettative, raccomandazione | Dopo | RQ2, RQ3  | Secondario |
+| Effetto wow | 4 item di meraviglia adattati dalla Awe Experience Scale ([Yaden e altri 2019](https://digitalcommons.memphis.edu/facpubs/8695)), più la domanda «c'è stato un momento wow?» e il racconto del momento più sorprendente | Dopo | RQ2, RQ3, RQ4  | Esplorativo |
+| Motori dell'esperienza | 8 item: qualità, voce umana, luoghi, rilevanza personale, sorpresa, libertà di chiedere, fiducia nelle fonti, novità del mezzo | Dopo | RQ2  | Esplorativo |
+| Coinvolgimento | User Engagement Scale, forma breve, 12 item ([O'Brien e altri 2018](https://eprints.whiterose.ac.uk/129012/)) | Dopo | RQ2  | Secondario |
+| Immersione nel racconto | Transportation Scale, forma breve, 6 item ([Appel e altri 2015](http://www.tandfonline.com/doi/full/10.1080/15213269.2014.987400)) | Dopo | RQ2 | Secondario |
+| Credibilità e fiducia | 3 item su accuratezza percepita e chiarezza delle fonti | Dopo, e per ogni personaggio | RQ2, RQ7   | Secondario |
+| Valutazione dei personaggi | 4 item per personaggio: interesse, empatia, credibilità, voglia di approfondire | Alla fine | RQ5  | Confronto tra personaggi |
+| Comportamento | Turni, durata, domande di approfondimento, fonti aperte (dai log) | Durante | Descrittivo (parte 8.4)  | Esplorativo |
+| Accuratezza degli agenti | Revisione di 150 risposte reali da parte di due esperti, con kappa di Cohen | Dopo l'ultimo incontro | RQ7  | Costi e benefici |
+| Preferenze culturali | Questionario «Come vivi la cultura» | Prima | Descrittivo (parte 6.5)  | Descrittivo (parte 6.5) |
 
 Con 50 partecipanti per gruppo e un'analisi della covarianza che usa il punteggio iniziale, l'effetto minimo rilevabile tra i gruppi è d ≈ 0,49; il confronto tra personaggi, entro soggetto su 100 persone, rileva effetti da dz ≈ 0,28. Gli script sono pubblici ([analisi/](https://github.com/storia-torino/storia-torino/tree/main/analisi)).
 
