@@ -93,6 +93,29 @@
   </div>
 </section>
 
+<section id="tempo-video" style="background:#fff">
+  <div class="wrap">
+    <p class="etichetta">1880 → 2027 · i luoghi della mappa, anno per anno</p>
+    <h2>Da città-fabbrica a città che si riusa</h2>
+    <p style="max-width:720px">Ogni punto è un luogo della mappa. Il colore dice com'era in quell'anno: in attività, dismesso, in trasformazione, riconvertito. In trentaquattro secondi si vede la fabbrica accendersi, svuotarsi e cambiare uso.</p>
+    <figure style="margin:20px 0 0">
+      <video id="video-tempo" src="video/linea-del-tempo.mp4" poster="video/linea-del-tempo.jpg" width="1280" height="720"
+             autoplay muted loop playsinline preload="metadata"
+             style="display:block;width:100%;height:auto;border:var(--tratto);border-radius:16px;background:#eef0ea"
+             aria-describedby="video-tempo-testo"></video>
+      <figcaption id="video-tempo-testo" class="piccolo" style="margin-top:10px">Nel 1880 i luoghi attivi sono 3; tra il 1939 e il 1960 sono una ventina; dalla metà degli anni Novanta quelli dismessi superano quelli attivi; nel 2027 la maggior parte è riconvertita o in trasformazione. Sono i luoghi scelti dal progetto, non tutte le fabbriche di Torino. Fasi ricostruite dalle fonti delle schede: alcuni anni sono indicativi. Mappa © OpenStreetMap contributors.</figcaption>
+    </figure>
+    <div class="azioni" style="margin-top:16px"><a class="btn chiaro" href="mappa/?anno=1880">Scorri tu gli anni sulla mappa</a></div>
+  </div>
+</section>
+<script>
+  // chi ha chiesto meno animazioni vede l'immagine ferma e i comandi del video
+  (function () {
+    var v = document.getElementById("video-tempo");
+    if (v && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+  })();
+</script>
+
 <section id="mappa">
   <div class="wrap griglia g2" style="align-items:center;gap:40px">
     <div>
