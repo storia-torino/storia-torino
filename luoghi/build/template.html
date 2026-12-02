@@ -37,8 +37,6 @@
   .pp .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .pp .src{margin-top:8px;font-size:12px}
   .pp .src a{color:var(--archivio)}
-  .pp .ver{margin-top:6px;font-size:12px;padding:3px 7px;border-radius:4px;display:inline-block;background:#f3efe6}
-  .pp .ver.no{background:#fbe9e2;color:#8a2b1f}
   .pp .img{margin-top:8px;border:1px dashed var(--line);border-radius:6px;padding:10px;font-size:12px;color:var(--muted);text-align:center}
   .pp .gal{margin-top:8px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
   .pp .gal figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
@@ -128,7 +126,6 @@
   #t-eventi .ev .d{font-weight:700;margin-right:4px}
   #t-eventi .ev .fo{display:block;font-size:11.5px;color:var(--muted)}
   #t-eventi .ev .fo a{color:var(--archivio)}
-  #t-eventi .ev .dv{font-size:10.5px;background:#fbe9e2;color:#8a2b1f;border-radius:4px;padding:0 5px;margin-left:4px}
   #t-eventi .lu{border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;font-size:12px;cursor:pointer;margin:3px 4px 0 0;font-family:inherit}
   #t-eventi .lu:hover{background:#fff6d6}
   #t-eventi .vuoto{color:var(--muted)}
@@ -297,7 +294,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiVideo(
 
 function popup(p){
   const src = p.fonti.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.id)} · ${esc(f.titolo)}</a>`).join("<br>");
-  const ok = p.verificato.startsWith("sì");
   return `<div class="pp">
     <div class="tag"><span class="dot" style="background:${COL[p.categoria]}"></span>${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""} · ${p.id}</div>
     <h3>${esc(p.nome)}</h3>
@@ -306,7 +302,6 @@ function popup(p){
     ${video(p)}
     ${galleria(p)}
     <div class="src"><b>Fonti</b><br>${src}</div>
-    <div class="ver ${ok ? "" : "no"}">Verifica: ${esc(p.verificato)}</div>
     ${p.dossier ? `<button class="btn" type="button" onclick="openDossier('${p.id}')">Apri il dossier · ${p.dossier.materiali.length} materiali</button>` : ""}
   </div>`;
 }
@@ -383,7 +378,7 @@ function drawDossier(){
         <div class="f">${esc(m.fonte)}${m.anno ? " · " + esc(m.anno) : ""}</div>
         <div class="n">${esc(m.nota)}</div>
         <div class="tags"><span class="pill ${PERSP[m.prospettiva] || ""}">${esc(m.prospettiva)}</span>
-          <span class="pill">${esc(m.accesso)}</span><span class="pill">verifica: ${esc(m.verifica)}</span></div></div>`;
+          <span class="pill">${esc(m.accesso)}</span></div></div>`;
     });
   });
   document.getElementById("dossier-body").innerHTML = h;
@@ -575,7 +570,7 @@ function disegnaEventi(){
       ${dopo ? ` <button class="salta" type="button" data-anno="${dopo.a}">${dopo.a} →</button>` : ""}`;
     return;
   }
-  box.innerHTML = qui.map(e => `<div class="ev"><span class="d">${esc(e.data)}</span>${esc(e.testo)}${/^DV/.test(e.stato) ? `<span class="dv">da verificare</span>` : ""}
+  box.innerHTML = qui.map(e => `<div class="ev"><span class="d">${esc(e.data)}</span>${esc(e.testo)}
       ${e.luoghi.length ? "<br>" + e.luoghi.map(id => `<button class="lu" type="button" data-luogo="${id}" data-data="${esc(e.data)}">📍 ${esc(nome(id))}</button>`).join("") : ""}
       <span class="fo">Fonte: ${esc(e.fonte)} · ${e.link.map((u, i) => `<a class="efonte" href="${esc(u)}" target="_blank" rel="noopener">${esc(sito(u))}</a>`).join(" · ")}</span></div>`).join("");
 }

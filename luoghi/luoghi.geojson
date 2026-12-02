@@ -1170,6 +1170,18 @@
     ],
     "immagini": [
      {
+      "url": "https://live.staticflickr.com/3106/2581768074_3207fdc0fb.jpg",
+      "pagina": "https://www.flickr.com/photos/80302757@N00/2581768074",
+      "didascalia": "Il cortile dei Docks Dora prima dei lavori, giugno 2008: i vecchi magazzini merci usati da laboratori e artisti",
+      "autore": "daturi",
+      "anno": "2008",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Docks_Dora.jpg/500px-Docks_Dora.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Docks_Dora.jpg",
       "didascalia": "L'ingresso dei Docks Dora, 2016",
@@ -1419,7 +1431,7 @@
      "R"
     ],
     "anno_chiave": 1971,
-    "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi un cantiere che va avanti piano.",
+    "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi ancora dismessa: nel 2025 sono iniziate le prime demolizioni.",
     "video": [
      {
       "titolo": "OGM, «Officine Grandi Motori, gli anni della Liberazione»",
@@ -1475,6 +1487,18 @@
       "fonte": "Wikimedia Commons",
       "id_liberatoria": null,
       "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://live.staticflickr.com/5466/16995725273_511cf6e258_b.jpg",
+      "pagina": "https://www.flickr.com/photos/15186050@N00/16995725273",
+      "didascalia": "L'interno abbandonato delle Officine Grandi Motori, maggio 2015",
+      "autore": "Andrea Mucelli (bluestardrop)",
+      "anno": "2015",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
       "id_drive": ""
      }
     ],
@@ -1838,7 +1862,32 @@
       "url": "https://www.greenme.it/?p=1195554"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://live.staticflickr.com/3726/9883232653_4936089b7e_b.jpg",
+      "pagina": "https://www.flickr.com/photos/77574796@N07/9883232653",
+      "didascalia": "Lo stabilimento ThyssenKrupp di corso Regina Margherita, chiuso, marzo 2013",
+      "autore": "Fabio Zenoardo",
+      "anno": "2013",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://live.staticflickr.com/7397/9883107044_5a9b0a81cd_b.jpg",
+      "pagina": "https://www.flickr.com/photos/77574796@N07/9883107044",
+      "didascalia": "Il muro di cinta e i capannoni dello stabilimento, marzo 2013",
+      "autore": "Fabio Zenoardo",
+      "anno": "2013",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì, tono da confermare (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -2992,13 +3041,13 @@
     ],
     "immagini": [
      {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_%281%29.jpg/500px-Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_%281%29.jpg",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_(1).jpg",
-      "didascalia": "Una scarpa Superga di tela. Non esiste ancora una foto libera degli edifici di via Verolengo",
-      "autore": "SPERA.de",
-      "anno": "2014",
-      "licenza": "CC BY 2.0",
-      "fonte": "Wikimedia Commons",
+      "url": "https://beniabbandonati.cultura.gov.it/wp-content/uploads/2022/12/Palazzina-e-strutture-ex-fabbrica-SUPERGA_1-1024x768.jpg",
+      "pagina": "https://beniabbandonati.cultura.gov.it/beni/palazzina-e-strutture-produttive-ex-fabbrica-superga/",
+      "didascalia": "La palazzina dell'ex fabbrica Superga in via Verolengo, 2022",
+      "autore": "Ministero della Cultura, DGABAP (Beni culturali abbandonati)",
+      "anno": "2022",
+      "licenza": "CC BY 3.0 (note legali del Ministero della Cultura)",
+      "fonte": "Ministero della Cultura",
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": ""

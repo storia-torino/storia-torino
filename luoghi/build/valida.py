@@ -27,6 +27,8 @@ BBOX = (7.50, 44.95, 7.85, 45.20)  # lon_min, lat_min, lon_max, lat_max (Torino 
 LIBERATORIE = {r["ID"] for r in csv.DictReader(open(ROOT / "kb" / "liberatorie.csv", encoding="utf-8"))} \
     if (ROOT / "kb" / "liberatorie.csv").exists() else set()
 LICENZE_APERTE = ("cc by ", "cc by-sa ", "cc0", "public domain", "pubblico dominio")
+# Progetto senza fini commerciali: ammesse anche le licenze NC, ma non le ND (decisione 3/12/2026)
+LICENZE_NC = ("cc by-nc ", "cc by-nc-sa ")
 
 fc = json.loads((ROOT / "luoghi" / "luoghi.geojson").read_text(encoding="utf-8"))
 visti = set()
@@ -52,7 +54,7 @@ for f in fc["features"]:
                 errori.append(f"{pid}: immagine {n} senza '{c}'")
         if not str(im.get("url", "")).startswith("https://"):
             errori.append(f"{pid}: immagine {n} con URL non https")
-        aperta = any(str(im.get("licenza", "")).lower().startswith(l) for l in LICENZE_APERTE)
+        aperta = any(str(im.get("licenza", "")).lower().startswith(l) for l in LICENZE_APERTE + LICENZE_NC)
         if not aperta and not im.get("id_liberatoria"):
             errori.append(f"{pid}: immagine {n} con licenza '{im.get('licenza')}' non aperta e senza liberatoria")
         if im.get("quando") not in (None, "prima", "dopo"):
