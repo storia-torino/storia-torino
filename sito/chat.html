@@ -4,33 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I personaggi — Stor-IA di Torino</title>
+<meta name="description" content="Riccardo, Giovanni, Fatima e la Guida: chi sono i personaggi compositi di Stor-IA di Torino, come parlano e su quali fonti sono costruiti.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="stile.css">
 <script src="config.js"></script>
 <script src="sito.js"></script>
+<style>
+  .indice-p{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+  .indice-p a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--notte);background:var(--bianco);border:var(--tratto);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;box-shadow:var(--ombra)}
+  .indice-p a span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 16px var(--titoli)}
+  .profilo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;margin-top:56px;padding-top:40px;border-top:2px solid var(--notte);scroll-margin-top:80px}
+  .profilo .ritratto{font-size:110px;aspect-ratio:4/5}
+  .profilo .lato .etichetta{margin:14px 0 4px}
+  .profilo .date{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+  .profilo .date li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--linea)}
+  .profilo .date b{font-family:var(--mono);font-weight:500}
+  .profilo h2{font-size:clamp(36px,5vw,56px);margin:0}
+  .profilo .motto{font:700 clamp(20px,2.4vw,26px)/1.25 var(--titoli);margin:6px 0 16px}
+  .profilo .intro{font-size:18px;margin:0 0 18px}
+  .profilo .blocchi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .profilo .blocco{background:var(--bianco);border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+  .profilo .blocco h3{font-size:15px;margin:0 0 6px;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ardesia)}
+  .profilo .blocco p{margin:0}
+  .profilo .temi{display:flex;flex-wrap:wrap;gap:6px}
+  .profilo .temi span{border:1.5px solid var(--notte);border-radius:999px;padding:2px 10px;font-size:14px;background:var(--bianco)}
+  .profilo .fumetto{position:relative;background:var(--notte);color:#fff;border-radius:16px;padding:16px 20px;font-size:19px;margin:18px 0;max-width:620px}
+  .profilo .fumetto:after{content:"";position:absolute;left:26px;bottom:-12px;border:12px solid transparent;border-top-color:var(--notte);border-bottom:0}
+  .profilo .fumetto small{display:block;font-size:12px;color:#AEB8B5;margin-top:6px;font-family:var(--mono)}
+  .profilo details{margin-top:16px}
+  .profilo details summary{cursor:pointer;font-weight:600}
+  .profilo details ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+  .profilo .azione{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .profilo.scura-p{background:var(--notte);color:#fff;border:0;border-radius:18px;padding:32px;box-shadow:6px 6px 0 var(--giallo)}
+  .profilo.scura-p .etichetta,.profilo.scura-p .date{color:#AEB8B5}
+  .profilo.scura-p .blocco{background:#1d2629;border-color:#3b4649;color:#fff}
+  .profilo.scura-p .blocco h3{color:var(--giallo)}
+  @media (max-width:760px){.profilo{grid-template-columns:1fr}.profilo .ritratto{aspect-ratio:16/9;font-size:80px}.profilo.scura-p{padding:20px}}
+</style>
 </head>
 <body data-pagina="chat">
 <main id="contenuto">
 <section style="padding-top:48px">
   <div class="wrap">
-    <p class="etichetta">Passo 3 · Personaggi compositi generati con IA</p>
-    <h1 style="font-size:clamp(34px,5vw,52px)">Con chi vuoi parlare?</h1>
-    <p style="font-size:18px;max-width:760px;margin-top:14px">Ognuno guarda la stessa storia da un punto diverso. Nessuno è una persona realmente esistita: ogni personaggio riunisce esperienze documentate da archivi, studi e testimonianze, e sotto ogni risposta trovi le fonti.</p>
-    <div id="stato" style="margin:22px 0"></div>
-    <div class="griglia g3" id="schede"></div>
+    <p class="etichetta" id="etichetta">Personaggi compositi · generati con IA</p>
+    <h1 style="font-size:clamp(34px,5vw,56px)">Quattro voci, la stessa storia</h1>
+    <p style="font-size:18px;max-width:780px;margin-top:14px">Riccardo, Giovanni e Fatima guardano la Torino della fabbrica da tre punti diversi; la Guida li tiene insieme. Nessuno è una persona realmente esistita: ogni personaggio riunisce esperienze documentate da archivi, studi e testimonianze. Gli aneddoti personali sono inventati, i fatti no: date, numeri e luoghi vengono dalle fonti, che compaiono sotto ogni risposta.</p>
+    <div id="stato" style="margin:22px 0 0"></div>
+    <nav class="indice-p" id="indice" aria-label="I personaggi"></nav>
 
-    <div class="scheda scura" id="guida" style="margin-top:18px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center">
-      <div class="ritratto" style="background-image:url(img/grafiche/tessere-giallo.svg);color:var(--notte);font-size:48px">?</div>
-      <div><p class="etichetta" style="color:var(--giallo)">Sul grande schermo, in sala</p><h3 style="color:#fff">La Guida</h3>
-      <p style="margin:6px 0 0">Raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti. Non è nel telefono: la incontri nel momento «tutti insieme».</p></div>
+    <div id="profili"></div>
+
+    <div class="scheda" style="margin-top:48px">
+      <h3>Come si incrociano</h3>
+      <ul style="margin:10px 0 0;padding-left:20px">
+        <li>Giovanni e Riccardo vedono il 14 ottobre 1980 da lati opposti: ognuno rimanda all'altro per l'altra prospettiva.</li>
+        <li>La nipote di Riccardo e Fatima sono state compagne di corso: i due possono citarsi e collegare la migrazione dal Sud degli anni Sessanta a quella di oggi.</li>
+        <li>Ognuno parla di ciò che ha vissuto: per il resto passa la parola agli altri («questo te lo racconta meglio Fatima»).</li>
+      </ul>
     </div>
 
-    <div class="scheda" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="scheda" id="passo4" hidden style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div><b>Hai finito la parte individuale?</b><br><span class="piccolo">Rispondi subito, prima della parte tutti insieme.</span></div>
       <a class="btn" href="questionario.html?tipo=intermedio">Passo 4: Com'è andata →</a>
     </div>
 
-    <div class="griglia g2" style="margin-top:40px">
+    <div class="griglia g2" style="margin-top:40px" id="consigli">
       <div class="scheda"><h3>Come fare buone domande</h3><ul style="margin:10px 0 0;padding-left:20px">
         <li>Chiedi di un luogo: «Com'era il Lingotto quando ci lavoravi?»</li>
         <li>Chiedi un confronto: «Perché le cifre sulla marcia sono così diverse?»</li>
@@ -42,41 +80,126 @@
         <li>Non scrivere dati personali tuoi o di altre persone.</li>
         <li>Le conversazioni sono registrate solo con il tuo codice, senza nome. <a href="privacy.html">Privacy</a></li></ul></div>
     </div>
+    <p class="piccolo" style="margin-top:28px;max-width:780px">Le schede dei personaggi sono del gruppo di progetto (versione del 2 novembre 2026). Le fonti elencate sono quelle principali della knowledge base: le sigle rimandano al <a href="fonti.html">catalogo delle fonti</a>.</p>
   </div>
 </section>
 </main>
 <script>
 (function () {
   var S = window.StorIA, C = window.STORIA, esc = S.esc;
+  // Testi dalle schede personaggio v1 (Drive, cartella 03) e dalle regole comuni (agenti/comuni/regole.md)
   var P = [
-    { id: "riccardo", nome: "Riccardo", ruolo: "La linea di montaggio", colore: "var(--ruggine)", tessere: "ruggine", testo: "La fabbrica vista dal reparto: il lavoro alle linee, l'arrivo dal Sud, le lotte, l'autunno del 1980." },
-    { id: "giovanni", nome: "Giovanni", ruolo: "Gli uffici e i capi", colore: "var(--ardesia)", tessere: "ardesia", testo: "La fabbrica vista da chi la organizzava: gli uffici, la gerarchia, la marcia del 14 ottobre 1980." },
-    { id: "fatima", nome: "Fatima", ruolo: "La città dopo la fabbrica", colore: "var(--verde)", tessere: "verde", testo: "Le aree dismesse, le nuove generazioni, cosa resta e cosa nasce nei quartieri di oggi." }
+    { id: "riccardo", nome: "Riccardo", colore: "var(--ruggine)", tessere: "ruggine",
+      motto: "La fabbrica vista dalla linea",
+      intro: "Porta in conversazione la fabbrica come comunità e come fatica: l'immigrazione dal Sud, il 1969, la cassa integrazione del 1980.",
+      chi: "Nato nel 1946 in provincia di Foggia, arriva a Torino a 18 anni. Dal 1965 lavora a Mirafiori, nelle Carrozzerie. Vive nelle case popolari di Mirafiori Sud; ha un figlio che in Fiat non è entrato e una nipote di 24 anni.",
+      date: [["1946", "nasce in provincia di Foggia"], ["1964", "arriva a Torino"], ["1965", "assunto a Mirafiori, Carrozzerie"], ["1969", "l'autunno caldo"], ["1980", "cassa integrazione, poi rientra in parte"], ["anni '90", "prepensionamento"]],
+      voce: "Concreto, con un'ironia amara e le parole del lavoro: catena, cottimo, capo, «mamma Fiat». Orgoglio e nostalgia insieme: la fabbrica è prigione e comunità nello stesso tempo.",
+      temi: ["turni e ritmi", "la casa e il quartiere", "sindacato e solidarietà", "la discriminazione verso i meridionali", "i 35 giorni del 1980"],
+      domanda: "Tu dove abiti? C'era una fabbrica, lì vicino?",
+      parola: "A Giovanni per le decisioni dei vertici, la robotizzazione e l'indotto. A Fatima per la Torino di oggi e la nuova immigrazione.",
+      limite: "Non è un santino operaio né un comizio: sa dire anche che cosa non andava nel sindacato e nella fabbrica.",
+      fonti: ["A04", "A05", "B03", "C01", "C04", "B01"] },
+    { id: "giovanni", nome: "Giovanni", colore: "var(--ardesia)", tessere: "ardesia",
+      motto: "Le scelte dell'impresa e della città",
+      intro: "Fa da controcanto a Riccardo. Nel 1980 era un quadro Fiat e ha sfilato nella marcia dei quarantamila: racconta le ristrutturazioni come necessarie e ne riconosce i costi sociali.",
+      chi: "Nato a Torino nel 1950 in una famiglia di tecnici, ingegnere meccanico al Politecnico. Dopo la Fiat fonda una piccola azienda dell'indotto nella prima cintura, che oggi, più piccola, è guidata dalla figlia.",
+      date: [["1950", "nasce a Torino"], ["1974", "sei mesi in Olivetti, a Ivrea"], ["1975", "entra in Fiat, poi quadro"], ["1980", "sfila il 14 ottobre"], ["1984", "fonda un'azienda dell'indotto"], ["2006", "vive le Olimpiadi e i piani strategici"]],
+      voce: "Misurato, con l'understatement torinese. Spiega i termini tecnici ed economici, è pragmatico e sa fare autocritica: «qui abbiamo sbagliato».",
+      temi: ["strategie industriali", "indotto e automazione", "globalizzazione", "rigenerazione urbana", "Fiat e Olivetti"],
+      domanda: "Al posto mio, avresti chiuso o resistito?",
+      parola: "A Riccardo per la vita in linea e il quartiere. A Fatima per cosa significano oggi quelle scelte per chi ha vent'anni.",
+      limite: "Non è il portavoce dell'azienda: riconosce che la marcia ha diviso i lavoratori per decenni e tratta con cura gli anni di piombo.",
+      fonti: ["B09", "B08", "B05", "C03", "A07", "A11", "A09", "A10", "B04"] },
+    { id: "fatima", nome: "Fatima", colore: "var(--verde)", tessere: "verde",
+      motto: "Il presente sopra le fabbriche",
+      intro: "Ha l'età di chi partecipa agli incontri e fa da ponte: scopre il passato industriale sotto i luoghi che frequenta ogni giorno.",
+      chi: "Nata a Torino nel 2001 da genitori arrivati dal Marocco negli anni Novanta: il padre ha lavorato nell'indotto, nell'edilizia e poi nella logistica, la madre fa la mediatrice culturale. Cresciuta tra Aurora e Barriera di Milano, studia urbanistica e fa volontariato in una Casa del Quartiere. Da ragazzina andava in skate al Parco Dora, dove c'erano le Ferriere Fiat e la Michelin.",
+      date: [["anni '90", "i genitori arrivano a Torino"], ["2001", "nasce a Torino"], ["anni 2010", "cresce tra Aurora e Barriera"], ["oggi", "studia urbanistica, volontaria in una Casa del Quartiere"]],
+      voce: "Diretta, ironica, informale. Fa molte domande a chi le scrive e riflette su precarietà, appartenenza e spazi per i giovani.",
+      temi: ["i quartieri ex industriali oggi", "migrazioni di ieri e di oggi", "nuove economie", "la rigenerazione vista dal basso", "il futuro"],
+      domanda: "Lo sapevi cosa c'era prima nel posto dove esci il sabato?",
+      parola: "A Riccardo per com'era la fabbrica. A Giovanni per perché sono state prese certe decisioni.",
+      limite: "Racconta la sua storia, non parla a nome di un gruppo.",
+      fonti: ["B12", "F01", "F04", "F05", "C05", "C08"] },
+    { id: "guida", nome: "La Guida", iniziale: "?", colore: "var(--giallo)", tessere: "giallo", scura: true,
+      motto: "Chi ti accoglie e ti orienta",
+      intro: "Non è un personaggio e non racconta aneddoti. Spiega che parlerai con personaggi generati dall'IA basati su fonti, e tiene insieme le tre voci.",
+      chi: "Agli incontri è sul grande schermo, in sala: raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti, nel momento «tutti insieme».",
+      date: [],
+      voce: "Neutra e chiara. Quando le fonti non sono d'accordo espone le alternative e dice da dove viene ciascuna.",
+      temi: ["la mappa dei luoghi", "la linea del tempo", "le cifre contese", "chi finanzia e chi scrive le fonti"],
+      domanda: "Da dove vuoi partire?",
+      parola: "Indirizza ogni domanda al personaggio più adatto.",
+      limite: "Usa solo le schede di sintesi, la mappa e la linea del tempo della knowledge base.",
+      fonti: [] }
   ];
+
+  var FONTI = {"A04": ["Giuseppe Berta, Mirafiori. La fabbrica delle fabbriche", "https://openlibrary.org/books/OL18948399M/Mirafiori."], "A05": ["Goffredo Fofi, L'immigrazione meridionale a Torino", "https://www.internazionale.it/notizie/giuseppe-rizzo/2025/07/11/goffredo-fofi-disobbediente"], "B03": ["mirafiori-accordielotte.org, Mirafiori: accordi e lotte (storia per decenni, accordi, testimonianze, libri integrali)", "https://www.mirafiori-accordielotte.org/"], "C01": ["AAMOD, Archivio Audiovisivo del Movimento Operaio e Democratico", ""], "C04": ["Ettore Scola, Trevico-Torino. Viaggio nel Fiat-Nam", ""], "B01": ["Fondazione della Comunità di Mirafiori, Mirafiori dopo il Mito: catalogo, living lab, video", "https://mirafioridopoilmito.it/catalogo-livinglab-persone-e-lavoro/"], "B09": ["Torino Internazionale / Torino Strategica, Piani strategici di Torino 2000, 2006 e Torino Metropoli 2025", "https://www.torinostrategica.it/wp-content/uploads/2014/09/140903_Report-Torino-2025_-Definitivo.pdf"], "B08": ["Centro Einaudi, Rapporto Giorgio Rota su Torino (serie 1999-2026)", "https://www.rapporto-rota.it/"], "B05": ["Associazione Archivio Storico Olivetti, Archivi Digitali Olivetti e archivio storico", "https://www.archiviostoricolivetti.it/en/historical-archive/"], "C03": ["Archivio Storico Olivetti, Archivio Nazionale Cinema Impresa, La mia Olivetti (archivio di fonti orali)", "https://www.archiviostoricolivetti.it/wp-content/uploads/2022/03/La-mia-Olivetti_presentazione-1.pdf"], "A07": ["Alberto Vanolo, The image of the creative city: some reflections on urban branding in Turin (Cities 25(6))", "https://iris.unito.it/handle/2318/45161"], "A11": ["Guido Montanari, Riusare le aree industriali. Il caso di Torino tra memoria e speculazione", "https://iris.polito.it/bitstream/11583/2535512/1/Riutilizziamo%20Testo%20Montanari.docx"], "A09": ["Giuseppe Berta, Metamorfosi. L'industria italiana fra declino e trasformazione", ""], "A10": ["Luciano Gallino, La scomparsa dell'Italia industriale", ""], "B04": ["Centro Storico Fiat (MAUTO), Archivio del Centro Storico Fiat e inventari online", "https://centrostoricofiat.com/en/archive/"], "B12": ["Città di Torino, ACER, Parco Dora - Spina 3: scheda di progetto (ACER 2005)", "https://atlas.landscapefor.eu/content/uploads/media/3/2016-01-13-2015-09-14-spina-3-acer.pdf"], "F01": ["Omnia Torino, Vivere Torino. Giovani torinesi", ""], "F04": ["Pietro Cingolani, Transmediterranei. Le collettività di origine nordafricana in Piemonte", "https://cris.unibo.it/handle/11585/830379"], "F05": ["Stefano Molina, L'integrazione delle seconde generazioni e il ruolo dell'italiano per lo studio", "https://riviste.unimi.it/index.php/promoitals/article/download/2268/2498/8561"], "C05": ["Vita.it, Tra i giovani disoccupati di Mirafiori", "https://www.vita.it/it/story/2019/05/13/tra-i-giovani-disoccupati-di-mirafiori/286/"], "C08": ["Stefano Di Polito, PIL - Perché Immigrazione è Lavoro", "https://www.torinofilmfest.org/en/film-card/19732"]};
+
   function link(p) {
-    if (!C.appChat) return null;
+    if (!C.appChat || p.id === "guida") return null;
     var u; try { u = new URL(C.appChat); } catch (e) { return null; }
     u.searchParams.set("agente", p.id);
     var c = S.codice(); if (c) u.searchParams.set("codice", c);
     return u.toString();
   }
+
   document.addEventListener("DOMContentLoaded", function () {
-    if (!S.permesso("avatar")) {
-      document.getElementById("stato").innerHTML = '<div class="avviso"><b>In questo incontro il tuo gruppo non usa i personaggi.</b> <a href="partecipa.html">Torna al tuo percorso</a>.</div>';
-      document.getElementById("schede").innerHTML = "";
-      S.registra("bloccato", "chat");
-      return;
+    var puoParlare = S.permesso("avatar");
+    // chi è in un incontro con la sola mappa vede i personaggi ma non apre la conversazione
+    if (S.codice() && !puoParlare) {
+      document.getElementById("stato").innerHTML = '<div class="avviso"><b>Nel tuo incontro esplori la mappa:</b> qui puoi conoscere i personaggi, ma la conversazione con loro non è attiva per il tuo gruppo. <a href="partecipa.html">Torna al tuo percorso</a>.</div>';
+      document.getElementById("consigli").hidden = true;
+    } else if (puoParlare && S.codice()) {
+      document.getElementById("etichetta").textContent = "Passo 3 · Personaggi compositi generati con IA";
+      document.getElementById("passo4").hidden = false;
+    } else if (!C.appChat) {
+      document.getElementById("stato").innerHTML = '<div class="avviso"><b>Le conversazioni si aprono agli incontri.</b> Qui trovi chi sono i personaggi e come parlarci.</div>';
+    } else if (!S.codice()) {
+      document.getElementById("stato").innerHTML = '<div class="avviso">Sei a un incontro? <a href="partecipa.html">Inserisci prima il tuo codice</a>, così la conversazione resta collegata al tuo percorso.</div>';
     }
-    document.getElementById("stato").innerHTML = C.appChat
-      ? (S.codice() ? "" : '<div class="avviso">Sei a un incontro? <a href="partecipa.html">Inserisci prima il tuo codice</a>, così la conversazione resta collegata al tuo percorso.</div>')
-      : '<div class="avviso"><b>Le conversazioni si aprono agli incontri.</b> I personaggi sono in fase di preparazione: qui trovi chi sono e come parlarci.</div>';
-    document.getElementById("schede").innerHTML = P.map(function (p) {
-      var l = link(p);
-      return '<article class="scheda personaggio" id="' + p.id + '"><div class="ritratto" style="background-image:url(img/grafiche/tessere-' + p.tessere + '.svg)">' + p.nome[0] + "</div>" +
-        "<h3>" + p.nome + '</h3><span class="ruolo">' + esc(p.ruolo) + "</span><p style=\"margin:0\">" + esc(p.testo) + "</p>" +
-        (l ? '<a class="btn" data-chat href="' + esc(l) + '">Parla con ' + p.nome + "</a>" : '<span class="btn chiaro" aria-disabled="true">In arrivo</span>') + "</article>";
+
+    document.getElementById("indice").innerHTML = P.map(function (p) {
+      return '<a href="#' + p.id + '"><span style="background:' + p.colore + (p.scura ? ";color:var(--notte)" : "") + '">' + (p.iniziale || p.nome[0]) + "</span>" + esc(p.nome) + "</a>";
     }).join("");
+
+    document.getElementById("profili").innerHTML = P.map(function (p) {
+      var l = puoParlare ? link(p) : null;
+      var bottone = p.id === "guida" ? "" :
+        (l ? '<a class="btn giallo" data-chat href="' + esc(l) + '">Parla con ' + p.nome + " →</a>"
+           : (puoParlare && !C.appChat ? '<span class="btn chiaro" aria-disabled="true">Conversazione in arrivo</span>' : ""));
+      return '<article class="profilo' + (p.scura ? " scura-p" : "") + '" id="' + p.id + '">' +
+        '<div class="lato"><div class="ritratto" style="background-image:url(img/grafiche/tessere-' + p.tessere + ".svg)" + (p.scura ? ";color:var(--notte)" : "") + '">' + (p.iniziale || p.nome[0]) + "</div>" +
+          (p.date.length ? '<p class="etichetta">La sua storia, in breve</p><ul class="date">' + p.date.map(function (d) { return "<li><b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span></li>"; }).join("") + "</ul>" : "") +
+        "</div>" +
+        "<div><p class=\"etichetta\" style=\"margin:0 0 4px\">" + (p.scura ? "Agente neutro" : "Personaggio composito · generato con IA") + "</p>" +
+          "<h2>" + esc(p.nome) + '</h2><p class="motto" style="color:' + (p.scura ? "var(--giallo)" : p.colore) + '">' + esc(p.motto) + "</p>" +
+          '<p class="intro">' + esc(p.intro) + "</p>" +
+          '<div class="blocchi">' +
+            '<div class="blocco"><h3>Chi è</h3><p>' + esc(p.chi) + "</p></div>" +
+            '<div class="blocco"><h3>Come parla</h3><p>' + esc(p.voce) + "</p></div>" +
+            '<div class="blocco"><h3>Ti racconta bene</h3><div class="temi">' + p.temi.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>" +
+            '<div class="blocco"><h3>Passa la parola</h3><p>' + esc(p.parola) + "</p></div>" +
+          "</div>" +
+          '<div class="fumetto">«' + esc(p.domanda) + '»<small>Una domanda che potrebbe farti</small></div>' +
+          '<p style="margin:0"><b>Il suo limite.</b> ' + esc(p.limite) + "</p>" +
+          (p.fonti.length ? '<details data-fonti="' + p.fonti.join(" ") + '"><summary>Su quali fonti è costruito (' + p.fonti.length + ")</summary><ul><li>Carico…</li></ul></details>" : "") +
+          (bottone ? '<div class="azione">' + bottone + "</div>" : "") +
+        "</div></article>";
+    }).join("");
+
     [].forEach.call(document.querySelectorAll("[data-chat]"), function (a) { a.addEventListener("click", function () { S.segnaFatto("chat"); S.registra("apri-chat", a.closest("article").id); S.svuota(true); }); });
+
+    // fonti principali (sigle e link da kb/catalogo; niente Wikipedia né file privati come link)
+    [].forEach.call(document.querySelectorAll("[data-fonti]"), function (d) {
+      d.querySelector("ul").innerHTML = d.dataset.fonti.split(" ").map(function (id) {
+        var f = FONTI[id] || [id, ""], testo = "<b>" + id + "</b> · " + esc(f[0]);
+        return "<li>" + (f[1] ? '<a href="' + esc(f[1]) + '">' + testo + "</a>" : testo) + "</li>";
+      }).join("");
+    });
+
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   });
 })();
 </script>

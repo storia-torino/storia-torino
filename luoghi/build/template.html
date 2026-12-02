@@ -154,13 +154,10 @@
     <a class="torna" href="../">← Torna al sito Stor-IA di Torino</a>
     <div id="guida"></div>
     <h1>Stor-IA di Torino</h1>
-    <p class="sub">Mappa dei luoghi (strato D della knowledge base), versione /*VERSIONE*/. <span id="nluoghi"></span> luoghi collegati agli agenti e alle fonti del catalogo.</p>
+    <p class="sub">Mappa dei luoghi (strato D della knowledge base), versione /*VERSIONE*/. <span id="nluoghi"></span> luoghi collegati alle fonti del catalogo.</p>
 
     <div class="grp">Percorsi guidati</div>
     <div class="perc" id="percorsi"></div>
-
-    <div class="grp">Agente</div>
-    <div class="chips" id="agenti"></div>
 
     <div class="grp">Categoria</div>
     <div class="chips" id="categorie"></div>
@@ -201,7 +198,6 @@ const PERCORSI = /*PERCORSI*/;   // percorsi guidati (luoghi/percorsi.json)   //
 
 const COL = {fabbrica:"#b23a2e", riconvertita:"#2f7d6d", evento:"#c7781d", archivio:"#3b5b92"};
 const CAT_LBL = {fabbrica:"Fabbrica", riconvertita:"Riconvertita", evento:"Evento", archivio:"Archivio"};
-const AG = {R:"Riccardo", G:"Giovanni", F:"Fatima"};
 let fAg = null, fCat = null;
 
 const map = L.map("map", {zoomControl:true, attributionControl:true, minZoom:11, maxZoom:18})
@@ -268,7 +264,6 @@ function popup(p){
     <div class="tag"><span class="dot" style="background:${COL[p.categoria]}"></span>${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""} · ${p.id}</div>
     <h3>${esc(p.nome)}</h3>
     <div>${esc(p.testo_breve)}</div>
-    <div class="tag" style="margin-top:8px">Ne parla: ${p.agenti.map(a => AG[a]).join(", ")}</div>
     ${nelTempo(p)}
     ${galleria(p)}
     ${video(p)}
@@ -421,7 +416,7 @@ function render(){
       const f = tAcceso ? fase(p.id, tAnno) : null;
       const col = tAcceso ? (f ? STATI[f.stato][1] : NESSUNO) : COL[p.categoria];
       const meta = tAcceso ? `nel ${tAnno}: ${f ? STATI[f.stato][0] + (f.incerto ? " (anni indicativi)" : "") : "nessuna fase documentata"}${ev0(p) ? " · ★ evento" : ""}`
-                           : `${CAT_LBL[p.categoria]} · ${p.agenti.map(a => AG[a]).join(", ")}`;
+                           : `${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""}`;
       li.innerHTML = `<span class="dot" style="background:${col}"></span>${esc(p.nome)}<span class="meta">${meta}</span>`;
       li.onclick = () => { R("lista", p.id); map.closePopup(); map.once("moveend", () => m.openPopup()); map.flyTo(m.getLatLng(), 16, {duration:.8}); };
       ul.appendChild(li);
@@ -535,7 +530,7 @@ function disegnaEventi(){
   const nome = id => (LUOGHI.features.find(f => f.properties.id === id) || {properties:{nome:id}}).properties.nome;
   if (!qui.length) {
     const prima = tutti.filter(e => e.b < tAnno).sort((a, b) => b.b - a.b)[0], dopo = tutti.filter(e => e.a > tAnno).sort((a, b) => a.a - b.a)[0];
-    box.innerHTML = `<span class="vuoto">Nessun evento della linea del tempo nel ${tAnno}${fAg ? " per " + AG[fAg] : ""}.</span>
+    box.innerHTML = `<span class="vuoto">Nessun evento della linea del tempo nel ${tAnno}.</span>
       ${prima ? ` <button class="salta" type="button" data-anno="${prima.b}">← ${prima.b}</button>` : ""}
       ${dopo ? ` <button class="salta" type="button" data-anno="${dopo.a}">${dopo.a} →</button>` : ""}`;
     return;
@@ -551,7 +546,7 @@ document.getElementById("t-eventi").addEventListener("click", e => {
   if (b) {
     const x = markers.find(k => k.p.id === b.dataset.luogo); if (!x) return;
     R("tempo-evento", b.dataset.luogo, {data: b.dataset.data, anno: tAnno});
-    if (!map.hasLayer(x.m)) { fAg = null; fCat = null; document.querySelectorAll("#agenti .chip, #categorie .chip").forEach((c, i) => c.setAttribute("aria-pressed", String(c.textContent === "Tutti"))); render(); }
+    if (!map.hasLayer(x.m)) { fAg = null; fCat = null; document.querySelectorAll("#categorie .chip").forEach((c, i) => c.setAttribute("aria-pressed", String(c.textContent === "Tutti"))); render(); }
     map.closePopup(); map.once("moveend", () => x.m.openPopup()); map.flyTo(x.m.getLatLng(), 16, {duration:.8});
   }
   const a = e.target.closest("a.efonte");
@@ -590,7 +585,6 @@ function chips(el, items, get, set){
     box.appendChild(b);
   });
 }
-chips("agenti", Object.entries(AG).map(([k, v]) => [k, v, null]), () => fAg, v => fAg = v);
 chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, COL[k]]), () => fCat, v => fCat = v);
 render();
 document.getElementById("nluoghi").textContent = LUOGHI.features.length;
@@ -609,7 +603,7 @@ if (ST.codice && ST.codice()) {
     Tocca un punto sulla mappa o un nome nell'elenco: si apre la scheda del luogo con la storia, le foto di <i>prima</i> e di <i>oggi</i> e le fonti.
     Non sai da dove partire? Scegli uno dei <b>percorsi guidati</b> qui sotto: ti porta di tappa in tappa.
     <details><summary>Altri consigli</summary><ol><li>Scorri le foto e apri le fonti che ti incuriosiscono.</li>
-    <li>Con «Agente» vedi i luoghi di cui parla Riccardo, Giovanni o Fatima; con «Categoria» scegli fabbriche, luoghi riconvertiti, eventi o archivi.</li>
+    <li>Con «Categoria» scegli fabbriche, luoghi riconvertiti, eventi o archivi.</li>
     <li>Apri la <b>linea del tempo</b> in basso: sposta il cursore (o premi ▶) e guarda i luoghi cambiare colore, da fabbrica a capannone vuoto a luogo riconvertito. Sotto compaiono gli eventi di quell'anno.</li>
     <li>Non c'è un ordine giusto: guarda i luoghi che ti interessano di più.</li></ol></details>
     <a class="fine" href="../partecipa.html" id="fine-mappa">Ho finito: torna al percorso →</a>
