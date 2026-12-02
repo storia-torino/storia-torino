@@ -143,6 +143,30 @@
     #tappa{left:6px;right:6px;top:6px;width:auto;max-height:46%;padding:9px 11px;font-size:13px}#tappa figure{display:none}
     #tappa .az{position:sticky;bottom:-9px;background:#fffdf9;padding:6px 0 8px;margin-bottom:-9px}.leaflet-control-zoom{display:none}
     #tempo{left:6px;right:6px;bottom:14px;padding:8px 10px}#tempo .anno{font-size:24px;min-width:62px}#tempo .assi{margin:0 40px 0 112px}#t-eventi{height:clamp(84px,18vh,170px)}}
+
+  /* modalità video (?video=1): solo la mappa, con anno, legenda e contatore; usata da luoghi/build/video.py */
+  body.video .app{grid-template-columns:1fr}
+  body.video aside,body.video #tempo,body.video #tappa,body.video .leaflet-control-zoom{display:none!important}
+  body.video .leaflet-tile-pane{filter:grayscale(.85) contrast(.9) brightness(1.06)}
+  body.video .leaflet-control-attribution{font-size:12px;background:rgba(255,253,249,.92)}
+  #vid{display:none}
+  body.video #vid{display:block;position:absolute;inset:0;z-index:950;pointer-events:none;font-family:"Inter",system-ui,sans-serif;color:#101618}
+  #vid .box{position:absolute;background:#fffdf9;border:2px solid #101618;border-radius:14px;box-shadow:0 5px 0 #101618}
+  #vid .tit{left:22px;top:20px;padding:10px 16px 12px;max-width:300px}
+  #vid .tit .k{font:600 12px/1.2 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f655a}
+  #vid .tit .t{font:800 22px/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin-top:3px}
+  #vid .tit .a{font:800 76px/1 "Bricolage Grotesque",system-ui,sans-serif;margin-top:6px;letter-spacing:-.02em}
+  #vid .vleg{right:22px;top:20px;padding:12px 16px;font-size:15px;line-height:1.9;min-width:230px}
+  #vid .vleg b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6f655a;margin-bottom:2px}
+  #vid .vleg .r{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  #vid .vleg .r span:first-child{display:flex;align-items:center;gap:9px}
+  #vid .vleg .n{font:800 18px "Bricolage Grotesque",sans-serif;min-width:28px;text-align:right}
+  #vid .dot{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #101618;display:inline-block}
+  #vid .dot.inc{background:none!important;border:2px dashed #101618;box-shadow:none}
+  #vid .bar{left:22px;right:22px;bottom:34px;padding:10px 16px}
+  #vid .bar .st{display:flex;height:18px;border-radius:9px;overflow:hidden;border:1.5px solid #101618;background:#eee}
+  #vid .bar .st i{display:block;height:100%;transition:width .2s}
+  #vid .bar .nota{font-size:12.5px;color:#3b4148;margin-top:7px}
 </style>
 <!-- funzioni comuni del sito: codice partecipante e registro delle azioni (solo per chi partecipa a un incontro) -->
 <script src="../config.js"></script>
@@ -168,6 +192,11 @@
     <p class="note">Mappa © OpenStreetMap contributors. Coordinate da OSM Nominatim (ODbL). Dati e codice: <a href="https://github.com/storia-torino/storia-torino">repository del progetto</a>. Le foto sono collegate da Wikimedia Commons con autore e licenza aperta (CC BY, CC BY-SA, pubblico dominio); le altre entrano solo con la liberatoria (strato G).</p>
   </aside>
   <div class="mapbox"><div id="map"></div>
+    <div id="vid" aria-hidden="true">
+      <div class="box tit"><div class="k">Stor-IA di Torino</div><div class="t">Le fabbriche e la città che cambia</div><div class="a" id="v-anno"></div></div>
+      <div class="box vleg" id="v-leg"></div>
+      <div class="box bar"><div class="st" id="v-st"></div><div class="nota">Ogni punto è un luogo della mappa del progetto. Fasi ricostruite dalle fonti delle schede: i punti con il bordo tratteggiato hanno anni indicativi.</div></div>
+    </div>
     <section id="tappa" hidden aria-live="polite" aria-label="Percorso guidato"></section>
     <section id="tempo" aria-label="Linea del tempo">
       <button class="apri" type="button" id="t-apri">🕰 Linea del tempo <small>· guarda come cambiano i luoghi, anno per anno</small></button>
@@ -596,6 +625,37 @@ document.getElementById("nluoghi").textContent = LUOGHI.features.length;
   if (pc) apriPercorso(pc, tp > 0 ? tp - 1 : -1);
   const h = location.hash.slice(1), x = markers.find(k => k.p.id === h);
   if (x) { map.setView(x.m.getLatLng(), 15); x.m.openPopup(); }
+}
+
+/* ---------- Modalità video (?video=1) ----------
+   Mostra solo la mappa con l'anno, la legenda con i conteggi e una barra degli stati.
+   luoghi/build/video.py la apre, chiama videoAnno(anno) per ogni anno e registra i fotogrammi. */
+if (new URLSearchParams(location.search).has("video")) {
+  document.body.classList.add("video");
+  map.closePopup(); map.off("click");
+  markers.forEach(({m}) => { m.unbindPopup && m.unbindPopup(); m.off("click"); });
+  const torino = markers.filter(({p}) => p.id !== "L29").map(({m}) => m.getLatLng());
+  map.invalidateSize();
+  map.options.zoomSnap = 0.25;
+  map.fitBounds(L.latLngBounds(torino), {paddingTopLeft:[200, 30], paddingBottomRight:[200, 110], maxZoom:14});
+  const ORD = ["attivo", "dismesso", "trasformazione", "riconvertito", "quartiere", "archivio"];
+  const usati = ORD.filter(s => Object.values(TEMPO.fasi).some(ff => ff.some(f => f.stato === s)));
+  window.videoAnno = function(anno){
+    tAcceso = true; tAnno = anno; render();
+    markers.forEach(({m, p}) => { const s = stile(p); m.setRadius(Math.round(s.radius * 1.25)); });
+    const conta = {}; usati.forEach(s => conta[s] = 0); let nessuno = 0;
+    markers.forEach(({p}) => { const f = fase(p.id, anno); if (f && f.stato in conta) conta[f.stato]++; else nessuno++; });
+    document.getElementById("v-anno").textContent = anno;
+    document.getElementById("v-leg").innerHTML = "<b>Nel " + anno + "</b>" +
+      usati.map(s => `<div class="r"><span><span class="dot" style="background:${STATI[s][1]}"></span>${STATI[s][0]}</span><span class="n">${conta[s]}</span></div>`).join("") +
+      `<div class="r"><span><span class="dot" style="background:${NESSUNO}"></span>non ancora / nessuna fase</span><span class="n">${nessuno}</span></div>` +
+      `<div class="r"><span><span class="dot inc"></span>anni indicativi</span><span></span></div>` +
+      `<div class="r"><span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #101618"></span>evento di quell'anno</span><span></span></div>`;
+    const tot = markers.length;
+    document.getElementById("v-st").innerHTML = usati.map(s => `<i style="width:${100 * conta[s] / tot}%;background:${STATI[s][1]}"></i>`).join("") +
+      `<i style="width:${100 * nessuno / tot}%;background:${NESSUNO}"></i>`;
+  };
+  window.videoAnno(T_MIN);
 }
 // chi partecipa a un incontro: istruzioni e ritorno al percorso
 if (ST.codice && ST.codice()) {
