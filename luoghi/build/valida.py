@@ -158,6 +158,8 @@ for pc in PERC["percorsi"]:
             errori.append(f"{dove}, {cosa}: foto {t['foto']} non esiste per {t['luogo']} (ne ha {len(IMM[t['luogo']])})")
         if not t.get("guarda") or not t.get("domanda"):
             errori.append(f"{dove}, {cosa}: mancano «guarda» o «domanda»")
+        if not t.get("copertina") and not t.get("perche"):
+            errori.append(f"{dove}, {cosa}: manca «perche» (perché la tappa è in questo percorso)")
         if t.get("anno") is not None and not (1700 <= int(t["anno"]) <= 2100):
             errori.append(f"{dove}, {cosa}: anno strano")
 

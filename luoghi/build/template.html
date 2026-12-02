@@ -97,6 +97,7 @@
   #tappa img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#ddd}
   #tappa figcaption{font-size:11px;color:var(--muted);margin-top:3px}
   #tappa .dom{background:#fff6d6;border-radius:8px;padding:6px 9px;margin:8px 0}
+  #tappa .perche{background:#f3efe6;border-left:3px solid #101618;padding:6px 9px;border-radius:0 6px 6px 0}
   #tappa .az{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   #tappa .az button{border:2px solid #101618;background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font:600 13px inherit;font-family:inherit}
   #tappa .az button.av{background:#ffd84d}
@@ -521,6 +522,7 @@ function mostraTappa(){
     const t = perc.tappe[pIdx], p = luogo(t.luogo), im = t.foto !== null && t.foto !== undefined ? p.immagini[t.foto] : null;
     c.innerHTML = testa + `<div class="pass">Tappa ${pIdx + 1} di ${n}</div><h3>${esc(p.nome)}</h3>
       ${im ? `<figure><img src="${esc(im.url)}" alt="${esc(im.didascalia)}" loading="lazy"><figcaption>${esc(im.didascalia)} · ${esc(im.autore)} · ${esc(im.licenza)}</figcaption></figure>` : ""}
+      ${t.perche ? `<p class="perche"><b>Perché qui.</b> ${esc(t.perche)}</p>` : ""}
       <p><b>Da guardare.</b> ${esc(t.guarda)}</p>
       <p class="dom"><b>Una domanda da portarti dietro.</b> ${esc(t.domanda)}</p>
       <div class="az"><button type="button" data-az="indietro">← ${pIdx ? "Indietro" : "Inizio"}</button>

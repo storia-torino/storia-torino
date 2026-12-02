@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Percorsi — Stor-IA di Torino</title>
-<meta name="description" content="Cinque percorsi guidati nella Torino della fabbrica e del dopo-fabbrica: per ogni tappa una foto, cosa guardare e una domanda.">
+<meta name="description" content="Sei percorsi guidati nella Torino della fabbrica e del dopo-fabbrica: per ogni tappa perché è lì, una foto, cosa guardare e una domanda.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="stile.css">
 <script src="config.js"></script>
@@ -40,6 +40,7 @@
   .tappa-b .etichetta{margin:0}
   .tappa-b h3{font-size:24px;margin:4px 0 10px}
   .tappa-b .dom{background:#fff6d6;border:var(--tratto);border-radius:12px;padding:10px 14px;margin:12px 0}
+  .tappa-b .perche{background:#f3efe6;border-left:4px solid var(--notte,#101618);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0}
   @media (max-width:760px){.pc-indice,.tappa-b{grid-template-columns:1fr}.tappa-b:nth-child(even) figure{order:0}.voci{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -48,8 +49,8 @@
 <section style="padding-top:48px">
   <div class="wrap">
     <p class="etichetta">Percorsi guidati</p>
-    <h1 style="font-size:clamp(34px,5vw,56px)">Cinque passeggiate nella città della fabbrica</h1>
-    <p style="font-size:18px;margin-top:14px;max-width:780px">Non sai da dove partire sulla mappa? Scegli un percorso: è una sequenza di luoghi vicini o legati da una storia. Per ogni tappa trovi una foto, che cosa guardare e una domanda da portarti dietro. Puoi leggerlo qui o seguirlo sulla mappa, tappa per tappa.</p>
+    <h1 style="font-size:clamp(34px,5vw,56px)">Sei passeggiate nella città della fabbrica</h1>
+    <p style="font-size:18px;margin-top:14px;max-width:780px">Non sai da dove partire sulla mappa? Scegli un percorso: ognuno segue una storia e comprende solo i luoghi che la raccontano. Per ogni tappa trovi perché è lì, una foto, che cosa guardare e una domanda da portarti dietro. Puoi leggerlo qui o seguirlo sulla mappa, tappa per tappa.</p>
 
     <div class="pc-indice">
       <div class="voci" id="voci"><p>Carico i percorsi…</p></div>
@@ -82,7 +83,7 @@
     var k = Math.cos(45.06 * Math.PI / 180), W = 600, M = 34;
     var sx = (W - 2 * M) / ((x1 - x0) * k), H = Math.round((y1 - y0) * sx + 2 * M);
     function xy(p) { return [M + (p[0] - x0) * k * sx, M + (y1 - p[1]) * sx]; }
-    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Schema dei cinque percorsi sulla città">';
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Schema dei percorsi sulla città">';
     P.forEach(function (pc, n) {
       var c = COLORI[n % COLORI.length], q = pc.tappe.map(function (t) { return xy(L[t.luogo].xy); });
       svg += '<a href="#' + esc(pc.id) + '"><polyline points="' + q.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
@@ -121,6 +122,7 @@
             (im ? '<figure><img loading="lazy" src="' + esc(im.url) + '" alt="' + esc(im.didascalia) + '"><figcaption>' + credito(im) + "</figcaption></figure>"
                 : '<figure><div class="senza"><div><b>' + (i + 1) + "</b>" + esc(p.nome) + "</div></div></figure>") +
             '<div><p class="etichetta">Tappa ' + (i + 1) + " di " + pc.tappe.length + "</p><h3>" + esc(p.nome) + "</h3>" +
+            (t.perche ? '<p class="perche"><b>Perché qui.</b> ' + esc(t.perche) + "</p>" : "") +
             "<p><b>Da guardare.</b> " + esc(t.guarda) + "</p>" +
             '<p class="dom"><b>Una domanda da portarti dietro.</b> ' + esc(t.domanda) + "</p>" +
             '<a href="' + mappa + "&tappa=" + (i + 1) + '" data-apri="' + esc(pc.id) + '" data-tappa="' + (i + 1) + '">Apri la tappa sulla mappa →</a></div></div>';
