@@ -7,8 +7,8 @@ L03,attivo,1885,1992,,NL04 NL05,"Costruite tra il 1885 e il 1895, chiudono nel 1
 L03,dismesso,1992,2013,,NL04,Il piano regolatore del 1995 ne prevede la demolizione.
 L03,trasformazione,2013,2017,,S18,Nel 2013 la Fondazione CRT le acquista.
 L03,riconvertito,2017,,,NL06 S18,Riaprono il 30 settembre 2017 come centro di cultura e innovazione.
-L06,attivo,1915,1990,date,NL72 NL69 NL68,"Le Ferriere passano alla Fiat durante la Prima guerra mondiale; la chiusura è collocata negli anni Ottanta (NL69) o Novanta (NL68): anni indicativi."
-L06,dismesso,1990,2005,inizio,NL69 NL68,Anno d'inizio indicativo.
+L06,attivo,1915,1992,inizio,NL72 NM109 NM110,"Le Ferriere passano alla Fiat durante la Prima guerra mondiale (anno indicativo); gli stabilimenti Ingest e Vitali chiudono nel 1992."
+L06,dismesso,1992,2005,,NM109 NM110 NM111,Dalla chiusura (1992) all'avvio di demolizioni e restauri per il parco (2005).
 L06,trasformazione,2005,2011,,XD2,Intorno al parco sorgono torri residenziali (2005-2008).
 L06,riconvertito,2011,,,XD2,"Primavera 2011: aprono Ingest, Vitali e Valdocco; nel 2012 il lotto Mortara."
 L08,archivio,2016,,,NM33 NM35,Fondazione Polo del '900 costituita e aperta nel 2016.
