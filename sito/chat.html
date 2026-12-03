@@ -39,6 +39,11 @@
   .profilo.scura-p .etichetta,.profilo.scura-p .date{color:#AEB8B5}
   .profilo.scura-p .blocco{background:#1d2629;border-color:#3b4649;color:#fff}
   .profilo.scura-p .blocco h3{color:var(--giallo)}
+  .profilo.scura-p .temi span{background:transparent;color:#fff;border-color:#6b7779}
+  .profilo.scura-p .fumetto{background:var(--giallo);color:var(--notte)}
+  .profilo.scura-p .fumetto:after{border-top-color:var(--giallo)}
+  .profilo.scura-p .fumetto small{color:var(--notte);opacity:.75}
+  .profilo.scura-p details summary,.profilo.scura-p details a{color:#fff}
   @media (max-width:760px){.profilo{grid-template-columns:1fr}.profilo .ritratto{aspect-ratio:16/9;font-size:80px}.profilo.scura-p{padding:20px}}
 </style>
 </head>
@@ -48,7 +53,7 @@
   <div class="wrap">
     <p class="etichetta" id="etichetta">Personaggi compositi · generati con IA</p>
     <h1 style="font-size:clamp(34px,5vw,56px)">Quattro voci, la stessa storia</h1>
-    <p style="font-size:18px;max-width:780px;margin-top:14px">Riccardo, Giovanni e Fatima guardano la Torino della fabbrica da tre punti diversi; la Guida li tiene insieme. Nessuno è una persona realmente esistita: ogni personaggio riunisce esperienze documentate da archivi, studi e testimonianze. Gli aneddoti personali sono inventati, i fatti no: date, numeri e luoghi vengono dalle fonti, che compaiono sotto ogni risposta.</p>
+    <p style="font-size:18px;max-width:780px;margin-top:14px">Riccardo, Giovanni e Fatima guardano la Torino della fabbrica da tre punti diversi; la Guida, che non ha vissuto quegli anni, li inquadra con date, luoghi e fonti. Nessuno è una persona realmente esistita: ogni personaggio riunisce esperienze documentate da archivi, studi e testimonianze. Gli aneddoti personali sono inventati, i fatti no: date, numeri e luoghi vengono dalle fonti, che compaiono sotto ogni risposta.</p>
     <div id="stato" style="margin:22px 0 0"></div>
     <nav class="indice-p" id="indice" aria-label="I personaggi"></nav>
 
@@ -60,6 +65,7 @@
         <li>Giovanni e Riccardo vedono il 14 ottobre 1980 da lati opposti: ognuno rimanda all'altro per l'altra prospettiva.</li>
         <li>La nipote di Riccardo e Fatima sono state compagne di corso: i due possono citarsi e collegare la migrazione dal Sud degli anni Sessanta a quella di oggi.</li>
         <li>Ognuno parla di ciò che ha vissuto: per il resto passa la parola agli altri («questo te lo racconta meglio Fatima»).</li>
+        <li>La Guida non ha vissuto nulla di tutto questo: riporta fatti, date e luoghi con distacco e, per il vissuto, rimanda ai tre personaggi.</li>
       </ul>
     </div>
 
@@ -123,16 +129,17 @@
       limite: "Racconta la sua storia, non parla a nome di un gruppo.",
       fonti: ["B12", "F01", "F04", "F05", "C05", "C08"] },
     { id: "guida", nome: "La Guida", iniziale: "?", colore: "var(--giallo)", tessere: "giallo", scura: true,
-      motto: "Chi ti accoglie e ti orienta",
-      intro: "Non è un personaggio e non racconta aneddoti. Spiega che parlerai con personaggi generati dall'IA basati su fonti, e tiene insieme le tre voci.",
-      chi: "Agli incontri è sul grande schermo, in sala: raccoglie le domande di tutta la sala e risponde dal vivo, con le fonti, nel momento «tutti insieme».",
-      date: [],
-      voce: "Neutra e chiara. Quando le fonti non sono d'accordo espone le alternative e dice da dove viene ciascuna.",
-      temi: ["la mappa dei luoghi", "la linea del tempo", "le cifre contese", "chi finanzia e chi scrive le fonti"],
-      domanda: "Da dove vuoi partire?",
-      parola: "Indirizza ogni domanda al personaggio più adatto.",
-      limite: "Usa solo le schede di sintesi, la mappa e la linea del tempo della knowledge base.",
-      fonti: [] }
+      motto: "I fatti, le date, i luoghi",
+      intro: "Non è un personaggio e non ha vissuto queste vicende: non ha ricordi, non ha un passato, non prende posizione. Guarda la Torino industriale con distacco storico e riporta ciò che le fonti documentano: quando è successo, dove, con quali numeri.",
+      chi: "La voce che inquadra. Agli incontri è sul grande schermo nel momento «tutti insieme»: raccoglie le domande della sala e risponde con date, luoghi della mappa e fonti. Spiega anche come sono costruiti i personaggi: cosa viene dalle fonti e cosa è inventato.",
+      etDate: "Le tappe a cui si riferisce",
+      date: [["1885–1895", "Si costruiscono le Officine Grandi Riparazioni"], ["1923", "Inaugurazione del Lingotto"], ["1939", "Inaugurazione di Mirafiori"], ["1980", "I 35 giorni alla Fiat e la marcia dei quadri"], ["1982", "Chiude il Lingotto"], ["2006", "Olimpiadi invernali"], ["2017", "Le OGR riaprono come centro di cultura"], ["2024", "Mirafiori produce 25.920 vetture"]],
+      voce: "Neutra, precisa, in terza persona. Niente aneddoti né opinioni. Distingue ciò che è documentato da ciò che è stimato; quando le fonti non concordano riporta tutti i valori e dice da dove viene ciascuno.",
+      temi: ["la cronologia dal 1880 a oggi", "i luoghi della mappa, ieri e oggi", "le cifre contese", "il contesto: economia, politica, città", "chi ha scritto le fonti e perché"],
+      domanda: "Vuoi partire da un luogo o da una data?",
+      parola: "Il vissuto lo lascia ai personaggi: a Riccardo la fabbrica vista dalla linea, a Giovanni le scelte dell'impresa, a Fatima i quartieri di oggi.",
+      limite: "Non fa la parte di un testimone e non dice chi aveva ragione. Usa solo la knowledge base (schede, mappa, linea del tempo): se un dato non è verificato o una fonte manca, lo dice.",
+      fonti: ["B08", "B09", "A09", "A10", "A11"] }
   ];
 
   var FONTI = {"A04": ["Giuseppe Berta, Mirafiori. La fabbrica delle fabbriche", "https://openlibrary.org/books/OL18948399M/Mirafiori."], "A05": ["Goffredo Fofi, L'immigrazione meridionale a Torino", "https://www.internazionale.it/notizie/giuseppe-rizzo/2025/07/11/goffredo-fofi-disobbediente"], "B03": ["mirafiori-accordielotte.org, Mirafiori: accordi e lotte (storia per decenni, accordi, testimonianze, libri integrali)", "https://www.mirafiori-accordielotte.org/"], "C01": ["AAMOD, Archivio Audiovisivo del Movimento Operaio e Democratico", ""], "C04": ["Ettore Scola, Trevico-Torino. Viaggio nel Fiat-Nam", ""], "B01": ["Fondazione della Comunità di Mirafiori, Mirafiori dopo il Mito: catalogo, living lab, video", "https://mirafioridopoilmito.it/catalogo-livinglab-persone-e-lavoro/"], "B09": ["Torino Internazionale / Torino Strategica, Piani strategici di Torino 2000, 2006 e Torino Metropoli 2025", "https://www.torinostrategica.it/wp-content/uploads/2014/09/140903_Report-Torino-2025_-Definitivo.pdf"], "B08": ["Centro Einaudi, Rapporto Giorgio Rota su Torino (serie 1999-2026)", "https://www.rapporto-rota.it/"], "B05": ["Associazione Archivio Storico Olivetti, Archivi Digitali Olivetti e archivio storico", "https://www.archiviostoricolivetti.it/en/historical-archive/"], "C03": ["Archivio Storico Olivetti, Archivio Nazionale Cinema Impresa, La mia Olivetti (archivio di fonti orali)", "https://www.archiviostoricolivetti.it/wp-content/uploads/2022/03/La-mia-Olivetti_presentazione-1.pdf"], "A07": ["Alberto Vanolo, The image of the creative city: some reflections on urban branding in Turin (Cities 25(6))", "https://iris.unito.it/handle/2318/45161"], "A11": ["Guido Montanari, Riusare le aree industriali. Il caso di Torino tra memoria e speculazione", "https://iris.polito.it/bitstream/11583/2535512/1/Riutilizziamo%20Testo%20Montanari.docx"], "A09": ["Giuseppe Berta, Metamorfosi. L'industria italiana fra declino e trasformazione", ""], "A10": ["Luciano Gallino, La scomparsa dell'Italia industriale", ""], "B04": ["Centro Storico Fiat (MAUTO), Archivio del Centro Storico Fiat e inventari online", "https://centrostoricofiat.com/en/archive/"], "B12": ["Città di Torino, ACER, Parco Dora - Spina 3: scheda di progetto (ACER 2005)", "https://atlas.landscapefor.eu/content/uploads/media/3/2016-01-13-2015-09-14-spina-3-acer.pdf"], "F01": ["Omnia Torino, Vivere Torino. Giovani torinesi", ""], "F04": ["Pietro Cingolani, Transmediterranei. Le collettività di origine nordafricana in Piemonte", "https://cris.unibo.it/handle/11585/830379"], "F05": ["Stefano Molina, L'integrazione delle seconde generazioni e il ruolo dell'italiano per lo studio", "https://riviste.unimi.it/index.php/promoitals/article/download/2268/2498/8561"], "C05": ["Vita.it, Tra i giovani disoccupati di Mirafiori", "https://www.vita.it/it/story/2019/05/13/tra-i-giovani-disoccupati-di-mirafiori/286/"], "C08": ["Stefano Di Polito, PIL - Perché Immigrazione è Lavoro", "https://www.torinofilmfest.org/en/film-card/19732"]};
@@ -171,9 +178,9 @@
            : (puoParlare && !C.appChat ? '<span class="btn chiaro" aria-disabled="true">Conversazione in arrivo</span>' : ""));
       return '<article class="profilo' + (p.scura ? " scura-p" : "") + '" id="' + p.id + '">' +
         '<div class="lato"><div class="ritratto" style="background-image:url(img/grafiche/tessere-' + p.tessere + ".svg)" + (p.scura ? ";color:var(--notte)" : "") + '">' + (p.iniziale || p.nome[0]) + "</div>" +
-          (p.date.length ? '<p class="etichetta">La sua storia, in breve</p><ul class="date">' + p.date.map(function (d) { return "<li><b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span></li>"; }).join("") + "</ul>" : "") +
+          (p.date.length ? '<p class="etichetta">' + esc(p.etDate || "La sua storia, in breve") + '</p><ul class="date">' + p.date.map(function (d) { return "<li><b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span></li>"; }).join("") + "</ul>" : "") +
         "</div>" +
-        "<div><p class=\"etichetta\" style=\"margin:0 0 4px\">" + (p.scura ? "Agente neutro" : "Personaggio composito · generato con IA") + "</p>" +
+        "<div><p class=\"etichetta\" style=\"margin:0 0 4px\">" + (p.scura ? "Agente neutro · prospettiva storica" : "Personaggio composito · generato con IA") + "</p>" +
           "<h2>" + esc(p.nome) + '</h2><p class="motto" style="color:' + (p.scura ? "var(--giallo)" : p.colore) + '">' + esc(p.motto) + "</p>" +
           '<p class="intro">' + esc(p.intro) + "</p>" +
           '<div class="blocchi">' +
