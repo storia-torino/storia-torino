@@ -2,9 +2,10 @@
 
 Uso: python report/build_report.py [percorso di uscita]
 Il testo si scrive nel Google Doc «08.1 Stor-IA – Rapporto di ricerca (testo del sito)»
-(cartella Drive 08.1_Report finale). Ogni mezz'ora GitHub lo legge tramite il servizio del sito,
-lo converte con report/da_drive.py in rapporto.md e ripubblica la pagina: non modificare
-rapporto.md a mano, verrebbe sovrascritto. Questo script aggiunge testata, indice laterale e stile del sito.
+(cartella Drive 08.1_Report finale). Va sul sito solo dopo il check del gruppo: si avvia a mano
+il workflow «Controlla i dati e pubblica il sito» con la casella «Prendi il testo del rapporto dal
+Google Doc». GitHub lo legge tramite il servizio del sito, lo converte con report/da_drive.py in
+rapporto.md e ripubblica la pagina: non modificare rapporto.md a mano, verrebbe sovrascritto. Questo script aggiunge testata, indice laterale e stile del sito.
 """
 import html
 import re
