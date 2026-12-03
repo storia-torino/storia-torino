@@ -33,10 +33,10 @@ window.STORIA = {
      preso dal "link precompilato" del modulo. Serve a inserire il codice
      in automatico. Se lo lasci null, il partecipante lo scrive a mano. */
   questionari: {
-    iniziale:   { url: "https://docs.google.com/forms/d/e/1FAIpQLSdpFD7Lb6u8N1epPAi2Fit46b_KBe8kFwX61D0TudUFTnWMTw/viewform", campoCodice: "entry.999905926" },   // 1. «Da dove parti»
-    preferenze: { url: "https://docs.google.com/forms/d/e/1FAIpQLSc8fnE-ruGLTP0JtM-xcfudn9DhpvZYd2mWZbYT3jShgVimLQ/viewform", campoCodice: "entry.2007699529" },   // 2. «Come vivi la cultura»
-    intermedio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSf1S1_r6b7QO77tinrMbgVyXZOV7KKcZQJzyF9eGNGl__AuiQ/viewform", campoCodice: "entry.749692137" },   // 3. «Com'è andata» (A e B nello stesso modulo)
-    finale:     { url: "https://docs.google.com/forms/d/e/1FAIpQLScsutob7SeV9Ak5CRVYjpRCd0q9PWTFKYLSvmZ44oSlhES7Mg/viewform", campoCodice: "entry.437852019" }    // 4. «La tua voce»
+    iniziale:   { url: "https://docs.google.com/forms/d/e/1FAIpQLScP2D5mNdOnmLu1AcMkSWVoc2wSWGfrdD-Qi5SppdjXD-EqZg/viewform", campoCodice: "entry.999905926" },   // 1. «Da dove parti»
+    preferenze: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUgIIHT9Vqk7NKT6pOednSQj3egIjwKNlMlx7PsslZXtdB3A/viewform", campoCodice: "entry.2007699529" },   // 2. «Come vivi la cultura»
+    intermedio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSfNHl-rFVGEchRYir2MivftsoZ900svYG_BFblQmK2doiXF4Q/viewform", campoCodice: "entry.749692137" },   // 3. «Com'è andata» (mappa e personaggi nello stesso modulo)
+    finale:     { url: "https://docs.google.com/forms/d/e/1FAIpQLSe8RYyeCts9co5WK8BU1yIdqkWlsw3BFuOiXaeJZFVxEt1XlA/viewform", campoCodice: "entry.437852019" }    // 4. «La tua voce»
   },
 
   /* ---- Servizio UniTo (Apps Script) ----
