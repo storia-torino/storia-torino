@@ -1,0 +1,24 @@
+{
+  "_nota": "Numeri della sezione «Il progetto in numeri» in cima a report.html. Non stanno nel Google Doc: si cambiano qui. Gli altri numeri (luoghi, fonti, date, video, foto, documenti della KB) li conta report/build_report.py dai file del repository a ogni pubblicazione.",
+  "aggiornato": "3/12/2026",
+  "partecipanti": {
+    "valore": "140+",
+    "testo": "partecipanti under 35 coinvolti",
+    "fonte": "dato del gruppo di progetto"
+  },
+  "ore_ai": {
+    "valore": "23+",
+    "testo": "ore di lavoro dell'IA sul sito e sui dati",
+    "fonte": "stima minima dalle sessioni registrate nei commit con Claude (2/11–3/12/2026); esclusa la ricerca in chat"
+  },
+  "parole_fonti": {
+    "valore": "1,4 mln",
+    "testo": "parole di fonti nella knowledge base",
+    "fonte": "conteggio sul testo dei documenti T001–T123 del Drive, 3/12/2026"
+  },
+  "mb_drive": {
+    "valore": "130 MB",
+    "testo": "di documenti e foto nell'archivio riservato",
+    "fonte": "331 file nella cartella Drive «02_Knowledge base» al 3/12/2026; i Google Doc non sono misurati"
+  }
+}

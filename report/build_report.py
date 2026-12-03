@@ -46,6 +46,33 @@ if meta.get("modificato"):  # aggiunto da da_drive.py: data dell'ultima modifica
         modificato = f'\n    <p class="piccolo">Ultima modifica del testo: {d:%d/%m/%Y, %H:%M}</p>'
     except ValueError:
         pass
+# «Il progetto in numeri»: numeri a mano da numeri_progetto.json, gli altri contati dai file del repository
+import csv, json
+RADICE = QUI.parent
+NP = json.loads((QUI / "numeri_progetto.json").read_text(encoding="utf-8"))
+def _righe(p):
+    with open(p, encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f)]
+_cat = RADICE / "kb" / "catalogo"
+_ids = {(r.get("ID") or "").strip() for f in [_cat / "catalogo_fonti.csv", *sorted(_cat.glob("nuove_fonti_*.csv"))] for r in _righe(f)} - {""}
+_luoghi = json.loads((RADICE / "luoghi" / "luoghi.geojson").read_text(encoding="utf-8"))["features"]
+_date = _righe(RADICE / "kb" / "testi" / "linea_del_tempo_1899-2027.csv")
+_docs = _righe(_cat / "indice_documenti_kb.csv")
+def _it(n): return f"{n:,}".replace(",", ".")
+numeri = [
+    (NP["partecipanti"]["valore"], NP["partecipanti"]["testo"], NP["partecipanti"]["fonte"]),
+    (NP["ore_ai"]["valore"], NP["ore_ai"]["testo"], NP["ore_ai"]["fonte"]),
+    (_it(len(_docs)), "documenti nella knowledge base, etichettati per personaggio", "indice dei documenti (kb/catalogo), si aggiorna da solo"),
+    (NP["parole_fonti"]["valore"], NP["parole_fonti"]["testo"], NP["parole_fonti"]["fonte"]),
+    (_it(len(_ids)), "fonti nel catalogo", "cataloghi in kb/catalogo, si aggiorna da solo"),
+    (_it(len(_luoghi)), "luoghi sulla mappa", "dati della mappa, si aggiorna da solo"),
+    (_it(len(_date)), "date sulla linea del tempo, dal 1899 al 2027", "linea del tempo (kb/testi), si aggiorna da sola"),
+    (_it(sum(len(f["properties"].get("immagini", [])) for f in _luoghi)), "foto «com'era / com'è» con autore e licenza", "dati della mappa, si aggiorna da solo"),
+    (_it(sum(len(f["properties"].get("video", [])) for f in _luoghi)), "video d'archivio collegati ai luoghi", "dati della mappa, si aggiorna da solo"),
+    (NP["mb_drive"]["valore"], NP["mb_drive"]["testo"], NP["mb_drive"]["fonte"]),
+]
+blocco_numeri = "".join(f'<div class="scheda numero"><b>{e(v)}</b>{e(t)}<span class="nota-num">{e(fo)}</span></div>' for v, t, fo in numeri)
+
 pagina = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -66,6 +93,13 @@ pagina = f"""<!DOCTYPE html>
     <h1 style="font-size:clamp(34px,5vw,56px);max-width:900px">{e(meta.get("titolo", ""))}</h1>
     <p class="lead">{e(meta.get("sottotitolo", ""))}</p>
     <p class="stato-report">{e(meta.get("stato", ""))}</p>{modificato}
+  </div>
+</section>
+<section class="in-numeri" aria-labelledby="titolo-numeri">
+  <div class="wrap">
+    <h2 id="titolo-numeri">Il progetto in numeri</h2>
+    <div class="griglia-numeri">{blocco_numeri}</div>
+    <p class="piccolo">Aggiornati al {e(NP["aggiornato"])}; i numeri della mappa e del catalogo si aggiornano da soli a ogni pubblicazione. Sotto ogni numero c'è da dove viene.</p>
   </div>
 </section>
 <section style="padding-top:40px">

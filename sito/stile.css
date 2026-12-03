@@ -230,3 +230,11 @@ footer.piede ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wr
 
 /* prova del percorso (partecipa.html) */
 .prova-box{margin-top:22px;padding:16px 18px;border:2px dashed #101618;border-radius:12px;background:#fff6d6}
+/* report: «Il progetto in numeri» */
+.in-numeri{padding:40px 0 8px}
+.in-numeri h2{margin:0 0 18px}
+.griglia-numeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:12px}
+.griglia-numeri .numero{padding:18px}
+.griglia-numeri .numero b{font-size:44px;margin-bottom:6px}
+.griglia-numeri .nota-num{display:block;overflow-wrap:anywhere;margin-top:8px;font-size:12px;line-height:1.35;color:#6B7477}
+@media (max-width:560px){.griglia-numeri{grid-template-columns:1fr 1fr;gap:10px}.griglia-numeri .numero{padding:14px}.griglia-numeri .numero b{font-size:30px}.griglia-numeri .nota-num{font-size:11px}}
