@@ -4,7 +4,7 @@ Sei strati: **A** quadro, **B** territorio, **C** testimonianze, **D** attivazio
 
 | File | Contenuto |
 |---|---|
-| `catalogo/indice_documenti_kb.csv` | **Indice dei documenti caricati nel Drive (3/12/2026)**: 123 voci T001–T123, con personaggi (Riccardo, Giovanni, Fatima, Guida), periodo, temi, luoghi della mappa, uso, sensibilità, licenza e «perché serve». Senza link Drive: quelli sono nel foglio riservato «02.0 Indice documenti KB per personaggio» |
+| `catalogo/indice_documenti_kb.csv` | **Indice dei documenti caricati nel Drive (3/12/2026)**: 128 voci T001–T128, con personaggi (Riccardo, Giovanni, Fatima, Guida), periodo, temi, luoghi della mappa, uso, sensibilità, licenza e «perché serve». Senza link Drive: quelli sono nel foglio riservato «02.0 Indice documenti KB per personaggio» |
 | `catalogo/catalogo_fonti.csv` | Catalogo principale: 73 voci A01–G11, priorità P1–P3, stato di verifica |
 | `catalogo/sitografia_fonti.csv` | Ricerca approfondita del 2/11/2026: siti S01–S20 e fonti R01–R30 |
 | `catalogo/nuove_fonti_2026-11-27.csv` | Ricerca approfondita del 27/11/2026: 88 nuove voci NA01–NG07, per strato A–G, con accesso, licenza, agenti e cartella del Drive |
@@ -27,11 +27,11 @@ Non sono nel repository: restano nella cartella riservata da cui il developer co
 
 ## Documenti nel Drive e personaggi (3/12/2026)
 
-Ogni documento della cartella riservata «02_Knowledge base» ha un codice **T001…T123** all'inizio del nome e i suoi metadati dentro il file:
+Ogni documento della cartella riservata «02_Knowledge base» ha un codice **T001…T128** all'inizio del nome e i suoi metadati dentro il file:
 
 - **PDF**: una pagina di copertina «scheda metadati» aggiunta davanti al documento originale (che resta invariato), più le proprietà del PDF;
 - **Google Doc** (tesi in testo estratto, catalogo e video di *Mirafiori dopo il Mito*): un'intestazione all'inizio del testo;
-- **T001–T007**: la descrizione del file in Drive.
+- **T001–T007, T126, T127**: la descrizione del file in Drive (T126 e T127 sono copie dei PDF originali, troppo grandi per aggiungere la copertina).
 
 I campi sono quelli di `schema/metadati.schema.json` (versione 2): personaggi, strato, tipo, registro, periodo, temi, luoghi, uso, sensibilità, attendibilità, licenza, fonte, perché serve. Gli agenti filtrano per personaggio con le colonne Riccardo / Giovanni / Fatima / Guida dell'indice.
 
