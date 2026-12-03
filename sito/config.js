@@ -34,7 +34,7 @@ window.STORIA = {
      in automatico. Se lo lasci null, il partecipante lo scrive a mano. */
   questionari: {
     iniziale:   { url: "https://docs.google.com/forms/d/e/1FAIpQLScP2D5mNdOnmLu1AcMkSWVoc2wSWGfrdD-Qi5SppdjXD-EqZg/viewform", campoCodice: "entry.999905926" },   // 1. «Da dove parti»
-    preferenze: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXmSxSQfKGEtWQm6RHpVqBEdho3zLJ6cCBu0BKJSQ7utMxkg/viewform", campoCodice: "entry.2007699529" },   // 2. «Come vivi la cultura»
+    preferenze: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUgIIHT9Vqk7NKT6pOednSQj3egIjwKNlMlx7PsslZXtdB3A/viewform", campoCodice: "entry.2007699529" },   // 2. «Come vivi la cultura»
     intermedio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSfNHl-rFVGEchRYir2MivftsoZ900svYG_BFblQmK2doiXF4Q/viewform", campoCodice: "entry.749692137" },   // 3. «Com'è andata» (mappa e personaggi nello stesso modulo)
     finale:     { url: "https://docs.google.com/forms/d/e/1FAIpQLSe8RYyeCts9co5WK8BU1yIdqkWlsw3BFuOiXaeJZFVxEt1XlA/viewform", campoCodice: "entry.437852019" }    // 4. «La tua voce»
   },
