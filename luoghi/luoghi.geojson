@@ -1372,6 +1372,32 @@
     ],
     "immagini": [
      {
+      "url": "https://storage.googleapis.com/archiui-corporate.appspot.com/lavazza-it/shorthistories/div-dallindustria-alla-nuvola-div/I2796_A_1032_1_300.png",
+      "pagina": "https://archiviostorico.lavazza.com/en/from-factory-to-nuvola",
+      "didascalia": "La centrale elettrica SAEAI vista da via Bologna, circa 1901",
+      "autore": "Siemens Historical Institute (via Archivio Storico Lavazza)",
+      "anno": "1901",
+      "licenza": "© Siemens Historical Institute / Archivio Storico Lavazza – citazione obbligatoria",
+      "fonte": "Archivio Storico Lavazza",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/archiui-corporate.appspot.com/lavazza-it/shorthistories/div-dallindustria-alla-nuvola-div/I2953_05.jpg",
+      "pagina": "https://archiviostorico.lavazza.com/en/from-factory-to-nuvola",
+      "didascalia": "Il complesso ex Enel nel quartiere Aurora prima dei lavori della Nuvola, 2011",
+      "autore": "Archivio Storico Lavazza",
+      "anno": "2011",
+      "licenza": "© Archivio Storico Lavazza – citazione obbligatoria",
+      "fonte": "Archivio Storico Lavazza",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/La_Centrale_Lavazza.jpg/500px-La_Centrale_Lavazza.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:La_Centrale_Lavazza.jpg",
       "didascalia": "La Centrale, ex centrale elettrica oggi spazio eventi della Nuvola Lavazza, 2019",
@@ -1548,7 +1574,47 @@
       "url": "https://decentramento.comune.torino.it/circoscrizione3/media/475/download"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://www.museotorino.it/images/c6/13/ef/04/c613ef04d3a944bdb1c1fbf17d29ea00-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/c613ef04d3a944bdb1c1fbf17d29ea00",
+      "didascalia": "Lo stabilimento FERGAT di via Millio dopo il bombardamento del 4 giugno 1944",
+      "autore": "Archivio Storico della Città di Torino (UPA 4614_9E06-54)",
+      "anno": "1944",
+      "licenza": "© Archivio Storico della Città di Torino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.museotorino.it/images/9e/1d/43/23/9e1d4323e42c46709133c4cca781655f-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/9e1d4323e42c46709133c4cca781655f",
+      "didascalia": "L'ex FERGAT in via Millio, oggi centro polifunzionale ed Ecomuseo EUT3",
+      "autore": "Paola Elena Boccalatte",
+      "anno": "2014",
+      "licenza": "© MuseoTorino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.polito.it/sites/default/files/2026-09/Ecomuseo%20Borgo%20San%20Paolo.jpg",
+      "pagina": "https://www.polito.it/node/20303",
+      "didascalia": "L'ingresso dell'Ecomuseo Urbano EUT3 nell'ex FERGAT, alla riapertura del 2026",
+      "autore": "Politecnico di Torino",
+      "anno": "2026",
+      "licenza": "© Politecnico di Torino – citazione obbligatoria",
+      "fonte": "Politecnico di Torino, Poliflash",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -2094,7 +2160,34 @@
       "url": "https://torinotechmap.it/notizie/il-politecnico-di-torino-trasforma-le-ex-fabbriche-di-cenisia-in-un-hub-universitario-aperto-alla-citta/"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://www.museotorino.it/images/ec/12/15/a0/ec1215a0f195433b9fdd497e64740764-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/ec1215a0f195433b9fdd497e64740764",
+      "didascalia": "I capannoni dell'ex Diatto in via Frejus, quando erano magazzini comunali",
+      "autore": "Politecnico di Torino, Dip. Casa-Città (Beni culturali ambientali nel Comune di Torino, 1984)",
+      "anno": "1984",
+      "licenza": "© Società degli Ingegneri e degli Architetti in Torino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.museotorino.it/images/18/41/88/ab/184188ab283948a58b34e63a7ba2e21d-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/184188ab283948a58b34e63a7ba2e21d",
+      "didascalia": "La palazzina d'angolo dell'ex Diatto tra via Frejus e via Cesana, durante i lavori del 2013",
+      "autore": "Paola Elena Boccalatte",
+      "anno": "2013",
+      "licenza": "© MuseoTorino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
