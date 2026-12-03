@@ -4,7 +4,7 @@ sottotitolo: La deindustrializzazione, il patrimonio e i giovani, tra archivi, c
 versione: 0.2
 data: 30 novembre 2026
 stato: In costruzione. Le parti 1–7 e 9–10 sono scritte; i risultati dell'esperimento (parte 8) saranno aggiunti dopo l'ultimo incontro del 9 dicembre 2026.
-modificato: 2026-12-02T16:20:08.228Z
+modificato: 2026-12-03T08:39:39.214Z
 ---
 
 ## Sintesi
@@ -216,7 +216,110 @@ I messaggi del progetto (la storia ha un indirizzo; le cifre si contano in modi 
 
 Nel protocollo di lavoro (versione del 2 novembre 2026\) i partecipanti di ogni incontro sono assegnati a caso, in parti uguali, a due gruppi: **A**, conversazione con i personaggi; **B**, contenuti curati dagli enti, con accesso ai personaggi in un secondo momento. Tutti parlano quindi con gli agenti, ma in tempi diversi. La versione degli agenti resta la stessa dal primo all'ultimo incontro. La versione definitiva del protocollo è quella preregistrata; le misure di soddisfazione, meraviglia e motori dell'esperienza sono state aggiunte come esplorative il 30 novembre 2026, prima della raccolta dei dati.
 
-### 7.2 Misure
+### 7.2 Storytelling del patrimonio: strumenti digitali tradizionali e agenti conversazionali a confronto
+
+Musei, archivi e siti del patrimonio culturale stanno affiancando agli strumenti tradizionali di esplorazione, come didascalie, pagine web curate, motori di ricerca e mappe, agenti conversazionali basati su modelli linguistici. Questi agenti possono essere chatbot che rispondono a domande libere oppure avatar che danno un volto e una voce al racconto. Alcuni studi hanno iniziato a confrontare le due modalità, sia nella ricerca di informazioni (Kaushik e Jones, 2023\) sia nel patrimonio culturale (Geninatti Cossatin e altri, 2025; Zhang e altri, 2025). Non si tratta di una rassegna sistematica, ma gli studi considerati sembrano andare in una direzione simile.
+
+Rispetto agli strumenti tradizionali, l'agente conversazionale tende a risultare più coinvolgente, più soddisfacente e meno faticoso (Kaushik e Jones, 2023; Zhang e altri, 2025). Suscita inoltre più fiducia e prolunga il tempo dedicato all'esplorazione, soprattutto quando accompagna l'utente suggerendo domande da porre (Geninatti Cossatin e altri, 2025). Una guida con un volto e una voce sembra aumentare ulteriormente il coinvolgimento, anche se gli strumenti tradizionali restano i più semplici da usare (Zhang e altri, 2025).
+
+Gli effetti sull'apprendimento sono meno chiari. Quando vengono misurati, riguardano aspetti specifici come la capacità critica (Kaushik e Jones, 2023), oppure non emergono differenze tra le modalità (Zhang e altri, 2025). Le reazioni negative a un agente, come l'inquietudine davanti a personaggi troppo realistici, sono trattate soprattutto come un aspetto da gestire nella progettazione, più che come un esito da misurare.
+
+Stor-IA si inserisce in questo filone e lo arricchisce. Mette a confronto un avatar e una mappa: uno strumento «nuovo», che fa esplorare la storia attraverso una conversazione, e uno più «tradizionale», che la fa esplorare attraverso i luoghi e la consultazione di immagini e documenti. Osserva entrambi gli strumenti sugli stessi tre esiti principali. Il primo è l'apprendimento con significato, cioè la capacità di ricordare ciò che si è scoperto e di usarlo per capire qualcosa di nuovo (Mayer, 2002). Il secondo è l'«effetto wow», cioè la meraviglia (Yaden e altri, 2019), già studiata anche in ambito museale (Price e altri, 2021). Il terzo è quello che abbiamo chiamato «effetto cringe»: il disagio che un modo di raccontare può suscitare quando appare forzato o poco adatto al tema (Feiler e Hutmacher, 2024), che può comprendere anche l'inquietudine nota come «uncanny valley».
+
+Accanto ai tre esiti, il questionario raccoglie alcune misure di contesto che aiutano a interpretarli: il coinvolgimento e la facilità d'uso, già studiati nella letteratura sugli agenti conversazionali; la credibilità attribuita alle informazioni; le intenzioni di approfondire dopo l'esperienza; e, con domande aperte, ciò che secondo i partecipanti ha contato. In questo modo Stor-IA considera non solo quanto uno strumento coinvolge, ma anche che cosa le persone portano con sé dall'esperienza e come la vivono emotivamente, nei suoi aspetti positivi e in quelli negativi. Le sezioni che seguono descrivono come misuriamo ciascun aspetto.
+
+Domanda di ricerca principale: che cosa producono due modi diversi di esplorare la storia industriale di Torino, una mappa e un avatar, in termini di apprendimento con significato, meraviglia e disagio?
+
+|  | Domanda | Misura | Domande del questionario |
+| :---- | :---- | :---- | :---- |
+| RQ1 | Chi usa l'avatar impara con più significato di chi usa la mappa? | Quiz di ritenzione prima e dopo, trasferimento, domanda aperta (Mayer 2002\) | Q1: 32–43; Q3: 2–14 |
+| RQ2 | L'avatar suscita più meraviglia della mappa, e in quali momenti? | 6 frasi dalla AWE-S (Yaden e altri 2019\) e il momento che ha colpito | Q3: 18–26 |
+| RQ3 | L'avatar suscita più disagio della mappa, e perché? | 4 frasi sul cringe (Feiler e Hutmacher 2024; Spiegel 2025; Stein e Ohler 2017\) e il momento di disagio | Q3: 27–32 |
+
+Misure di contesto, per interpretare gli esiti:
+
+* Che cosa ha contato: 4 domande aperte (Q3: 34–37)
+* Coinvolgimento: UES-SF, O'Brien e altri 2018 (Q3: 38–49)
+* Credibilità (Q3: 50–52)
+* Intenzioni dopo l'esperienza (Q3: 53–55)
+
+### 7.3 Come misuriamo l'apprendimento con significato
+
+Negli studi museali l'apprendimento non è inteso come trasmissione di nozioni, ma come costruzione di significato da parte del visitatore, che collega ciò che incontra a ciò che già sa e a ciò che vive (Hein, 1999). Falk e Dierking (2013) descrivono questo processo come l'intreccio di tre contesti: personale, sociale e fisico. In questa prospettiva parliamo di apprendimento con significato: non soltanto ricordare un fatto, ma saperlo usare per comprendere qualcosa di nuovo. Per misurarlo riprendiamo la distinzione di Mayer (2002) tra domande di ritenzione, che chiedono di ricordare ciò che si è visto, e domande di trasferimento, che chiedono di usarlo per rispondere a una domanda nuova. Entrambi i gruppi rispondono a un test di conoscenza in ingresso e a uno in uscita. I due test sono forme parallele: toccano gli stessi dodici contenuti con domande diverse. In ingresso tutte le domande sono di ritenzione; in uscita una domanda diventa di trasferimento e chiede di spiegare perché le fonti divergono. La comprensione è osservata attraverso una domanda aperta posta alla fine del test («Racconta con parole tue una cosa che hai capito oggi»), che chiede di rielaborare ciò che si è scoperto invece di ripeterlo.
+
+| Componente | Ingresso (Q1) | Uscita (Q3) | Formato |
+| :---- | :---- | :---- | :---- |
+| Ritenzione: origini | Anno di nascita della Fiat (q. 32\) | Periodo di nascita della Fiat (q. 2\) | Scelta multipla \+ «Non lo so» |
+| Ritenzione: luoghi della fabbrica | Pista sul tetto (q. 33); Mirafiori (q. 34\) | Lingotto, tetto (q. 3); Mirafiori (q. 4\) | Scelta multipla \+ «Non lo so» |
+| Ritenzione: autunno 1980 | I 35 giorni (q. 35); licenziamenti (q. 36); chi marcia (q. 37\) | Cancelli (q. 5); cassa integrazione (q. 6); partenza della marcia (q. 7\) | Scelta multipla \+ «Non lo so» |
+| Cifre della marcia | Quante persone parteciparono (q. 38, ritenzione) | Perché le fonti danno numeri diversi (q. 8, trasferimento) | Scelta multipla \+ «Non lo so» |
+| Ritenzione: trasformazioni | Lingotto (q. 39); OGR (q. 40); Parco Dora (q. 41); Campus Einaudi (q. 42\) | Lingotto (q. 9); OGR (q. 10); Parco Dora (q. 11); Campus Einaudi (q. 12\) | Scelta multipla \+ «Non lo so» |
+| Ritenzione: oggi | Referendum del 2011 (q. 43\) | Referendum del 2011 (q. 13\) | Scelta multipla \+ «Non lo so» |
+| Comprensione | — | «Racconta con parole tue una cosa che hai capito oggi» (q. 14\) | Aperta, codificata da 0 a 3 |
+
+**Come si analizza.** Il quanto: il punteggio di ritenzione in uscita si confronta tra mappa e avatar, usando quello in ingresso come covariata, cioè tenendo conto di quanto ciascuno sapeva già; il trasferimento (q. 8\) si confronta tra i due gruppi. Il che cosa: viene dalla domanda aperta, cioè dal livello raggiunto (0 nessun contenuto, 1 un fatto, 2 un fatto spiegato, 3 un collegamento) e dai temi citati.
+
+### 7.4 Come misuriamo l'effetto wow
+
+Per «effetto wow» intendiamo la meraviglia (in inglese awe): l'emozione che nasce davanti a qualcosa di vasto, che costringe a rivedere ciò che si sapeva (Keltner e Haidt, 2003). Per misurarla partiamo dalla Awe Experience Scale (AWE-S) di Yaden e altri (2019), una scala di 30 frasi che descrive la meraviglia attraverso sei componenti: la percezione alterata del tempo, la riduzione del sé, la connessione con gli altri, la vastità percepita, le sensazioni fisiche e il bisogno di accomodamento, cioè di rivedere le proprie idee. La scala non usa mai la parola «meraviglia»: gli autori osservano che chiedere direttamente «hai provato meraviglia?» è problematico, perché i partecipanti possono intendere la parola in modo diverso dai ricercatori. Per lo stesso motivo il nostro questionario non nomina l'emozione, né nelle domande né nel titolo della sezione. Abbiamo tenuto tutte e sei le componenti, con una frase ciascuna adattata al progetto, da valutare da 1 a 7\. L'accomodamento ci interessa in modo particolare, perché è il punto in cui la meraviglia tocca l'apprendimento. Una domanda chiede infine se c'è stato un momento che ha colpito in modo particolare: chi risponde sì lo racconta, chi risponde no dice che cosa è mancato.
+
+La scelta di tenere separati meraviglia e apprendimento viene dagli studi sui musei. Price e altri (2021) hanno intervistato 899 visitatori di otto musei e centri culturali all'uscita e di nuovo circa una settimana dopo: la meraviglia provata era solo debolmente legata ai ricordi di ciò che avevano imparato, e più legata alle emozioni e alla sorpresa. Price e altri usano una scala diversa, la Situational Awe Scale, ma si rifanno a Yaden e altri (2019) per spiegare il legame tra la componente fisica della meraviglia e il ricordo di ciò che era inaspettato. Stor-IA verifica se lo stesso vale quando la storia si esplora con la mappa e quando a raccontarla è un personaggio costruito con l'intelligenza artificiale.
+
+| Componente | Riferimento | Frase (scala 1–7) |
+| :---- | :---- | :---- |
+| Accomodamento | Yaden e altri, 2019; Keltner e Haidt, 2003 | «Ho dovuto ripensare qualcosa che credevo di sapere su Torino» (q. 18\) |
+| Tempo | Yaden e altri, 2019 | «Mi è sembrato che il tempo rallentasse» (q. 19\) |
+| Vastità | Yaden e altri, 2019; Keltner e Haidt, 2003 | «Ho avuto la sensazione di trovarmi davanti a qualcosa di immenso» (q. 20\) |
+| Riduzione del sé | Yaden e altri, 2019 | «Mi sono sentito/a piccolo/a di fronte a questa storia» (q. 21\) |
+| Connessione | Yaden e altri, 2019 | «Mi sono sentito/a legato/a alle persone che hanno vissuto questa storia» (q. 22\) |
+| Sensazioni fisiche | Yaden e altri, 2019; Price e altri, 2021 | «Ho avuto i brividi o la pelle d'oca» (q. 23\) |
+| Momento che ha colpito | Price e altri, 2021 | «C'è stato un momento che ti ha colpito in modo particolare?» (q. 24); sì: racconta il momento (q. 25); no: che cosa è mancato (q. 26\) |
+
+**Come si analizza.** Il quanto: la media delle sei frasi, confrontata tra mappa e avatar; l'accomodamento si guarda anche da solo. Il quando: dalle domande 24–26, cioè quali momenti colpiscono e, per chi non è stato colpito, che cosa è mancato.
+
+### 7.5 Come misuriamo l'effetto cringe
+
+Accanto alla meraviglia osserviamo il suo opposto: il disagio. Lo chiamiamo «effetto cringe», con la parola che i giovani usano per descrivere qualcosa che mette a disagio perché sembra forzato, finto o fuori luogo. In psicologia il cringe è ancora poco studiato (Feiler e Hutmacher, 2024), e le definizioni non coincidono. Per Feiler e Hutmacher (2024) è soprattutto un imbarazzo provato per conto di altri: ci si vergogna al posto di chi viola una regola sociale senza accorgersene. Per Spiegel (2025) è piuttosto una reazione di distanza e di disapprovazione verso chi viola quella regola. Usiamo quindi «cringe» come termine ombrello per il disagio provato davanti a un racconto percepito come forzato, artificioso o dal tono sbagliato, che si manifesti come imbarazzo o come presa di distanza.
+
+Quando a raccontare è un personaggio costruito con l'intelligenza artificiale, a questo disagio se ne può aggiungere un altro: l'inquietudine davanti a una macchina che si comporta come una persona, nota come «uncanny valley». Stein e Ohler (2017) hanno mostrato che due personaggi virtuali che parlano di emozioni inquietano di più quando si crede che siano intelligenze artificiali autonome, anche se dicono esattamente le stesse cose. Una rassegna recente sugli agenti conversazionali incarnati descrive questo effetto attraverso tre aspetti: quanto l'agente sembra umano, quanto è attraente e quanto inquieta (Cihodaru-Ștefanache e Podina, 2025). Nel nostro studio l'uncanny valley è quindi una delle possibili fonti del cringe, attesa soprattutto con l'avatar.
+
+Misuriamo il cringe allo stesso modo per chi usa la mappa e per chi usa l'avatar. Anche una mappa, infatti, può sembrare forzata o suscitare imbarazzo, distacco, artificiosità e inquietudine. Come per la meraviglia, le domande non nominano mai l'emozione e ne descrivono le componenti, da valutare da 1 a 7\. Una domanda chiede infine se c'è stato un momento di disagio o di imbarazzo: chi risponde sì può raccontarlo.
+
+| Componente | Riferimento | Frase (scala 1–7) |
+| :---- | :---- | :---- |
+| Imbarazzo per conto di altri | Feiler e Hutmacher, 2024 | «In alcuni momenti ho provato imbarazzo per il modo in cui mi veniva presentata la storia» (q. 27\) |
+| Distanza e disapprovazione | Spiegel, 2025 | «Il modo di presentare la storia non mi è sembrato adatto a un tema come questo» (q. 28\) |
+| Artificiosità | Feiler e Hutmacher, 2024; Spiegel, 2025 | «Alcune parti mi sono sembrate esagerate o poco naturali» (q. 29\) |
+| Inquietudine (uncanny valley) | Stein e Ohler, 2017 | «Lo strumento che ho usato in alcuni momenti mi ha fatto una strana impressione» (q. 30\) |
+| Momento di disagio | — | «C'è stato un momento in cui ti sei sentito/a a disagio o in imbarazzo?» (q. 31); sì: racconta il momento (q. 32\) |
+
+### 7.6 Che cosa ha contato
+
+Per capire che cosa rende diversa l'esperienza con la mappa e con l'avatar, il questionario chiede ai partecipanti di raccontare, con parole proprie, che cosa ha contato. Le domande toccano alcuni aspetti che la letteratura e la prima fase del progetto indicano come rilevanti: la fiducia in ciò che si ascolta, il modo in cui la storia è raccontata, il legame personale con i luoghi e la libertà di seguire la propria curiosità. Abbiamo scelto quattro domande aperte invece di scale per non suggerire le risposte: come per la meraviglia e il disagio, le domande non nominano ciò che misurano. La fiducia, per esempio, è chiesta in modo diretto, e le fonti emergono solo se il partecipante le richiama da sé. Gli studi indicano che questi aspetti contano: la qualità delle risposte di un avatar orienta il giudizio sull'esperienza (Wagner e altri, 2025), i visitatori ricordano di più ciò che non si aspettavano (Pekarik e altri, 2014\) e i luoghi condivisi favoriscono il dialogo tra generazioni (Gibbs, Henderson e Bianchi, 2022). Le risposte sono analizzate a partire da questi temi, lasciando spazio a quelli nuovi che emergono, e aiutano a capire perché i due gruppi differiscono nell'apprendimento, nella meraviglia e nel disagio.
+
+| Aspetti | Domanda |
+| :---- | :---- |
+| Qualità delle risposte, fiducia nelle fonti | «Ti sei fidato/a di quello che ti veniva raccontato? Perché sì o perché no?» (q. 34\) |
+| Voce umana, novità del mezzo | «Com'è stato il modo in cui ti veniva raccontata la storia? Ti è sembrato vicino o lontano?» (q. 35\) |
+| Luoghi riconosciuti, rilevanza personale | «Hai ritrovato qualcosa di tuo, un luogo, una persona o un ricordo?» (q. 36\) |
+| Libertà di chiedere, sorpresa | «Hai potuto seguire la tua curiosità? Che cosa ti ha sorpreso o che cosa avresti voluto chiedere o vedere?» (q. 37\) |
+
+### 7.7 Come misuriamo il coinvolgimento
+
+Il coinvolgimento non è uno dei tre esiti principali dello studio, ma lo misuriamo per una ragione precisa. Gli studi che confrontano agenti conversazionali e strumenti tradizionali trovano spesso che l'agente coinvolge di più senza far imparare di più (Zhang e altri, 2025). Misurare il coinvolgimento accanto all'apprendimento, alla meraviglia e al disagio ci permette di verificare se lo stesso accade con la mappa e con l'avatar. Usiamo la forma breve della User Engagement Scale (UES-SF) di O'Brien, Cairns e Hall (2018), una scala validata di 12 frasi che descrive il coinvolgimento attraverso quattro componenti: l'attenzione concentrata, la facilità d'uso, l'attrattiva estetica e la gratificazione. Le frasi sono uguali per i due gruppi (q. 38–49), si riferiscono genericamente allo strumento usato e si valutano da 1 a 7\. Le frasi sulla facilità d'uso sono formulate in negativo e vanno invertite nel calcolo del punteggio. Sono utili anche per interpretare gli altri esiti: un apprendimento più basso o un disagio più alto possono dipendere da uno strumento faticoso da usare.
+
+| Componente | Frasi |
+| :---- | :---- |
+| Attenzione concentrata | «Mi sono perso/a in questa esperienza»; «Il tempo passato con lo strumento è volato»; «Ero assorbito/a da questa esperienza» |
+| Facilità d'uso (invertite) | «Mi sono sentito/a frustrato/a durante l'esperienza»; «Ho trovato lo strumento confuso da usare»; «Usare lo strumento è stato faticoso» |
+| Attrattiva estetica | «L'esperienza era attraente»; «L'esperienza era esteticamente gradevole»; «L'esperienza ha coinvolto i miei sensi» |
+| Gratificazione | «Ne è valsa la pena»; «La mia esperienza è stata gratificante»; «Mi sono sentito/a interessato/a durante l'esperienza» |
+
+### 7.8 Credibilità e intenzioni
+
+Due brevi blocchi completano il questionario. Il primo misura la credibilità attribuita alle informazioni (q. 50–52: accuratezza, chiarezza delle fonti, disponibilità a usarle per studio). Con l'avatar è un aspetto delicato, perché un agente basato su un modello linguistico può sbagliare, e affianca con un dato numerico la domanda aperta sulla fiducia. Il secondo chiede se, nelle settimane successive, i partecipanti intendono visitare uno dei luoghi, aprire una delle fonti o raccontare la storia a qualcuno (q. 53–55). Indica se l'esperienza spinge ad approfondire anche fuori dal questionario. Tutte le frasi sono uguali per i due gruppi e si valutano da 1 a 7\.
+
+### 7.9 Misure
 
 | Dimensione | Strumento | Quando | Research question  | Ruolo   |
 | :---- | :---- | :---- | :---- | :---- |
@@ -238,7 +341,7 @@ Nel protocollo di lavoro (versione del 2 novembre 2026\) i partecipanti di ogni 
 
 Con 50 partecipanti per gruppo e un'analisi della covarianza che usa il punteggio iniziale, l'effetto minimo rilevabile tra i gruppi è d ≈ 0,49; il confronto tra personaggi, entro soggetto su 100 persone, rileva effetti da dz ≈ 0,28. Gli script sono pubblici ([analisi/](https://github.com/storia-torino/storia-torino/tree/main/analisi)).
 
-### 7.3 Etica e dati
+### 7.10 Etica e dati
 
 I partecipanti sono identificati solo da un codice pseudonimo (es. S1-07) consegnato all'ingresso. Le risposte ai questionari sono raccolte con Moduli Google dell'account istituzionale dell'Università di Torino e conservate in uno spazio riservato al gruppo di ricerca; le conversazioni sono registrate con il solo codice. Nessun dato individuale entra nel repository pubblico. I personaggi sono dichiarati come compositi e generati con IA, e mostrano le fonti in ogni risposta, in linea con l'articolo 50 del Regolamento europeo sull'IA.
 
