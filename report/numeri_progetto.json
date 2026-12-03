@@ -7,9 +7,9 @@
     "fonte": "dato del gruppo di progetto"
   },
   "ore_ai": {
-    "valore": "23+",
-    "testo": "ore di lavoro dell'IA sul sito e sui dati",
-    "fonte": "stima minima dalle sessioni registrate nei commit con Claude (2/11–3/12/2026); esclusa la ricerca in chat"
+    "valore": "132+",
+    "testo": "ore di lavoro dell'IA su ricerca, dati e sito",
+    "fonte": "stima del gruppo di progetto (le sessioni registrate nel repository da sole valgono almeno 23 ore)"
   },
   "parole_fonti": {
     "valore": "1,4 mln",
@@ -17,8 +17,8 @@
     "fonte": "conteggio sul testo dei documenti T001–T123 del Drive, 3/12/2026"
   },
   "mb_drive": {
-    "valore": "130 MB",
-    "testo": "di documenti e foto nell'archivio riservato",
-    "fonte": "331 file nella cartella Drive «02_Knowledge base» al 3/12/2026; i Google Doc non sono misurati"
+    "valore": "170+ MB",
+    "testo": "di documenti, foto e materiali del progetto",
+    "fonte": "401 file nella cartella Drive del progetto (163 MB, Google Doc esclusi) più il sito pubblicato (11 MB), al 3/12/2026"
   }
 }
