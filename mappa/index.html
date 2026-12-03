@@ -26,6 +26,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .legoggi{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 4px}
+  .legoggi b{color:var(--ink);font-weight:600}
+  .legoggi>span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap}
   .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   ul.list{list-style:none;padding:0;margin:8px 0 0}
   ul.list li{padding:9px 8px;border-bottom:1px solid #ece7dd;cursor:pointer;font-size:14px;border-radius:6px}
@@ -187,6 +190,7 @@
 
     <div class="grp">Categoria</div>
     <div class="chips" id="categorie"></div>
+    <div class="legoggi" id="leg-oggi"></div>
 
     <div class="grp">Luoghi <span id="count"></span></div>
     <ul class="list" id="lista"></ul>
@@ -295,7 +299,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiVideo(
 function popup(p){
   const src = p.fonti.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.id)} · ${esc(f.titolo)}</a>`).join("<br>");
   return `<div class="pp">
-    <div class="tag"><span class="dot" style="background:${COL[p.categoria]}"></span>${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""} · ${p.id}</div>
+    <div class="tag"><span class="dot" style="background:${coloreOggi(p)}"></span>${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""} · ${p.id}</div>
     <h3>${esc(p.nome)}</h3>
     <div>${esc(p.testo_breve)}</div>
     ${nelTempo(p)}
@@ -316,6 +320,11 @@ const STATI = {
   archivio:       ["archivio o museo", "#3b5b92"]
 };
 const NESSUNO = "#bdb6aa";
+// Senza linea del tempo i pallini mostrano com'è il luogo oggi (stessi colori della linea del tempo):
+// il rosso vuol dire solo «in attività». I luoghi senza fasi (gli eventi) tengono il colore della categoria.
+const OGGI = 2026;
+function statoOggi(p){ const f = fase(p.id, OGGI); return f ? f.stato : null; }
+function coloreOggi(p){ const s = statoOggi(p); return s ? STATI[s][1] : COL[p.categoria]; }
 const T_MIN = 1880, T_MAX = Math.max(2026, ...TEMPO.eventi.map(e => e.a));
 let tAcceso = false, tAnno = 2026;
 
@@ -398,7 +407,7 @@ let aperto = null, apertoDa = 0;
 
 const markers = LUOGHI.features.map(f => {
   const p = f.properties, [lon, lat] = f.geometry.coordinates;
-  const m = L.circleMarker([lat, lon], {radius:9, color:"#fff", weight:2, fillColor:COL[p.categoria], fillOpacity:.95})
+  const m = L.circleMarker([lat, lon], {radius:9, color:"#fff", weight:2, fillColor:coloreOggi(p), fillOpacity:.95})
     .bindPopup(popup(p), {maxWidth:300, maxHeight:440, autoPanPaddingTopLeft:[20,60]});
   m.bindTooltip(p.nome, {direction:"top", offset:[0,-8]});
   m.on("popupopen", () => { aperto = p.id; apertoDa = Date.now(); R("luogo", p.id, {nome: p.nome}); });
@@ -428,7 +437,7 @@ function stile(p){
   return stile0(p);
 }
 function stile0(p){
-  if (!tAcceso) return {radius:9, color:"#fff", weight:2, dashArray:null, fillColor:COL[p.categoria], fillOpacity:.95};
+  if (!tAcceso) return {radius:9, color:"#fff", weight:2, dashArray:null, fillColor:coloreOggi(p), fillOpacity:.95};
   const f = fase(p.id, tAnno), ev = eventiDi(p.id).some(e => inAnno(e, tAnno));
   const base = f ? {radius:9, color:f.incerto ? "#3b4148" : "#fff", weight:2, dashArray:f.incerto ? "3 3" : null,
                     fillColor:STATI[f.stato][1], fillOpacity:f.incerto ? .55 : .95}
@@ -447,9 +456,9 @@ function render(){
       m.addTo(map); n++;
       const li = document.createElement("li");
       const f = tAcceso ? fase(p.id, tAnno) : null;
-      const col = tAcceso ? (f ? STATI[f.stato][1] : NESSUNO) : COL[p.categoria];
+      const col = tAcceso ? (f ? STATI[f.stato][1] : NESSUNO) : coloreOggi(p);
       const meta = tAcceso ? `nel ${tAnno}: ${f ? STATI[f.stato][0] + (f.incerto ? " (anni indicativi)" : "") : "nessuna fase documentata"}${ev0(p) ? " · ★ evento" : ""}`
-                           : `${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""}`;
+                           : `${CAT_LBL[p.categoria]}${p.anno_chiave ? " · " + p.anno_chiave : ""}${statoOggi(p) ? " · oggi " + STATI[statoOggi(p)][0] : ""}`;
       li.innerHTML = `<span class="dot" style="background:${col}"></span>${esc(p.nome)}<span class="meta">${meta}</span>`;
       li.onclick = () => { R("lista", p.id); map.closePopup(); map.once("moveend", () => m.openPopup()); map.flyTo(m.getLatLng(), 16, {duration:.8}); };
       ul.appendChild(li);
@@ -620,7 +629,13 @@ function chips(el, items, get, set){
     box.appendChild(b);
   });
 }
-chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, COL[k]]), () => fCat, v => fCat = v);
+chips("categorie", Object.entries(CAT_LBL).map(([k, v]) => [k, v, null]), () => fCat, v => fCat = v);
+{
+  const usati = new Set(LUOGHI.features.map(f => statoOggi(f.properties)).filter(Boolean));
+  document.getElementById("leg-oggi").innerHTML = "<b>Colori: com'è il luogo oggi</b><br>" +
+    Object.entries(STATI).filter(([k]) => usati.has(k)).map(([k, [l, c]]) => `<span><span class="dot" style="background:${c}"></span>${l}</span>`).join("") +
+    `<span><span class="dot" style="background:${COL.evento}"></span>evento</span>`;
+}
 render();
 document.getElementById("nluoghi").textContent = LUOGHI.features.length;
 {
