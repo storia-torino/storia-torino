@@ -16,7 +16,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="etichetta">Torino 1899 → oggi · 18–35 anni</p>
+      <p class="etichetta">Torino 1880 → oggi · 18–35 anni</p>
       <h1>Fai una domanda alla città che cambia.</h1>
       <p class="lead">Tre personaggi costruiti con l'intelligenza artificiale a partire da archivi, studi e testimonianze ti raccontano la deindustrializzazione di Torino. Ogni risposta mostra le sue fonti.</p>
       <div class="azioni">
@@ -30,7 +30,7 @@
       <p class="etichetta" style="color:#AEB8B5;margin:0 0 12px">Esempio di risposta</p>
       <div class="domanda">Quanti eravate alla marcia del 14 ottobre 1980?</div>
       <div class="chi"><span class="avatar" style="background:var(--ruggine)">G</span><div><b>Giovanni</b><br><span class="piccolo" style="color:#AEB8B5">personaggio generato con IA</span></div></div>
-      <div class="risposta"><span id="digitato"></span><span class="cursore" aria-hidden="true"></span></div>
+      <div class="risposta"><span class="ombra" aria-hidden="true"></span><span><span id="digitato"></span><span class="cursore" aria-hidden="true"></span></span></div>
       <p class="fonte">FONTI · <a href="https://www.ilpost.it/2020/10/14/marcia-dei-quarantamila/">Il Post, 14/10/2020</a> · <a href="https://megaror.ondarossa.info/Redazione/vecchie/libro/libroROR/fiat.doc">Radio Onda Rossa (di parte)</a> · <a href="https://libcom.org/article/1980-defeat-fiat-marco-revelli">M. Revelli</a></p>
     </div>
     </div>
@@ -222,6 +222,8 @@
   /* risposta di esempio che si scrive da sola */
   var msg = "Quella mattina ci avevano convocati al Teatro Nuovo, noi capi e quadri. Quanti eravamo? Dipende da chi lo racconta: dodici-quindicimila per la Questura, ventimila per Revelli, trentamila per La Stampa. Il nome «quarantamila» è rimasto, ma è il più alto di tutti.";
   var el = document.getElementById("digitato"), n = 0;
+  // il testo intero, invisibile, tiene fissa l'altezza del riquadro: le sezioni sotto non si spostano
+  document.querySelector(".anteprima .ombra").textContent = msg;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = msg; }
   else setInterval(function () { n = n >= msg.length + 60 ? 0 : n + 1; el.textContent = msg.slice(0, n); }, 40);
 
