@@ -5,8 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: "7,37 * * * *"   # ogni mezz'ora: riprende il testo del rapporto dal Google Doc
+    inputs:
+      rapporto:
+        description: "Prendi il testo del rapporto dal Google Doc (solo dopo il check del gruppo)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # per salvare nel repository il testo del rapporto preso dal Google Doc
@@ -45,7 +48,7 @@ jobs:
       - name: Genera mappa e KML
         run: python luoghi/build/build.py
       - name: Testo del rapporto dal Google Doc (se non si legge, resta quello del repository)
-        if: github.event_name != 'pull_request' && steps.ultima.outputs.ultima == 'si'
+        if: github.event_name == 'workflow_dispatch' && inputs.rapporto && steps.ultima.outputs.ultima == 'si'
         run: |
           URL=$(grep -o 'https://script.google.com/macros/s/[^"]*' sito/config.js)
           if curl -sfL -m 90 "$URL?azione=rapporto" -o /tmp/rapporto.json && python report/da_drive.py /tmp/rapporto.json report/rapporto.md; then
