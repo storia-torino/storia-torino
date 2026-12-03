@@ -1170,6 +1170,18 @@
     ],
     "immagini": [
      {
+      "url": "https://live.staticflickr.com/3106/2581768074_3207fdc0fb.jpg",
+      "pagina": "https://www.flickr.com/photos/80302757@N00/2581768074",
+      "didascalia": "Il cortile dei Docks Dora prima dei lavori, giugno 2008: i vecchi magazzini merci usati da laboratori e artisti",
+      "autore": "daturi",
+      "anno": "2008",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Docks_Dora.jpg/500px-Docks_Dora.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:Docks_Dora.jpg",
       "didascalia": "L'ingresso dei Docks Dora, 2016",
@@ -1360,6 +1372,32 @@
     ],
     "immagini": [
      {
+      "url": "https://storage.googleapis.com/archiui-corporate.appspot.com/lavazza-it/shorthistories/div-dallindustria-alla-nuvola-div/I2796_A_1032_1_300.png",
+      "pagina": "https://archiviostorico.lavazza.com/en/from-factory-to-nuvola",
+      "didascalia": "La centrale elettrica SAEAI vista da via Bologna, circa 1901",
+      "autore": "Siemens Historical Institute (via Archivio Storico Lavazza)",
+      "anno": "1901",
+      "licenza": "© Siemens Historical Institute / Archivio Storico Lavazza – citazione obbligatoria",
+      "fonte": "Archivio Storico Lavazza",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/archiui-corporate.appspot.com/lavazza-it/shorthistories/div-dallindustria-alla-nuvola-div/I2953_05.jpg",
+      "pagina": "https://archiviostorico.lavazza.com/en/from-factory-to-nuvola",
+      "didascalia": "Il complesso ex Enel nel quartiere Aurora prima dei lavori della Nuvola, 2011",
+      "autore": "Archivio Storico Lavazza",
+      "anno": "2011",
+      "licenza": "© Archivio Storico Lavazza – citazione obbligatoria",
+      "fonte": "Archivio Storico Lavazza",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/La_Centrale_Lavazza.jpg/500px-La_Centrale_Lavazza.jpg",
       "pagina": "https://commons.wikimedia.org/wiki/File:La_Centrale_Lavazza.jpg",
       "didascalia": "La Centrale, ex centrale elettrica oggi spazio eventi della Nuvola Lavazza, 2019",
@@ -1419,7 +1457,7 @@
      "R"
     ],
     "anno_chiave": 1971,
-    "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi un cantiere che va avanti piano.",
+    "testo_breve": "La fabbrica Fiat dei motori per navi e treni in Aurora: attiva dal 1905 al 1971, poi mezzo secolo di abbandono nel cuore di un quartiere popolare, oggi ancora dismessa: nel 2025 sono iniziate le prime demolizioni.",
     "video": [
      {
       "titolo": "OGM, «Officine Grandi Motori, gli anni della Liberazione»",
@@ -1476,6 +1514,18 @@
       "id_liberatoria": null,
       "quando": "prima",
       "id_drive": ""
+     },
+     {
+      "url": "https://live.staticflickr.com/5466/16995725273_511cf6e258_b.jpg",
+      "pagina": "https://www.flickr.com/photos/15186050@N00/16995725273",
+      "didascalia": "L'interno abbandonato delle Officine Grandi Motori, maggio 2015",
+      "autore": "Andrea Mucelli (bluestardrop)",
+      "anno": "2015",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
      }
     ],
     "verificato": "sì (scheda 1/12/2026)",
@@ -1524,7 +1574,47 @@
       "url": "https://decentramento.comune.torino.it/circoscrizione3/media/475/download"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://www.museotorino.it/images/c6/13/ef/04/c613ef04d3a944bdb1c1fbf17d29ea00-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/c613ef04d3a944bdb1c1fbf17d29ea00",
+      "didascalia": "Lo stabilimento FERGAT di via Millio dopo il bombardamento del 4 giugno 1944",
+      "autore": "Archivio Storico della Città di Torino (UPA 4614_9E06-54)",
+      "anno": "1944",
+      "licenza": "© Archivio Storico della Città di Torino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.museotorino.it/images/9e/1d/43/23/9e1d4323e42c46709133c4cca781655f-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/9e1d4323e42c46709133c4cca781655f",
+      "didascalia": "L'ex FERGAT in via Millio, oggi centro polifunzionale ed Ecomuseo EUT3",
+      "autore": "Paola Elena Boccalatte",
+      "anno": "2014",
+      "licenza": "© MuseoTorino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.polito.it/sites/default/files/2026-09/Ecomuseo%20Borgo%20San%20Paolo.jpg",
+      "pagina": "https://www.polito.it/node/20303",
+      "didascalia": "L'ingresso dell'Ecomuseo Urbano EUT3 nell'ex FERGAT, alla riapertura del 2026",
+      "autore": "Politecnico di Torino",
+      "anno": "2026",
+      "licenza": "© Politecnico di Torino – citazione obbligatoria",
+      "fonte": "Politecnico di Torino, Poliflash",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -1838,7 +1928,32 @@
       "url": "https://www.greenme.it/?p=1195554"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://live.staticflickr.com/3726/9883232653_4936089b7e_b.jpg",
+      "pagina": "https://www.flickr.com/photos/77574796@N07/9883232653",
+      "didascalia": "Lo stabilimento ThyssenKrupp di corso Regina Margherita, chiuso, marzo 2013",
+      "autore": "Fabio Zenoardo",
+      "anno": "2013",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     },
+     {
+      "url": "https://live.staticflickr.com/7397/9883107044_5a9b0a81cd_b.jpg",
+      "pagina": "https://www.flickr.com/photos/77574796@N07/9883107044",
+      "didascalia": "Il muro di cinta e i capannoni dello stabilimento, marzo 2013",
+      "autore": "Fabio Zenoardo",
+      "anno": "2013",
+      "licenza": "CC BY-NC-SA 2.0",
+      "fonte": "Flickr",
+      "id_liberatoria": null,
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì, tono da confermare (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -2045,7 +2160,34 @@
       "url": "https://torinotechmap.it/notizie/il-politecnico-di-torino-trasforma-le-ex-fabbriche-di-cenisia-in-un-hub-universitario-aperto-alla-citta/"
      }
     ],
-    "immagini": [],
+    "immagini": [
+     {
+      "url": "https://www.museotorino.it/images/ec/12/15/a0/ec1215a0f195433b9fdd497e64740764-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/ec1215a0f195433b9fdd497e64740764",
+      "didascalia": "I capannoni dell'ex Diatto in via Frejus, quando erano magazzini comunali",
+      "autore": "Politecnico di Torino, Dip. Casa-Città (Beni culturali ambientali nel Comune di Torino, 1984)",
+      "anno": "1984",
+      "licenza": "© Società degli Ingegneri e degli Architetti in Torino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "prima",
+      "id_drive": ""
+     },
+     {
+      "url": "https://www.museotorino.it/images/18/41/88/ab/184188ab283948a58b34e63a7ba2e21d-1.jpg",
+      "pagina": "https://www.museotorino.it/view/s/184188ab283948a58b34e63a7ba2e21d",
+      "didascalia": "La palazzina d'angolo dell'ex Diatto tra via Frejus e via Cesana, durante i lavori del 2013",
+      "autore": "Paola Elena Boccalatte",
+      "anno": "2013",
+      "licenza": "© MuseoTorino – citazione obbligatoria",
+      "fonte": "MuseoTorino",
+      "id_liberatoria": null,
+      "permesso": "da chiedere",
+      "quando": "dopo",
+      "id_drive": ""
+     }
+    ],
     "verificato": "sì (scheda 1/12/2026)",
     "coord_fonte": "OpenStreetMap Nominatim, 27/11/2026",
     "scheda_drive": "02.H_Schede luoghi (testi del progetto)"
@@ -2992,13 +3134,13 @@
     ],
     "immagini": [
      {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_%281%29.jpg/500px-Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_%281%29.jpg",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Superga_Cotu_Classic_Sneaker_2750_Canvas_wei%C3%9F_(1).jpg",
-      "didascalia": "Una scarpa Superga di tela. Non esiste ancora una foto libera degli edifici di via Verolengo",
-      "autore": "SPERA.de",
-      "anno": "2014",
-      "licenza": "CC BY 2.0",
-      "fonte": "Wikimedia Commons",
+      "url": "https://beniabbandonati.cultura.gov.it/wp-content/uploads/2022/12/Palazzina-e-strutture-ex-fabbrica-SUPERGA_1-1024x768.jpg",
+      "pagina": "https://beniabbandonati.cultura.gov.it/beni/palazzina-e-strutture-produttive-ex-fabbrica-superga/",
+      "didascalia": "La palazzina dell'ex fabbrica Superga in via Verolengo, 2022",
+      "autore": "Ministero della Cultura, DGABAP (Beni culturali abbandonati)",
+      "anno": "2022",
+      "licenza": "CC BY 3.0 (note legali del Ministero della Cultura)",
+      "fonte": "Ministero della Cultura",
       "id_liberatoria": null,
       "quando": "dopo",
       "id_drive": ""

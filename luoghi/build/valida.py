@@ -3,6 +3,7 @@
 - ogni luogo ha i campi obbligatori, un ID unico L00 (o L000) e coordinate dentro l'area di Torino
 - ogni fonte citata ha un URL o è segnata come da verificare
 - ogni immagine ha URL https, didascalia, autore, licenza e fonte; se la licenza non è aperta serve id_liberatoria
+  oppure permesso: "da chiedere" (foto © scelte su richiesta del gruppo, decisione 3/12/2026: escono come AVVISO)
 - ogni dossier referenziato esiste ed è JSON valido
 - i CSV del catalogo hanno ID unici
 - luoghi/fasi.csv: luoghi esistenti, stati ammessi, anni in ordine e senza sovrapposizioni, fonti presenti nel catalogo
@@ -19,6 +20,7 @@ import catalogo
 
 ROOT = Path(__file__).resolve().parents[2]
 errori = []
+permessi_da_chiedere = []
 
 OBBLIGATORI = ["id", "nome", "categoria", "agenti", "testo_breve", "fonti", "verificato"]
 CATEGORIE = {"fabbrica", "riconvertita", "evento", "archivio"}
@@ -27,6 +29,8 @@ BBOX = (7.50, 44.95, 7.85, 45.20)  # lon_min, lat_min, lon_max, lat_max (Torino 
 LIBERATORIE = {r["ID"] for r in csv.DictReader(open(ROOT / "kb" / "liberatorie.csv", encoding="utf-8"))} \
     if (ROOT / "kb" / "liberatorie.csv").exists() else set()
 LICENZE_APERTE = ("cc by ", "cc by-sa ", "cc0", "public domain", "pubblico dominio")
+# Progetto senza fini commerciali: ammesse anche le licenze NC, ma non le ND (decisione 3/12/2026)
+LICENZE_NC = ("cc by-nc ", "cc by-nc-sa ")
 
 fc = json.loads((ROOT / "luoghi" / "luoghi.geojson").read_text(encoding="utf-8"))
 visti = set()
@@ -52,8 +56,10 @@ for f in fc["features"]:
                 errori.append(f"{pid}: immagine {n} senza '{c}'")
         if not str(im.get("url", "")).startswith("https://"):
             errori.append(f"{pid}: immagine {n} con URL non https")
-        aperta = any(str(im.get("licenza", "")).lower().startswith(l) for l in LICENZE_APERTE)
-        if not aperta and not im.get("id_liberatoria"):
+        aperta = any(str(im.get("licenza", "")).lower().startswith(l) for l in LICENZE_APERTE + LICENZE_NC)
+        if not aperta and not im.get("id_liberatoria") and im.get("permesso") == "da chiedere":
+            permessi_da_chiedere.append(f"{pid}: immagine {n} ({im.get('fonte')}) © con citazione, permesso da chiedere")
+        elif not aperta and not im.get("id_liberatoria"):
             errori.append(f"{pid}: immagine {n} con licenza '{im.get('licenza')}' non aperta e senza liberatoria")
         if im.get("quando") not in (None, "prima", "dopo"):
             errori.append(f"{pid}: immagine {n}, 'quando' deve essere prima o dopo")
@@ -163,6 +169,7 @@ for pc in PERC["percorsi"]:
         if t.get("anno") is not None and not (1700 <= int(t["anno"]) <= 2100):
             errori.append(f"{dove}, {cosa}: anno strano")
 
+avvisi += permessi_da_chiedere
 for a in avvisi:
     print("AVVISO " + a)
 if errori:

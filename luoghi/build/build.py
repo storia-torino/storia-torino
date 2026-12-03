@@ -95,7 +95,7 @@ def scrivi_kml(fc):
             lon, lat = f["geometry"]["coordinates"][:2]
             fonti = "<br/>".join(f'<a href="{s["url"]}">{e(s["id"])} · {e(s["titolo"])}</a>' for s in p["fonti"])
             d = (f'<p>{e(p["testo_breve"])}</p>'
-                 f'<p><b>Fonti</b><br/>{fonti}</p><p><small>Verifica: {e(p["verificato"])} · {p["id"]}</small></p>')
+                 f'<p><b>Fonti</b><br/>{fonti}</p><p><small>{p["id"]}</small></p>')
             for vd in p.get("video", []):
                 d += f'<p>▶ <a href="{e(vd["url"])}">{e(vd["titolo"])}</a> <small>({e(vd["fonte"])})</small></p>'
             for im in p.get("immagini", []):
